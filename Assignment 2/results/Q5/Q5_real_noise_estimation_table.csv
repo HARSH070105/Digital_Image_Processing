@@ -1,0 +1,5 @@
+Parameter,Value
+Flat Region Size,"100x100 pixels [50:150, 50:150]"
+Estimated Noise Variance S_nn,0.003999
+Estimated Noise Std (8-bit scale),16.13 / 255
+Departures from White Stationary Model,"Signal-dependent Poisson shot noise, sensor read noise, demosaicing cross-talk"

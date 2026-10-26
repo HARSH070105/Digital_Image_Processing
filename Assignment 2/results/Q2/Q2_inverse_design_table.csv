@@ -1,0 +1,6 @@
+Parameter / Specification,Analytic Derivation,make_filter Verification,Status
+Filter Order n,2,2,Exact Match
+Cutoff Frequency D0,20.0,20.0,Exact Match
+H(10) Target = 16/17,0.941176,0.941176,Error: 0.00e+00
+H(40) Target = 1/17,0.058824,0.058824,Error: 0.00e+00
+Smallest n for H(2D0) <= 0.01,n = 4 (0.389%),"n=3: 1.54%, n=4: 0.389%",Verified

@@ -1,0 +1,5 @@
+Filter,Mean Output Intensity,H_HP at DC
+Original Fingerprint,142.7282,1.0
+Ideal HPF (D0=50),1.3771,0.0
+Butterworth HPF (n=4),1.4101,0.0
+Gaussian HPF (Matched),1.9949,0.0

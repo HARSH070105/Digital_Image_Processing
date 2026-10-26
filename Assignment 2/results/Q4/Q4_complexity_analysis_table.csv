@@ -1,0 +1,4 @@
+Algorithm,Additions / Subtractions per Pixel,Multiplications / Divisions per Pixel,Exponentiations per Pixel,Total Ops/Pixel (approx),Algorithmic Complexity,Exponentiations (Power Ops) per Pixel
+Classical Kuwahara (Integral Image),28,10,0,41 ops,O(1) per pixel independent of window size N,
+Soft-Kuwahara (Integral Image),32,18,,54 ops,O(1) per pixel independent of window size N,4
+"Bilateral Filter (Window 13x13, R=6)",507,677,169,"~1,353 ops + 169 exps",O(W^2) where W = 2*ceil(3*sigma_s) + 1,

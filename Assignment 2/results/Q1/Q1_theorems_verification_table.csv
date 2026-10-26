@@ -1,0 +1,3 @@
+Theorem,Test Configuration,Max Absolute Error,Mean Absolute Error,Relative Error
+2-D Spatial Shift Theorem,"Spatial roll by (x0=35, y0=-42) on 512x512 image",1.0011e-06,1.3697e-09,2.9591e-14
+2-D Circular Convolution Theorem,5x5 separable Gaussian kernel on 512x512 image,8.9628e-11,1.3014e-11,3.5148e-13

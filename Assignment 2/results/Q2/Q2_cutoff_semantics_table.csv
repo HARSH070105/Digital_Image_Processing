@@ -1,0 +1,5 @@
+Filter Type,Formula at D=D0,Value at D=D0,Half-Amp Radius
+Ideal LPF,Discontinuous step 1 -> 0,1.0,40.0
+Butterworth LPF (any n),1 / (1 + 1^(2n)) = 0.5,0.5,40.0
+Gaussian LPF (Nominal D0),exp(-1/2) ≈ 0.6065,0.6065,47.1
+Gaussian LPF (Matched D0'),exp(-ln 2) = 0.5,0.5,40.0

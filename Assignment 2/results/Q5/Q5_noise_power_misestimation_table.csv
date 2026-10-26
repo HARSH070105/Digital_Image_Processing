@@ -1,0 +1,4 @@
+Assumed Noise Power,PSNR (dB),SSIM,Visual Character
+0.5 * S_nn (Under-estimated),26.45,0.5491,Under-filtered: residual high-frequency grain and mottled noise persist
+1.0 * S_nn (Correctly Specified),30.08,0.7578,Optimal MMSE balance between noise reduction and textural detail
+2.0 * S_nn (Over-estimated),28.83,0.7539,Over-filtered: subtle textures and faint edges excessively smoothed

@@ -1,0 +1,7 @@
+Processing Method,Shadow Region Mean,Shadow Local Std (Contrast),Bright Exit Mean,Bright Local Std,Visual Highlight Quality,Bright Region Mean
+Original Grayscale Photograph,13.83,4.07,116.43,39.11,"Original preserved, dark shadows underexposed",
+Global Histogram Equalization,62.31,42.02,235.58,8.92,"Severely blown out (washed to pure white 255), noise amplification",
+"Homomorphic Filter (γL=0.4, γH=2.2, D0=50)",59.12,10.29,,33.83,Balanced: Shadow details revealed without blowing out highlights,142.2
+Doorway: Original Image,125.66,51.88,144.06,11.8,Dark interior severely underexposed,
+Doorway: Homomorphic Filter,0.76,0.23,0.81,0.12,"Interior woodwork revealed, exterior highlights preserved",
+Doorway: Hist Equalization,129.58,53.43,156.99,18.53,Exterior completely blown out to pure white 255,
