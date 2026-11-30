@@ -1,19 +1,68 @@
 (() => {
+  const DEFAULT_LOCAL_API = "http://127.0.0.1:8765";
+
   const state = {
+    apiBase: "",
     overview: null,
     masterRows: [],
     presetsByName: {},
     inputMode: "preset", // "preset" | "upload"
-    uploadedFile: null,  // { filename, b64 }
+    uploadedFile: null,  // { filename, b64, sizeLabel }
     lastEvalResult: null,
     galleryFilter: "all",
   };
 
+  function apiUrl(path) {
+    return `${state.apiBase}${path}`;
+  }
+
+  async function resolveApiBase() {
+    const isHttp = window.location.protocol.startsWith("http");
+    const candidates = [];
+    if (isHttp) {
+      candidates.push("");
+    }
+    if (!isHttp || window.location.origin !== DEFAULT_LOCAL_API) {
+      candidates.push(DEFAULT_LOCAL_API);
+    }
+
+    for (const base of candidates) {
+      try {
+        const resp = await fetch(`${base}/api/health`, { cache: "no-store" });
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && data.status === "ok") {
+            state.apiBase = base;
+            return true;
+          }
+        }
+      } catch (_err) {
+        // Try next candidate
+      }
+    }
+    return false;
+  }
+
+  function showConnectionBanner(msg) {
+    const banner = document.getElementById("connection-banner");
+    banner.textContent = msg;
+    banner.classList.remove("hidden");
+  }
+
+  function hideConnectionBanner() {
+    document.getElementById("connection-banner").classList.add("hidden");
+  }
+
   function fmtBer(v) {
-    if (v === null || v === undefined) return "-";
+    if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
     if (v <= 0) return "0";
-    if (v < 1e-4) return v.toExponential(1).replace("e-0", "e-");
-    return v.toFixed(4);
+    if (v < 1e-4) return Number(v).toExponential(1).replace("e-0", "e-");
+    return Number(v).toFixed(4);
+  }
+
+  function fmtNum(v, digits = 2) {
+    if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
+    return Number(v).toFixed(digits);
   }
 
   function escapeHtml(str) {
@@ -41,9 +90,6 @@
   document.getElementById("jump-to-evaluator").addEventListener("click", () => {
     switchTab("evaluator");
   });
-  document.getElementById("jump-to-table").addEventListener("click", () => {
-    document.getElementById("master-table-section").scrollIntoView({ behavior: "smooth" });
-  });
 
   // ---------------- Lightbox ----------------
   const lightbox = document.getElementById("lightbox");
@@ -59,27 +105,30 @@
   document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
   lightbox.querySelector(".lightbox-backdrop").addEventListener("click", closeLightbox);
 
-  // ---------------- Overview, KPIs, Gallery, Presets ----------------
+  // ---------------- Overview, Summary & Gallery ----------------
   async function loadOverview() {
-    const resp = await fetch("/api/overview");
+    const resp = await fetch(apiUrl("/api/overview"), { cache: "no-store" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} from /api/overview`);
     const data = await resp.json();
     state.overview = data;
 
-    const k = data.kpis;
-    document.getElementById("kpi-fail").textContent = `${k.gray_0db_failure_rate.toFixed(1)}%`;
-    document.getElementById("kpi-eep-fail").textContent = `${k.eep_0db_failure_rate.toFixed(1)}%`;
-    document.getElementById("kpi-gain").textContent = `+${k.gray_0db_gain_over_eep.toFixed(2)} dB`;
-    document.getElementById("kpi-psnr0").textContent = `${k.gray_0db_psnr.toFixed(2)} dB`;
-    document.getElementById("kpi-ms-psnr").textContent = `${k.ms_psnr_range_db} dB`;
-    document.getElementById("kpi-ms-sam").textContent = `${k.ms_10db_sam_deg.toFixed(2)}°`;
-    document.getElementById("kpi-comp").textContent = k.net_compression_range;
-    document.getElementById("kpi-comp-gain").textContent = `${k.post_fec_comp_gain_rmse.toFixed(2)}x`;
+    const k = data.kpis || {};
+    document.getElementById("kpi-fail").textContent = `${fmtNum(k.gray_0db_failure_rate, 1)}%`;
+    document.getElementById("kpi-eep-fail").textContent = `${fmtNum(k.eep_0db_failure_rate, 1)}%`;
+    document.getElementById("kpi-gain").textContent = `+${fmtNum(k.gray_0db_gain_over_eep, 2)} dB`;
+    document.getElementById("kpi-psnr0").textContent = `${fmtNum(k.gray_0db_psnr, 2)} dB`;
+    document.getElementById("kpi-ms-psnr").textContent = `${k.ms_psnr_range_db || "-"} dB`;
+    document.getElementById("kpi-ms-sam").textContent = `${fmtNum(k.ms_10db_sam_deg, 2)}°`;
+    document.getElementById("kpi-comp").textContent = k.net_compression_range || "-";
+    document.getElementById("kpi-comp-gain").textContent = `${fmtNum(k.post_fec_comp_gain_rmse, 2)}x`;
 
+    const reportBtn = document.getElementById("pdf-report-btn");
+    reportBtn.href = apiUrl("/report.pdf");
     if (!data.has_pdf_report) {
-      document.getElementById("pdf-report-btn").classList.add("hidden");
+      reportBtn.classList.add("hidden");
     }
 
-    populatePresetDropdown(data.presets);
+    populatePresetDropdown(data.presets || []);
     renderGallery();
   }
 
@@ -87,9 +136,14 @@
     if (!state.overview) return;
     const grid = document.getElementById("gallery-grid");
     const items = [
-      ...state.overview.figures.map((f) => ({ ...f, url: `/results/figures/${f.file}` })),
-      ...state.overview.visuals.map((v) => ({ ...v, url: `/results/visuals/${v.file}` })),
+      ...(state.overview.figures || []).map((f) => ({ ...f, url: apiUrl(`/results/figures/${f.file}`) })),
+      ...(state.overview.visuals || []).map((v) => ({ ...v, url: apiUrl(`/results/visuals/${v.file}`) })),
     ].filter((x) => state.galleryFilter === "all" || x.category === state.galleryFilter);
+
+    if (items.length === 0) {
+      grid.innerHTML = `<div class="muted-label">No figures in this category.</div>`;
+      return;
+    }
 
     grid.innerHTML = items
       .map(
@@ -110,9 +164,9 @@
   }
 
   document.getElementById("gallery-filter-pills").addEventListener("click", (e) => {
-    const btn = e.target.closest(".pill");
+    const btn = e.target.closest(".ftab");
     if (!btn) return;
-    document.querySelectorAll("#gallery-filter-pills .pill").forEach((p) => p.classList.remove("active"));
+    document.querySelectorAll("#gallery-filter-pills .ftab").forEach((p) => p.classList.remove("active"));
     btn.classList.add("active");
     state.galleryFilter = btn.dataset.cat;
     renderGallery();
@@ -120,7 +174,8 @@
 
   // ---------------- Master Table ----------------
   async function loadMasterTable() {
-    const resp = await fetch("/api/master-table");
+    const resp = await fetch(apiUrl("/api/master-table"), { cache: "no-store" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} from /api/master-table`);
     const data = await resp.json();
     state.masterRows = data.rows || [];
     renderMasterTable();
@@ -141,6 +196,11 @@
     });
 
     const tbody = document.getElementById("master-table-body");
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="14" class="empty-cell">No rows match the current filter selection.</td></tr>`;
+      return;
+    }
+
     tbody.innerHTML = filtered
       .map((r) => {
         const ch = r.channel_key === "case_a" ? "Case A" : "Case B";
@@ -160,7 +220,7 @@
           <td class="num"><strong>${Number(r.rcpc_rmse).toFixed(2)} / ${Number(r.rcpc_psnr).toFixed(2)} dB</strong></td>
           <td class="num">${Number(r.ldpc_psnr).toFixed(2)} dB</td>
           <td class="num">${fmtBer(r.eep_post_ber)}</td>
-          <td class="num" style="${eepCollapsed ? "color:#c94c32;font-weight:700;" : ""}">${Number(r.eep_rmse).toFixed(2)} / ${Number(r.eep_psnr).toFixed(2)} dB</td>
+          <td class="num" style="${eepCollapsed ? "color:#b84028;font-weight:600;" : ""}">${Number(r.eep_rmse).toFixed(2)} / ${Number(r.eep_psnr).toFixed(2)} dB</td>
           <td class="num">${Number(r.wf_psnr).toFixed(2)} dB</td>
         </tr>`;
       })
@@ -186,12 +246,13 @@
     });
 
     const labels = {
-      grayscale: "BW Grayscale Benchmarks (C=1)",
-      rgb: "Color RGB Benchmarks (C=3)",
-      multispectral: "Multispectral Satellite Cubes (C=8, 16)",
+      grayscale: "BW Grayscale (C=1)",
+      rgb: "Color RGB (C=3)",
+      multispectral: "Multispectral Cubes (C=8, 16)",
     };
 
     sel.innerHTML = Object.entries(groups)
+      .filter(([, list]) => list.length > 0)
       .map(
         ([k, list]) =>
           `<optgroup label="${escapeHtml(labels[k])}">${list
@@ -207,25 +268,81 @@
     updateSourcePreviewFromPreset();
   }
 
+  function fmtBytes(bytes) {
+    if (bytes === null || bytes === undefined || Number.isNaN(Number(bytes))) return "-";
+    const b = Number(bytes);
+    if (b < 1024) return `${b} B`;
+    if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+    return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function computeEvalShape(origShape, maxDimVal) {
+    if (!origShape || origShape.length < 2) return origShape;
+    if (!maxDimVal || maxDimVal === "native") return origShape;
+    const cap = Number(maxDimVal);
+    if (!Number.isFinite(cap) || cap <= 0) return origShape;
+    const h = origShape[0];
+    const w = origShape[1];
+    const c = origShape.length > 2 ? origShape[2] : 1;
+    if (Math.max(h, w) <= cap) return [h, w, c];
+    const scale = cap / Math.max(h, w);
+    return [Math.max(32, Math.round(h * scale)), Math.max(32, Math.round(w * scale)), c];
+  }
+
+  function renderSourceSizeTags(origShape, evalShape, rawOrigBytes, fileBytes) {
+    const el = document.getElementById("source-size-tags");
+    if (!el || !origShape) {
+      if (el) el.innerHTML = "";
+      return;
+    }
+    const origDimStr = origShape.join("x");
+    const evalDimStr = (evalShape || origShape).join("x");
+    const rawEvalBytes = evalShape ? evalShape[0] * evalShape[1] * (evalShape[2] || 1) : rawOrigBytes;
+    const resizedNote = origDimStr !== evalDimStr ? " (resized)" : " (native)";
+    const parts = [
+      `<span class="size-tag">Original: <strong>${origDimStr}</strong> (${fmtBytes(rawOrigBytes)} raw${fileBytes ? `, file ${fmtBytes(fileBytes)}` : ""})</span>`,
+      `<span class="size-tag">Final Eval: <strong>${evalDimStr}</strong> (${fmtBytes(rawEvalBytes)} raw)${resizedNote}</span>`,
+    ];
+    el.innerHTML = parts.join("");
+  }
+
   function updateSourcePreviewFromPreset() {
     const name = document.getElementById("preset-select").value;
     const info = state.presetsByName[name];
     if (!info) return;
     const shp = info.shape ? info.shape.join(" x ") : "benchmark";
-    document.getElementById("preset-meta").textContent = `${info.modality_label} · Shape: ${shp} · Source: ${info.source}`;
+    document.getElementById("preset-meta").textContent = `${info.modality_label} · Shape: ${shp} · ${info.source}`;
     if (state.inputMode === "preset") {
-      document.getElementById("source-preview-img").src = `/api/dataset-preview/${encodeURIComponent(name)}`;
+      document.getElementById("source-preview-img").src = apiUrl(`/api/dataset-preview/${encodeURIComponent(name)}`);
       document.getElementById("source-preview-title").textContent = `${name} (${shp})`;
       document.getElementById("source-preview-desc").textContent = info.description || info.path;
+      if (info.shape && info.shape.length >= 2) {
+        const c = info.shape.length > 2 ? info.shape[2] : 1;
+        const fullOrig = [info.shape[0], info.shape[1], c];
+        const evalShp = computeEvalShape(fullOrig, document.getElementById("ctrl-maxdim").value);
+        renderSourceSizeTags(fullOrig, evalShp, fullOrig[0] * fullOrig[1] * fullOrig[2], null);
+      } else {
+        renderSourceSizeTags(null);
+      }
     }
   }
 
   document.getElementById("preset-select").addEventListener("change", updateSourcePreviewFromPreset);
+  document.getElementById("ctrl-maxdim").addEventListener("change", () => {
+    if (state.inputMode === "preset") {
+      updateSourcePreviewFromPreset();
+    } else if (state.uploadedFile) {
+      showUploadPreview(state.uploadedFile);
+    }
+  });
   document.querySelectorAll(".chip-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       setInputMode("preset");
-      document.getElementById("preset-select").value = btn.dataset.preset;
-      updateSourcePreviewFromPreset();
+      const sel = document.getElementById("preset-select");
+      if (state.presetsByName[btn.dataset.preset]) {
+        sel.value = btn.dataset.preset;
+        updateSourcePreviewFromPreset();
+      }
     });
   });
 
@@ -242,28 +359,59 @@
       showUploadPreview(state.uploadedFile);
     } else {
       document.getElementById("source-preview-img").removeAttribute("src");
-      document.getElementById("source-preview-title").textContent = "Awaiting image upload";
-      document.getElementById("source-preview-desc").textContent = "Select or drop any .png, .jpg, .tif, .npy, .npz, or .mat file.";
+      document.getElementById("source-preview-title").textContent = "Waiting for file";
+      document.getElementById("source-preview-desc").textContent = "Choose any .png, .jpg, .tif, .bmp, .webp, .npy, .npz, or .mat file.";
+      renderSourceSizeTags(null);
     }
   }
 
   document.getElementById("mode-btn-preset").addEventListener("click", () => setInputMode("preset"));
   document.getElementById("mode-btn-upload").addEventListener("click", () => setInputMode("upload"));
 
-  function showUploadPreview(fileObj) {
+  async function showUploadPreview(fileObj) {
     const ext = fileObj.filename.split(".").pop().toLowerCase();
-    document.getElementById("upload-meta").textContent = `Ready: ${fileObj.filename} (${fileObj.sizeLabel})`;
+    document.getElementById("upload-meta").textContent = `Selected: ${fileObj.filename} (${fileObj.sizeLabel})`;
     document.getElementById("source-preview-title").textContent = fileObj.filename;
-    document.getElementById("source-preview-desc").textContent = `Custom upload (${fileObj.sizeLabel}) — click Run Live JSCC Simulation to evaluate.`;
-    if (["png", "jpg", "jpeg", "bmp"].includes(ext)) {
+    document.getElementById("source-preview-desc").textContent = `Uploaded file: ${fileObj.sizeLabel} — inspecting dimensions...`;
+    renderSourceSizeTags(null);
+    if (["png", "jpg", "jpeg", "bmp", "webp"].includes(ext)) {
       document.getElementById("source-preview-img").src = fileObj.b64;
     } else {
       document.getElementById("source-preview-img").removeAttribute("src");
+    }
+
+    try {
+      const resp = await fetch(apiUrl("/api/preview-upload"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          filename: fileObj.filename,
+          image_b64: fileObj.b64,
+          max_dim: document.getElementById("ctrl-maxdim").value,
+        }),
+      });
+      if (!resp.ok) {
+        const errData = await resp.json().catch(() => ({}));
+        throw new Error(errData.error || `HTTP ${resp.status}`);
+      }
+      const info = await resp.json();
+      if (state.inputMode === "upload" && state.uploadedFile && state.uploadedFile.filename === fileObj.filename) {
+        document.getElementById("source-preview-img").src = info.preview_b64;
+        document.getElementById("source-preview-title").textContent = `${fileObj.filename}`;
+        document.getElementById("source-preview-desc").textContent = `${info.modality.toUpperCase()} · Original: ${info.original_shape.join(" x ")} → Final Eval: ${info.eval_shape.join(" x ")}`;
+        renderSourceSizeTags(info.original_shape, info.eval_shape, info.original_raw_bytes, info.upload_file_bytes);
+      }
+    } catch (err) {
+      document.getElementById("source-preview-desc").textContent = `Ready (${fileObj.sizeLabel}). Preview note: ${err.message}`;
     }
   }
 
   function handleSelectedFile(file) {
     if (!file) return;
+    if (file.size > 32 * 1024 * 1024) {
+      document.getElementById("upload-meta").textContent = `File too large (${(file.size / (1024 * 1024)).toFixed(1)} MB; limit is 32 MB).`;
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       state.uploadedFile = {
@@ -274,12 +422,19 @@
       setInputMode("upload");
       showUploadPreview(state.uploadedFile);
     };
+    reader.onerror = () => {
+      document.getElementById("upload-meta").textContent = "Could not read the selected file.";
+    };
     reader.readAsDataURL(file);
   }
 
   const dropzone = document.getElementById("upload-dropzone");
   const fileInput = document.getElementById("file-input");
-  fileInput.addEventListener("change", (e) => handleSelectedFile(e.target.files[0]));
+  fileInput.addEventListener("change", (e) => {
+    if (e.target.files && e.target.files[0]) {
+      handleSelectedFile(e.target.files[0]);
+    }
+  });
   dropzone.addEventListener("dragover", (e) => {
     e.preventDefault();
     dropzone.classList.add("dragover");
@@ -314,7 +469,7 @@
     const methods = Array.from(document.querySelectorAll("#methods-checkboxes input:checked")).map((i) => i.value);
 
     if (methods.length === 0) {
-      status.textContent = "Please select at least one method.";
+      status.textContent = "Select at least one method.";
       status.classList.add("error");
       return;
     }
@@ -331,10 +486,16 @@
     };
 
     if (state.inputMode === "preset") {
-      body.preset_name = document.getElementById("preset-select").value;
+      const presetVal = document.getElementById("preset-select").value;
+      if (!presetVal) {
+        status.textContent = "No dataset loaded yet. Check backend connection.";
+        status.classList.add("error");
+        return;
+      }
+      body.preset_name = presetVal;
     } else {
       if (!state.uploadedFile) {
-        status.textContent = "Please upload an image file first, or switch to a tested dataset.";
+        status.textContent = "Upload an image file first, or switch to Tested Datasets.";
         status.classList.add("error");
         return;
       }
@@ -344,21 +505,21 @@
 
     btn.disabled = true;
     status.classList.remove("error");
-    status.textContent = "Running JSCC-UEP optimization, FEC decoding, and baselines...";
+    status.textContent = "Running simulation...";
 
     try {
-      const resp = await fetch("/api/evaluate", {
+      const resp = await fetch(apiUrl("/api/evaluate"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
       const data = await resp.json();
       if (!resp.ok) {
-        throw new Error(data.error || "Evaluation failed");
+        throw new Error(data.error || `HTTP ${resp.status}`);
       }
       state.lastEvalResult = data;
       renderEvalOutput(data);
-      status.textContent = `Completed in ${data.total_elapsed_s}s (${data.results.length} methods evaluated).`;
+      status.textContent = `Done in ${data.total_elapsed_s}s (${data.results.length} methods).`;
     } catch (err) {
       status.textContent = `Error: ${err.message}`;
       status.classList.add("error");
@@ -374,22 +535,30 @@
     const info = data.image_info;
     const ch = data.channel_profile;
     document.getElementById("source-preview-img").src = data.original_preview_b64;
-    document.getElementById("res-title").textContent = `Results for ${info.name} (${info.eval_shape.join("x")}, ${info.modality})`;
+    document.getElementById("res-title").textContent = `${info.name} (${info.eval_shape.join("x")}, ${info.modality})`;
     document.getElementById("res-subtitle").textContent =
-      `Channel: ${ch.case_name} | Avg SNR: ${ch.avg_snr_db.toFixed(1)} dB | Raw Uncoded BER: ${fmtBer(ch.avg_uncoded_ber)} | Spectral: ${info.spectral_mode_used} | Wavelet: ${info.wavelet} | Runtime: ${data.total_elapsed_s}s`;
+      `${ch.case_name} | Avg SNR: ${ch.avg_snr_db.toFixed(1)} dB | Raw BER: ${fmtBer(ch.avg_uncoded_ber)} | Spectral: ${info.spectral_mode_used} | Wavelet: ${info.wavelet} | ${data.total_elapsed_s}s`;
 
-    // Visual Cards
+    const origDimStr = info.original_shape.join(" x ");
+    const evalDimStr = info.eval_shape.join(" x ");
+    const sizeBar = document.getElementById("size-summary-bar");
+    sizeBar.innerHTML = `
+      <span>Original Size: <strong>${origDimStr}</strong> (${fmtBytes(info.original_raw_bytes)} raw${info.upload_file_bytes ? `, file ${fmtBytes(info.upload_file_bytes)}` : ""})</span>
+      <span>Final Image Size: <strong>${evalDimStr}</strong> (${fmtBytes(info.eval_raw_bytes)} raw)${info.was_resized ? " · Downsampled to Max Spatial Size" : " · Unchanged"}</span>
+    `;
+
     const reconGrid = document.getElementById("recon-grid");
-    const multiBandNote = info.bands >= 4 ? " (False-Color Preview)" : "";
+    const multiBandNote = info.bands >= 4 ? " (False-Color)" : "";
     const cards = [
       `
       <div class="recon-card">
         <img src="${data.original_preview_b64}" alt="Original" />
         <div class="recon-card-body">
-          <h4>Original Input${multiBandNote} <span class="badge badge-ok">Ref</span></h4>
-          <div class="recon-stat-row"><span>Shape</span><strong>${info.eval_shape.join(" x ")}</strong></div>
-          <div class="recon-stat-row"><span>Raw Storage</span><strong>8.00 bpp/band</strong></div>
-          <div class="recon-stat-row"><span>Raw + Rc=1/2 FEC</span><strong>16.00 bpp/band</strong></div>
+          <h4>Reference${multiBandNote} <span class="badge badge-ok">Orig</span></h4>
+          <div class="recon-stat-row"><span>Original Size</span><strong>${origDimStr} (${fmtBytes(info.original_raw_bytes)})</strong></div>
+          <div class="recon-stat-row"><span>Eval Size</span><strong>${evalDimStr} (${fmtBytes(info.eval_raw_bytes)})</strong></div>
+          <div class="recon-stat-row"><span>File Size</span><strong>${fmtBytes(info.upload_file_bytes)}</strong></div>
+          <div class="recon-stat-row"><span>Raw / +Rc=1/2</span><strong>8.00 / 16.00 bpp</strong></div>
         </div>
       </div>`,
       ...data.results.map((r) => {
@@ -397,50 +566,54 @@
         const badge = r.catastrophic_failure
           ? `<span class="badge badge-fail">COLLAPSE</span>`
           : isProp
-          ? `<span class="badge badge-ok">UEP OK</span>`
+          ? `<span class="badge badge-ok">UEP</span>`
           : `<span class="badge badge-warn">OK</span>`;
         const samRow =
           info.bands > 1
-            ? `<div class="recon-stat-row"><span>SAM (&deg;)</span><strong>${r.sam_deg.toFixed(2)}&deg;</strong></div>`
+            ? `<div class="recon-stat-row"><span>SAM</span><strong>${fmtNum(r.sam_deg, 2)}&deg;</strong></div>`
             : "";
+        const finalDim = r.recon_shape ? r.recon_shape.join("x") : evalDimStr;
         return `
         <div class="recon-card ${isProp ? "proposed" : ""} ${r.catastrophic_failure ? "collapsed" : ""}">
           <img src="${r.preview_b64}" alt="${escapeHtml(r.label)}" />
           <div class="recon-card-body">
             <h4>${escapeHtml(r.label)} ${badge}</h4>
-            <div class="recon-stat-row"><span>PSNR / RMSE</span><strong>${r.psnr_db.toFixed(2)} dB / ${r.rmse.toFixed(2)}</strong></div>
-            <div class="recon-stat-row"><span>SSIM</span><strong>${r.ssim.toFixed(4)}</strong></div>
+            <div class="recon-stat-row"><span>Final Size</span><strong>${finalDim} · ${fmtBytes(r.channel_bytes)}</strong></div>
+            <div class="recon-stat-row"><span>Src / Ch Stream</span><strong>${fmtBytes(r.source_bytes)} / ${fmtBytes(r.channel_bytes)}</strong></div>
+            <div class="recon-stat-row"><span>PSNR / RMSE</span><strong>${fmtNum(r.psnr_db, 2)} dB / ${fmtNum(r.rmse, 2)}</strong></div>
+            <div class="recon-stat-row"><span>SSIM</span><strong>${fmtNum(r.ssim, 4)}</strong></div>
             ${samRow}
             <div class="recon-stat-row"><span>Post-FEC BER</span><strong>${fmtBer(r.post_fec_ber)}</strong></div>
-            <div class="recon-stat-row"><span>Eff. FEC / Ch.</span><strong>${r.effective_fec_rate.toFixed(2)} / ${r.channel_bpp.toFixed(2)} bpp</strong></div>
+            <div class="recon-stat-row"><span>Eff. Rc / Rate</span><strong>${fmtNum(r.effective_fec_rate, 2)} / ${fmtNum(r.channel_bpp, 2)} bpp</strong></div>
           </div>
         </div>`;
       }),
     ];
     reconGrid.innerHTML = cards.join("");
 
-    // Metrics Table
     const tbody = document.getElementById("live-metrics-body");
     tbody.innerHTML = data.results
       .map((r) => {
         const statusBadge = r.catastrophic_failure
           ? `<span class="badge badge-fail">Collapse (&lt;15 dB)</span>`
-          : `<span class="badge badge-ok">Success</span>`;
+          : `<span class="badge badge-ok">OK</span>`;
+        const finalDim = r.recon_shape ? r.recon_shape.join("x") : evalDimStr;
         return `
         <tr class="${r.method === "jscc_uep_rcpc" ? "row-best" : r.catastrophic_failure ? "row-fail" : ""}">
           <td><strong>${escapeHtml(r.label)}</strong></td>
-          <td class="num">${r.target_bpp.toFixed(2)}</td>
-          <td class="num">${r.source_bpp.toFixed(3)}</td>
-          <td class="num">${r.channel_bpp.toFixed(3)}</td>
-          <td class="num"><strong>${r.effective_fec_rate.toFixed(2)}</strong></td>
-          <td class="num">${r.net_compression_ratio.toFixed(1)}x</td>
+          <td class="num">${finalDim} (${fmtBytes(r.channel_bytes)})</td>
+          <td class="num">${fmtNum(r.target_bpp, 2)}</td>
+          <td class="num">${fmtNum(r.source_bpp, 3)}</td>
+          <td class="num">${fmtNum(r.channel_bpp, 3)}</td>
+          <td class="num"><strong>${fmtNum(r.effective_fec_rate, 2)}</strong></td>
+          <td class="num">${fmtNum(r.net_compression_ratio, 1)}x</td>
           <td class="num">${fmtBer(r.raw_channel_ber)}</td>
           <td class="num">${fmtBer(r.post_fec_ber)}</td>
-          <td class="num">${(r.crc_drop_rate * 100).toFixed(1)}%</td>
-          <td class="num">${r.rmse.toFixed(2)}</td>
-          <td class="num"><strong>${r.psnr_db.toFixed(2)}</strong></td>
-          <td class="num">${r.ssim.toFixed(4)}</td>
-          <td class="num">${info.bands > 1 ? `${r.sam_deg.toFixed(2)}&deg;` : "-"}</td>
+          <td class="num">${fmtNum(r.crc_drop_rate * 100, 1)}%</td>
+          <td class="num">${fmtNum(r.rmse, 2)}</td>
+          <td class="num"><strong>${fmtNum(r.psnr_db, 2)}</strong></td>
+          <td class="num">${fmtNum(r.ssim, 4)}</td>
+          <td class="num">${info.bands > 1 ? `${fmtNum(r.sam_deg, 2)}&deg;` : "-"}</td>
           <td class="status-cell">${statusBadge}</td>
         </tr>`;
       })
@@ -476,22 +649,22 @@
     const gridLines = [-15, -10, -5, 0, 5, 10, 15]
       .map((gv) => {
         const y = toY(gv).toFixed(1);
-        return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="${gv === 0 ? "#9ab" : "#e8eef4"}" stroke-dasharray="${gv === 0 ? "4,3" : "none"}" />
-                <text x="${padL - 6}" y="${Number(y) + 3}" font-size="10" text-anchor="end" fill="#526273">${gv}</text>`;
+        return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="${gv === 0 ? "#a4a399" : "#ebeae4"}" stroke-dasharray="${gv === 0 ? "4,3" : "none"}" />
+                <text x="${padL - 6}" y="${Number(y) + 3}" font-size="10" text-anchor="end" fill="#62625c">${gv}</text>`;
       })
       .join("");
 
     wrap.innerHTML = `
       <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="64-Subcarrier OFDM SNR Profile">
         ${gridLines}
-        <polyline fill="none" stroke="#0b6e4f" stroke-width="2.2" points="${scPts}" />
-        <polyline fill="none" stroke="#2e86ab" stroke-width="1.8" stroke-dasharray="5,3" points="${wfPts}" />
-        <line x1="${padL}" y1="${yZero}" x2="${w - padR}" y2="${yZero}" stroke="#8899aa" stroke-width="0.8" />
-        <text x="${w / 2}" y="${h - 5}" font-size="10.5" text-anchor="middle" fill="#526273">OFDM Subcarrier Index (k = 1..${sc.length})</text>
-        <rect x="${padL + 10}" y="4" width="12" height="3" fill="#0b6e4f" />
-        <text x="${padL + 26}" y="9" font-size="10" fill="#14212e">Equal-Power Profile</text>
-        <rect x="${padL + 145}" y="4" width="12" height="3" fill="#2e86ab" />
-        <text x="${padL + 161}" y="9" font-size="10" fill="#14212e">Water-Filling Power</text>
+        <polyline fill="none" stroke="#175c4b" stroke-width="2" points="${scPts}" />
+        <polyline fill="none" stroke="#25537a" stroke-width="1.6" stroke-dasharray="5,3" points="${wfPts}" />
+        <line x1="${padL}" y1="${yZero}" x2="${w - padR}" y2="${yZero}" stroke="#8c8b82" stroke-width="0.8" />
+        <text x="${w / 2}" y="${h - 5}" font-size="10.5" text-anchor="middle" fill="#62625c">OFDM Subcarrier Index (k = 1..${sc.length})</text>
+        <rect x="${padL + 10}" y="4" width="12" height="3" fill="#175c4b" />
+        <text x="${padL + 26}" y="9" font-size="10" fill="#1c1c1a">Equal-Power Profile</text>
+        <rect x="${padL + 145}" y="4" width="12" height="3" fill="#25537a" />
+        <text x="${padL + 161}" y="9" font-size="10" fill="#1c1c1a">Water-Filling Power</text>
       </svg>`;
   }
 
@@ -518,7 +691,7 @@
     const rcpcRes = data.results.find((r) => r.method === "jscc_uep_rcpc") || data.results.find((r) => r.tier_allocation && r.tier_allocation.length > 0);
     const tbody = document.getElementById("tier-alloc-body");
     if (!rcpcRes || !rcpcRes.tier_allocation || rcpcRes.tier_allocation.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7" class="muted-label">Select JSCC-UEP (RCPC) or JSCC-UEP (LDPC) to inspect per-tier Lagrangian allocation.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" class="empty-cell">Select JSCC-UEP (RCPC) or (LDPC) to inspect per-tier allocation.</td></tr>`;
       return;
     }
 
@@ -555,7 +728,23 @@
   });
 
   // ---------------- Boot ----------------
-  Promise.all([loadOverview(), loadMasterTable()]).catch((err) => {
-    console.error("Failed to initialize workbench:", err);
-  });
+  async function boot() {
+    const ok = await resolveApiBase();
+    if (!ok) {
+      showConnectionBanner("Backend API is not reachable. Start the local server with: .venv/bin/python web/server.py --port 8765");
+      document.getElementById("master-table-body").innerHTML =
+        `<tr><td colspan="14" class="empty-cell">Backend server is offline.</td></tr>`;
+      document.getElementById("preset-meta").textContent = "Server offline.";
+      return;
+    }
+
+    hideConnectionBanner();
+    try {
+      await Promise.all([loadOverview(), loadMasterTable()]);
+    } catch (err) {
+      showConnectionBanner(`Failed to load benchmark data: ${err.message}`);
+    }
+  }
+
+  boot();
 })();

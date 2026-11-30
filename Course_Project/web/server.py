@@ -249,7 +249,7 @@ class JSCCWorkbenchState:
         im.save(buf, format="PNG")
         return buf.getvalue()
 
-    def load_cube_from_request(self, payload: Dict[str, Any]) -> Tuple[ImageCube, Tuple[int, int, int]]:
+    def load_cube_from_request(self, payload: Dict[str, Any]) -> Tuple[ImageCube, Tuple[int, int, int], int]:
         preset_name = payload.get("preset_name")
         max_dim = payload.get("max_dim", 512)
         max_dim_int = int(max_dim) if max_dim not in (None, "", "native", 0) else None
@@ -258,6 +258,7 @@ class JSCCWorkbenchState:
             path = self.resolve_preset_path(str(preset_name))
             if path is None or not path.exists():
                 raise ValueError(f"Unknown tested benchmark preset: {preset_name}")
+            file_bytes = int(path.stat().st_size)
             cube = load_image_cube(path)
         else:
             b64_data = str(payload.get("image_b64", "")).strip()
@@ -267,19 +268,28 @@ class JSCCWorkbenchState:
             if "," in b64_data and b64_data.startswith("data:"):
                 b64_data = b64_data.split(",", 1)[1]
             raw_bytes = base64.b64decode(b64_data)
-            if len(raw_bytes) > 32 * 1024 * 1024:
+            file_bytes = len(raw_bytes)
+            if file_bytes > 32 * 1024 * 1024:
                 raise ValueError("Uploaded file exceeds 32 MB limit.")
 
             suffix = Path(filename).suffix.lower() or ".png"
-            if suffix not in IMAGE_EXTENSIONS:
-                raise ValueError(f"Unsupported format '{suffix}'. Supported: {sorted(IMAGE_EXTENSIONS)}")
+            allowed_exts = set(IMAGE_EXTENSIONS) | {".webp"}
+            if suffix not in allowed_exts:
+                raise ValueError(f"Unsupported format '{suffix}'. Supported: {sorted(allowed_exts)}")
 
+            safe_stem = "".join(ch if ch.isalnum() or ch in ("-", "_") else "_" for ch in Path(filename).stem)[:48] or "upload"
             with tempfile.TemporaryDirectory() as tmpdir:
-                tmp_path = Path(tmpdir) / (Path(filename).stem[:48] + suffix)
+                tmp_path = Path(tmpdir) / f"{safe_stem}{suffix}"
                 tmp_path.write_bytes(raw_bytes)
+                if suffix == ".webp":
+                    im_webp = Image.open(tmp_path)
+                    png_path = Path(tmpdir) / f"{safe_stem}.png"
+                    im_webp.save(png_path, format="PNG")
+                    tmp_path = png_path
                 cube = load_image_cube(tmp_path)
                 # Normalize [0, 1] float cubes saved in .npy/.npz/.tif cleanly to [0, 255]
-                if float(np.max(cube.data)) <= 1.0 + 1e-6 and float(np.max(cube.data)) > 0.0:
+                max_val = float(np.max(cube.data))
+                if 0.0 < max_val <= 1.0 + 1e-6:
                     cube.data = np.clip(cube.data * 255.0, 0.0, 255.0)
 
         orig_shape = cube.shape_hwc
@@ -301,7 +311,27 @@ class JSCCWorkbenchState:
                 band_names=cube.band_names,
                 rgb_proxy_bands=cube.rgb_proxy_bands,
             )
-        return cube, orig_shape
+        return cube, orig_shape, file_bytes
+
+    def preview_upload(self, payload: Dict[str, Any]) -> Dict[str, Any]:
+        """Decode an uploaded image or spectral cube and return metadata + PNG preview."""
+        cube, orig_shape, file_bytes = self.load_cube_from_request(payload)
+        orig_raw_bytes = int(orig_shape[0]) * int(orig_shape[1]) * int(orig_shape[2])
+        eval_raw_bytes = int(cube.n_samples)
+        return _sanitize_json(
+            {
+                "name": cube.name,
+                "shape": list(orig_shape),
+                "original_shape": list(orig_shape),
+                "eval_shape": list(cube.shape_hwc),
+                "upload_file_bytes": file_bytes,
+                "original_raw_bytes": orig_raw_bytes,
+                "eval_raw_bytes": eval_raw_bytes,
+                "was_resized": list(orig_shape) != list(cube.shape_hwc),
+                "modality": cube.modality,
+                "preview_b64": _array_to_png_b64(cube.to_rgb_preview()),
+            }
+        )
 
     def _get_artifacts(
         self,
@@ -330,7 +360,7 @@ class JSCCWorkbenchState:
 
     def evaluate(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         t_start = time.time()
-        cube, orig_shape = self.load_cube_from_request(payload)
+        cube, orig_shape, file_bytes = self.load_cube_from_request(payload)
 
         channel_case = str(payload.get("channel_case", "case_a"))
         if channel_case not in ("case_a", "case_b"):
@@ -452,6 +482,8 @@ class JSCCWorkbenchState:
                 )[:12]
 
             rec_vis = cube.to_rgb_preview(res.reconstructed)
+            src_bytes = int(round((src_bpp * cube.n_samples) / 8.0))
+            ch_bytes = int(round((ch_bpp * cube.n_samples) / 8.0))
             eval_results.append(
                 {
                     "method": m,
@@ -459,6 +491,9 @@ class JSCCWorkbenchState:
                     "target_bpp": round(target_bpp, 3),
                     "source_bpp": round(src_bpp, 4),
                     "channel_bpp": round(ch_bpp, 4),
+                    "source_bytes": src_bytes,
+                    "channel_bytes": ch_bytes,
+                    "recon_shape": [int(x) for x in res.reconstructed.shape],
                     "effective_fec_rate": round(eff_rc, 4),
                     "net_compression_ratio": round(8.0 / ch_bpp, 2),
                     "raw_channel_ber": round(avg_raw_ber, 6),
@@ -477,12 +512,18 @@ class JSCCWorkbenchState:
             )
 
         sp_used = arts["spectral_mode"] if arts and "spectral_mode" in arts else spectral_mode
+        orig_raw_bytes = int(orig_shape[0]) * int(orig_shape[1]) * int(orig_shape[2])
+        eval_raw_bytes = int(cube.n_samples)
         return _sanitize_json(
             {
                 "image_info": {
                     "name": cube.name,
                     "original_shape": list(orig_shape),
                     "eval_shape": list(cube.shape_hwc),
+                    "upload_file_bytes": file_bytes,
+                    "original_raw_bytes": orig_raw_bytes,
+                    "eval_raw_bytes": eval_raw_bytes,
+                    "was_resized": list(orig_shape) != list(cube.shape_hwc),
                     "modality": cube.modality,
                     "bands": cube.n_bands,
                     "spectral_mode_used": sp_used,
@@ -518,8 +559,12 @@ class JSCCWorkbenchState:
         ms_sam_10 = float(ms_klt[ms_klt["avg_snr_db"] == 10.0]["sam_deg"].mean())
 
         clean_50 = comp_df[(comp_df["condition"] == "noiseless_clean") & (comp_df["target_bpp"] == 0.50)]
-        prop_c50 = float(clean_50[clean_50["mechanism"] == "Proposed Tiered DWT-Quadtree + RCPC UEP"]["rmse"].mean())
-        pcm_c50 = float(clean_50[clean_50["mechanism"] == "Raw Spatial PCM + RCPC (Rc=1/2)"]["rmse"].mean())
+        prop_c50 = float(
+            clean_50[clean_50["mechanism"].astype(str).str.startswith("Proposed Tiered DWT-Quadtree + RCPC UEP")]["rmse"].mean()
+        )
+        pcm_c50 = float(
+            clean_50[clean_50["mechanism"].astype(str).str.startswith("Raw Spatial PCM + RCPC")]["rmse"].mean()
+        )
 
         figs = [f for f in FIGURE_CATALOG if (RESULTS_DIR / "figures" / f["file"]).exists()]
         vis = [v for v in VISUAL_CATALOG if (RESULTS_DIR / "visuals" / v["file"]).exists()]
@@ -559,15 +604,27 @@ STATE = JSCCWorkbenchState()
 class JSCCRequestHandler(BaseHTTPRequestHandler):
     """HTTP handler serving static frontend, repository plots, and live evaluation JSON APIs."""
 
-    server_version = "JSCCWorkbench/1.0"
+    server_version = "JSCCImageTool/1.0"
 
     def log_message(self, format: str, *args: Any) -> None:
         # Suppress noisy per-asset access logs while keeping errors visible
         return
 
+    def _send_cors_headers(self) -> None:
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+
+    def do_OPTIONS(self) -> None:
+        self.send_response(HTTPStatus.NO_CONTENT)
+        self._send_cors_headers()
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
     def _send_json(self, data: Any, status: int = HTTPStatus.OK) -> None:
         body = json.dumps(data).encode("utf-8")
         self.send_response(status)
+        self._send_cors_headers()
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
@@ -584,6 +641,7 @@ class JSCCRequestHandler(BaseHTTPRequestHandler):
         mime, _ = mimetypes.guess_type(str(target))
         data = target.read_bytes()
         self.send_response(HTTPStatus.OK)
+        self._send_cors_headers()
         self.send_header("Content-Type", mime or "application/octet-stream")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
@@ -596,6 +654,14 @@ class JSCCRequestHandler(BaseHTTPRequestHandler):
         if path == "/" or path == "/index.html":
             self._send_file(STATIC_DIR, "index.html")
             return
+        if path in ("/styles.css", "/app.js"):
+            self._send_file(STATIC_DIR, path.lstrip("/"))
+            return
+        if path == "/favicon.ico":
+            self.send_response(HTTPStatus.NO_CONTENT)
+            self._send_cors_headers()
+            self.end_headers()
+            return
         if path.startswith("/static/"):
             self._send_file(STATIC_DIR, path[len("/static/"):])
             return
@@ -605,7 +671,7 @@ class JSCCRequestHandler(BaseHTTPRequestHandler):
         if path.startswith("/results/visuals/"):
             self._send_file(RESULTS_DIR / "visuals", path[len("/results/visuals/"):])
             return
-        if path == "/documentation/Final_Report_2023112004_DIP_JSSC.pdf":
+        if path in ("/report.pdf", "/documentation/Final_Report_2023112004_DIP_JSSC.pdf"):
             self._send_file(DOCS_DIR, "Final_Report_2023112004_DIP_JSSC.pdf")
             return
         if path == "/api/health":
@@ -624,6 +690,7 @@ class JSCCRequestHandler(BaseHTTPRequestHandler):
                 self.send_error(HTTPStatus.NOT_FOUND, "Preset image not found")
                 return
             self.send_response(HTTPStatus.OK)
+            self._send_cors_headers()
             self.send_header("Content-Type", "image/png")
             self.send_header("Content-Length", str(len(png)))
             self.send_header("Cache-Control", "max-age=3600")
@@ -635,7 +702,7 @@ class JSCCRequestHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
-        if parsed.path != "/api/evaluate":
+        if parsed.path not in ("/api/evaluate", "/api/preview-upload"):
             self.send_error(HTTPStatus.NOT_FOUND, "Endpoint not found")
             return
 
@@ -646,6 +713,9 @@ class JSCCRequestHandler(BaseHTTPRequestHandler):
                 return
             raw_body = self.rfile.read(content_len)
             payload = json.loads(raw_body.decode("utf-8"))
+            if parsed.path == "/api/preview-upload":
+                self._send_json(STATE.preview_upload(payload))
+                return
             result = STATE.evaluate(payload)
             self._send_json(result)
         except Exception as exc:
@@ -653,13 +723,13 @@ class JSCCRequestHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run interactive JSCC-UEP research web dashboard.")
+    parser = argparse.ArgumentParser(description="Run interactive JSCC-UEP image channel simulator.")
     parser.add_argument("--host", default="127.0.0.1", help="Bind address (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8765, help="Port number (default: 8765)")
     args = parser.parse_args()
 
     srv = ThreadingHTTPServer((args.host, args.port), JSCCRequestHandler)
-    print(f"JSCC-UEP Interactive Workbench running at http://{args.host}:{args.port}")
+    print(f"JSCC-UEP Image Channel Tool running at http://{args.host}:{args.port}")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

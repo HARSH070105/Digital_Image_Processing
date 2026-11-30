@@ -3,84 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JSCC-UEP Spectrum-Agnostic Image Transmission Workbench</title>
+  <title>JSCC-UEP Image Simulator</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-badge">JSCC</div>
-        <div>
-          <h1>Spectrum-Agnostic JSCC-UEP Workbench</h1>
-          <p class="brand-sub">Harsh Kapoor (2023112004) &middot; SPCRC, IIIT Hyderabad &middot; BW / RGB / Multispectral OFDM</p>
-        </div>
+        <h1>JSCC-UEP Image Simulator</h1>
+        <span class="brand-tag">BW &middot; RGB &middot; Multispectral OFDM</span>
       </div>
       <div class="topbar-actions">
         <nav class="nav-tabs" role="tablist">
-          <button class="nav-tab active" data-tab="results">Major Results</button>
-          <button class="nav-tab" data-tab="evaluator">Live Image Tester</button>
-          <button class="nav-tab" data-tab="architecture">Architecture</button>
+          <button class="nav-tab active" data-tab="results">Results</button>
+          <button class="nav-tab" data-tab="evaluator">Image Tester</button>
+          <button class="nav-tab" data-tab="architecture">Method</button>
         </nav>
-        <a id="pdf-report-btn" class="btn-outline" href="/documentation/Final_Report_2023112004_DIP_JSSC.pdf" target="_blank" rel="noopener">
-          IEEE Report (PDF)
-        </a>
+        <a id="pdf-report-btn" class="btn-outline" href="report.pdf" target="_blank" rel="noopener">Report</a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- ==================== TAB 1: MAJOR RESULTS ==================== -->
+    <div id="connection-banner" class="notice-banner hidden"></div>
+
+    <!-- ==================== TAB 1: RESULTS ==================== -->
     <section id="tab-results" class="tab-panel active">
-      <div class="hero-card">
-        <div class="hero-copy">
-          <span class="eyebrow">Verified Research Summary &middot; 15 Benchmarks &middot; 7/7 Unit Tests Passing</span>
-          <h2>Eliminating Decoder Collapse Under Unequal Subcarrier Noise Without Retraining</h2>
-          <p>
-            Combining Karhunen&ndash;Lo&egrave;ve spectral compaction, 2D-DWT subband-tiered quadtree coding with 16-bit CRC isolation,
-            and Discrete Lagrangian allocation over nested short-block RCPC codes keeps catastrophic failure at <strong>0.0% down to 0 dB SNR</strong>
-            while preserving <strong>8&times;&ndash;32&times; net post-FEC bandwidth reduction</strong> across grayscale, color RGB, and multispectral imagery.
+      <div class="intro-row">
+        <div>
+          <h2>Benchmark Results Summary</h2>
+          <p class="muted-text">
+            Measured distortion, source/channel bitrates, and pre/post-FEC error rates across grayscale, RGB, and multispectral imagery over unequal OFDM channels.
           </p>
-          <div class="hero-cta-row">
-            <button class="btn-primary" id="jump-to-evaluator">Chuck in an Image / Test Preset &rarr;</button>
-            <button class="btn-secondary" id="jump-to-table">Explore Unified Rate &amp; BER Table</button>
-          </div>
         </div>
-        <div class="kpi-grid" id="kpi-grid">
-          <div class="kpi-card highlight">
-            <div class="kpi-label">Severe-Fading Collapse Rate (0 dB Case A)</div>
-            <div class="kpi-value" id="kpi-fail">0.0%</div>
-            <div class="kpi-sub">vs. <span id="kpi-eep-fail">97.1%</span> EEP SPIHT</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">0 dB Grayscale Gain Over EEP</div>
-            <div class="kpi-value" id="kpi-gain">+16.04 dB</div>
-            <div class="kpi-sub">JSCC-UEP <span id="kpi-psnr0">24.79 dB</span> (0.50 bpp)</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Multispectral 8/16-Band Cube PSNR</div>
-            <div class="kpi-value" id="kpi-ms-psnr">31.17 &ndash; 36.93 dB</div>
-            <div class="kpi-sub">SAM <span id="kpi-ms-sam">3.19&deg;</span> at 10 dB Case A</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Post-FEC Net Compression Gain</div>
-            <div class="kpi-value" id="kpi-comp">8x &ndash; 32x</div>
-            <div class="kpi-sub"><span id="kpi-comp-gain">2.62x</span> lower RMSE vs. Raw PCM+FEC</div>
-          </div>
+        <button type="button" class="btn-primary" id="jump-to-evaluator">Test an Image</button>
+      </div>
+
+      <div class="summary-strip" id="kpi-grid">
+        <div class="stat-cell">
+          <span class="stat-label">0 dB Case A Collapse Rate</span>
+          <span class="stat-value accent" id="kpi-fail">0.0%</span>
+          <span class="stat-note">EEP SPIHT: <span id="kpi-eep-fail">97.1%</span></span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">0 dB Grayscale Gain over EEP</span>
+          <span class="stat-value" id="kpi-gain">+16.04 dB</span>
+          <span class="stat-note">JSCC-UEP: <span id="kpi-psnr0">24.79 dB</span> (0.50 bpp)</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">Multispectral 8/16-Band PSNR</span>
+          <span class="stat-value" id="kpi-ms-psnr">31.17 &ndash; 36.93 dB</span>
+          <span class="stat-note">SAM <span id="kpi-ms-sam">3.19&deg;</span> at 10 dB Case A</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">Post-FEC Bandwidth Reduction</span>
+          <span class="stat-value" id="kpi-comp">8x &ndash; 32x</span>
+          <span class="stat-note"><span id="kpi-comp-gain">2.62x</span> lower RMSE vs. Raw PCM</span>
         </div>
       </div>
 
       <!-- Unified Master Table -->
-      <div class="card" id="master-table-section">
-        <div class="card-header">
+      <div class="panel" id="master-table-section">
+        <div class="panel-head">
           <div>
-            <h3>Unified Summary: Rates, Error Rates (BER), Channels, SNRs &amp; Modalities</h3>
-            <p class="card-sub">All 72 cells from <code>unified_rates_errors_agg.csv</code> across BW (<code>lena</code>), RGB (<code>lena_color</code>), and Multispectral (<code>pavia_urban_8band</code>).</p>
+            <h3>Unified Rates &amp; Error Rates (BW, RGB, Multispectral)</h3>
+            <p class="panel-sub">Channel rate R<sub>tot</sub> = R<sub>s</sub> / R&#772;<sub>c</sub> across Case A (multipath fading) and Case B (distance attenuation).</p>
           </div>
           <div class="filters-bar">
             <label>Modality
               <select id="filter-mod">
-                <option value="ALL">All (BW, RGB, MS-8B)</option>
+                <option value="ALL">All Modalities</option>
                 <option value="BW">BW (lena)</option>
                 <option value="RGB">RGB (lena_color)</option>
                 <option value="MS-8B">MS-8B (pavia_urban_8band)</option>
@@ -93,7 +85,7 @@
                 <option value="case_b">Case B (Distance)</option>
               </select>
             </label>
-            <label>Rate (bpp/b)
+            <label>Rate (bpp/band)
               <select id="filter-rate">
                 <option value="ALL">All Rates</option>
                 <option value="0.25">0.25 (32x Net)</option>
@@ -124,7 +116,7 @@
                 <th class="num">R<sub>s</sub></th>
                 <th class="num">R<sub>ch</sub></th>
                 <th class="num">Eff. R&#772;<sub>c</sub></th>
-                <th class="num">Raw Ch. BER</th>
+                <th class="num">Raw BER</th>
                 <th class="num">JSCC Post-FEC BER</th>
                 <th class="num">JSCC-UEP (RCPC) RMSE / PSNR</th>
                 <th class="num">LDPC PSNR</th>
@@ -138,54 +130,54 @@
         </div>
       </div>
 
-      <!-- Research Plots & Visual Comparisons Gallery -->
-      <div class="card">
-        <div class="card-header">
+      <!-- Plots & Visuals Gallery -->
+      <div class="panel">
+        <div class="panel-head">
           <div>
-            <h3>Publication Plots &amp; Visual Reconstruction Grids</h3>
-            <p class="card-sub">Click any figure to inspect full resolution.</p>
+            <h3>Figures &amp; Visual Reconstructions</h3>
+            <p class="panel-sub">Click any figure to view full resolution.</p>
           </div>
-          <div class="pill-group" id="gallery-filter-pills">
-            <button class="pill active" data-cat="all">All</button>
-            <button class="pill" data-cat="rate_noise">Rate &times; Noise</button>
-            <button class="pill" data-cat="fec">FEC &amp; Channels</button>
-            <button class="pill" data-cat="compression">Post-FEC Compression</button>
-            <button class="pill" data-cat="multispectral">Multispectral &amp; RGB</button>
-            <button class="pill" data-cat="visual">Visual Grids</button>
+          <div class="filter-tabs" id="gallery-filter-pills">
+            <button type="button" class="ftab active" data-cat="all">All</button>
+            <button type="button" class="ftab" data-cat="rate_noise">Rate &times; Noise</button>
+            <button type="button" class="ftab" data-cat="fec">FEC &amp; Channels</button>
+            <button type="button" class="ftab" data-cat="compression">Compression</button>
+            <button type="button" class="ftab" data-cat="multispectral">Multispectral</button>
+            <button type="button" class="ftab" data-cat="visual">Visuals</button>
           </div>
         </div>
         <div class="gallery-grid" id="gallery-grid"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: LIVE IMAGE EVALUATOR ==================== -->
+    <!-- ==================== TAB 2: IMAGE TESTER ==================== -->
     <section id="tab-evaluator" class="tab-panel">
       <div class="evaluator-layout">
-        <div class="card config-card">
-          <div class="card-header compact">
+        <div class="panel">
+          <div class="panel-head compact">
             <div>
-              <h3>1. Select Tested Dataset or Upload Any Image</h3>
-              <p class="card-sub">Supports Grayscale, Color RGB (<code>.png/.jpg/.bmp/.tif</code>), or Multi-Band Cubes (<code>.npy/.npz/.mat/.tif</code>).</p>
+              <h3>1. Input Image</h3>
+              <p class="panel-sub">Choose a tested benchmark image or upload a grayscale, RGB, or multispectral file.</p>
             </div>
           </div>
 
           <div class="mode-switch">
-            <button type="button" class="mode-btn active" data-mode="preset" id="mode-btn-preset">Pre-Tested Benchmark Dataset (15)</button>
-            <button type="button" class="mode-btn" data-mode="upload" id="mode-btn-upload">Upload Custom Image / Spectral Cube</button>
+            <button type="button" class="mode-btn active" data-mode="preset" id="mode-btn-preset">Tested Datasets (15)</button>
+            <button type="button" class="mode-btn" data-mode="upload" id="mode-btn-upload">Upload Image</button>
           </div>
 
           <!-- Preset Selector -->
           <div id="input-panel-preset" class="input-subpanel active">
             <div class="quick-presets">
-              <span class="muted-label">Quick picks:</span>
-              <button type="button" class="chip-btn" data-preset="lena">BW: lena</button>
-              <button type="button" class="chip-btn" data-preset="barbara">BW: barbara</button>
-              <button type="button" class="chip-btn" data-preset="lena_color">RGB: lena_color</button>
-              <button type="button" class="chip-btn" data-preset="astronaut_color">RGB: astronaut</button>
-              <button type="button" class="chip-btn" data-preset="pavia_urban_8band">MS-8B: pavia_urban</button>
-              <button type="button" class="chip-btn" data-preset="indian_pines_16band">MS-16B: indian_pines</button>
+              <span class="muted-label">Quick select:</span>
+              <button type="button" class="chip-btn" data-preset="lena">lena (BW)</button>
+              <button type="button" class="chip-btn" data-preset="barbara">barbara (BW)</button>
+              <button type="button" class="chip-btn" data-preset="lena_color">lena_color (RGB)</button>
+              <button type="button" class="chip-btn" data-preset="astronaut_color">astronaut (RGB)</button>
+              <button type="button" class="chip-btn" data-preset="pavia_urban_8band">pavia_urban (8-band)</button>
+              <button type="button" class="chip-btn" data-preset="indian_pines_16band">indian_pines (16-band)</button>
             </div>
-            <label class="field-label" for="preset-select">All Verified Datasets</label>
+            <label class="field-label" for="preset-select">Dataset</label>
             <select id="preset-select" class="full-select"></select>
             <div id="preset-meta" class="meta-strip"></div>
           </div>
@@ -193,12 +185,11 @@
           <!-- Upload Dropzone -->
           <div id="input-panel-upload" class="input-subpanel">
             <label class="dropzone" id="upload-dropzone" for="file-input">
-              <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,.pgm,.npy,.npz,.mat" hidden />
-              <div class="dropzone-icon">&#8682;</div>
-              <div class="dropzone-title">Drop an image or spectral cube here, or click to browse</div>
-              <div class="dropzone-sub">PNG, JPG, TIFF, BMP, NPY, NPZ, MAT &middot; Max 32 MB</div>
+              <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,.pgm,.webp,.npy,.npz,.mat" hidden />
+              <div class="dropzone-title">Drop a file here, or click to select</div>
+              <div class="dropzone-sub">PNG, JPG, TIFF, BMP, WebP, NPY, NPZ, MAT (max 32 MB)</div>
             </label>
-            <div id="upload-meta" class="meta-strip">No file selected yet.</div>
+            <div id="upload-meta" class="meta-strip">No file selected.</div>
           </div>
 
           <div class="source-preview-box">
@@ -206,39 +197,52 @@
             <div class="source-preview-info">
               <strong id="source-preview-title">Loading preview...</strong>
               <span id="source-preview-desc" class="muted-label"></span>
+              <div id="source-size-tags" class="size-tags"></div>
             </div>
           </div>
         </div>
 
-        <div class="card config-card">
-          <div class="card-header compact">
+        <div class="panel">
+          <div class="panel-head compact">
             <div>
-              <h3>2. Configure OFDM Channel, Bitrate &amp; Methods</h3>
-              <p class="card-sub">Live simulation runs <code>JSCCTransceiver</code> directly in Python.</p>
+              <h3>2. Channel &amp; Coding Settings</h3>
+              <p class="panel-sub">Hover any <code>(i)</code> icon for parameter definitions. Runs <code>JSCCTransceiver</code> live across selected methods.</p>
             </div>
           </div>
 
           <div class="controls-grid">
             <label class="ctrl-item">
-              <span>OFDM Channel Profile</span>
+              <span class="label-row">
+                OFDM Channel
+                <span class="info-tip" tabindex="0">i<span class="tip-box">Case A simulates frequency-selective urban multipath fading with deep subcarrier notches (&lt; -14 dB). Case B models gradual frequency/distance attenuation (+6 to -6 dB).</span></span>
+              </span>
               <select id="ctrl-channel">
-                <option value="case_a">Case A: Urban Multipath Fading (Notches &lt; -14 dB)</option>
-                <option value="case_b">Case B: Distance Attenuation (+6 to -6 dB roll-off)</option>
+                <option value="case_a">Case A: Urban Multipath Fading</option>
+                <option value="case_b">Case B: Distance Attenuation</option>
               </select>
             </label>
 
             <label class="ctrl-item">
-              <span>Average SNR: <strong id="val-snr">4.0 dB</strong></span>
+              <span class="label-row">
+                Average SNR: <strong id="val-snr">4.0 dB</strong>
+                <span class="info-tip" tabindex="0">i<span class="tip-box">Mean Signal-to-Noise Ratio across all 64 OFDM subcarriers. Lower SNR increases channel bit errors and forces adaptive UEP to allocate stronger FEC parity.</span></span>
+              </span>
               <input type="range" id="ctrl-snr" min="-2" max="14" step="0.5" value="4.0" />
             </label>
 
             <label class="ctrl-item">
-              <span>Target Channel Rate: <strong id="val-bpp">0.50 bpp/band</strong> (<span id="val-netcomp">16.0x net</span>)</span>
+              <span class="label-row">
+                Target Rate: <strong id="val-bpp">0.50 bpp/band</strong> (<span id="val-netcomp">16.0x net</span>)
+                <span class="info-tip" tabindex="0">i<span class="tip-box">Total OFDM channel bit budget per pixel per band, INCLUDING FEC redundancy. Net compression = 8.0 / rate vs. uncompressed 8-bit pixels.</span></span>
+              </span>
               <input type="range" id="ctrl-bpp" min="0.25" max="1.50" step="0.05" value="0.50" />
             </label>
 
             <label class="ctrl-item">
-              <span>Wavelet Filter</span>
+              <span class="label-row">
+                Wavelet Filter
+                <span class="info-tip" tabindex="0">i<span class="tip-box">2D Discrete Wavelet Transform basis. CDF 9/7 (bior4.4) gives smoother energy compaction for photos; LeGall 5/3 (bior2.2) uses shorter taps for sharp edges.</span></span>
+              </span>
               <select id="ctrl-wavelet">
                 <option value="cdf97">CDF 9/7 (bior4.4)</option>
                 <option value="legall53">LeGall 5/3 (bior2.2)</option>
@@ -246,7 +250,10 @@
             </label>
 
             <label class="ctrl-item">
-              <span>Spectral Transform</span>
+              <span class="label-row">
+                Spectral Transform
+                <span class="info-tip" tabindex="0">i<span class="tip-box">Cross-band decorrelation before spatial DWT. KLT uses PCA to pack energy into leading eigenbands for RGB/multispectral cubes; YCbCr uses fixed ITU-R weights (C=3); Independent codes each band alone.</span></span>
+              </span>
               <select id="ctrl-spectral">
                 <option value="auto">Auto (KLT for C&ge;3, Indep. BW)</option>
                 <option value="klt">KLT (PCA Decorrelation)</option>
@@ -256,58 +263,89 @@
             </label>
 
             <label class="ctrl-item">
-              <span>Max Spatial Size (Custom Uploads)</span>
+              <span class="label-row">
+                Max Spatial Size (Uploads)
+                <span class="info-tip" tabindex="0">i<span class="tip-box">Caps the longer height/width edge of large uploads so simulation stays fast. Both original dimensions and the final simulated size are reported. Choose Native Size for zero resizing.</span></span>
+              </span>
               <select id="ctrl-maxdim">
-                <option value="256">256 px (Fast Interactive)</option>
-                <option value="512" selected>512 px (Standard Benchmark)</option>
-                <option value="native">Native Resolution</option>
+                <option value="256">256 px (Fast)</option>
+                <option value="512" selected>512 px (Standard)</option>
+                <option value="native">Native Size</option>
               </select>
             </label>
 
             <label class="ctrl-item">
-              <span>Channel Seed</span>
+              <span class="label-row">
+                Channel Seed
+                <span class="info-tip" tabindex="0">i<span class="tip-box">Random number generator seed fixing the multipath subcarrier gains and bit-error realization so runs stay reproducible across parameter tweaks.</span></span>
+              </span>
               <input type="number" id="ctrl-seed" value="42" min="0" max="999999" />
             </label>
           </div>
 
           <div class="methods-picker">
-            <span class="field-label">Methods to Compare</span>
+            <span class="field-label label-row">
+              Methods
+              <span class="info-tip" tabindex="0">i<span class="tip-box">Select which transmission schemes to compare on the exact same input image and OFDM channel draw.</span></span>
+            </span>
             <div class="checkbox-grid" id="methods-checkboxes">
-              <label class="chk-pill"><input type="checkbox" value="jscc_uep_rcpc" checked /> Proposed JSCC-UEP (RCPC)</label>
-              <label class="chk-pill"><input type="checkbox" value="jscc_uep_ldpc" checked /> Proposed JSCC-UEP (LDPC)</label>
-              <label class="chk-pill"><input type="checkbox" value="separation_waterfilling" checked /> Water-filling + SPIHT</label>
-              <label class="chk-pill"><input type="checkbox" value="eep_monolithic_spiht" checked /> EEP SPIHT (Rc=1/2)</label>
-              <label class="chk-pill"><input type="checkbox" value="coded_jpeg_rcpc" /> Coded JPEG (Rc=1/2)</label>
-              <label class="chk-pill"><input type="checkbox" value="raw_pcm_rcpc" checked /> Raw PCM (Rc=1/2)</label>
-              <label class="chk-pill"><input type="checkbox" value="unprotected_jpeg" checked /> Unprotected JPEG (Rc=1)</label>
+              <label class="chk-item">
+                <input type="checkbox" value="jscc_uep_rcpc" checked /> JSCC-UEP (RCPC)
+                <span class="info-tip" tabindex="0">i<span class="tip-box">Proposed unequal error protection pairing quadtree tiers with nested RCPC convolutional codes (1/3..8/9) and 16-bit CRCs on sorted OFDM subcarriers.</span></span>
+              </label>
+              <label class="chk-item">
+                <input type="checkbox" value="jscc_uep_ldpc" checked /> JSCC-UEP (LDPC)
+                <span class="info-tip" tabindex="0">i<span class="tip-box">Same Lagrangian UEP packet allocation using short-block LDPC parity-check coding instead of punctured convolutional RCPC.</span></span>
+              </label>
+              <label class="chk-item">
+                <input type="checkbox" value="separation_waterfilling" checked /> Water-filling + SPIHT
+                <span class="info-tip" tabindex="0">i<span class="tip-box">Shannon water-filling subcarrier power allocation paired with equal-rate SPIHT coding (classical source-channel separation).</span></span>
+              </label>
+              <label class="chk-item">
+                <input type="checkbox" value="eep_monolithic_spiht" checked /> EEP SPIHT (Rc=1/2)
+                <span class="info-tip" tabindex="0">i<span class="tip-box">Equal error protection: monolithic SPIHT bitstream at fixed Rc=1/2. An unrecovered early bit error triggers decoder collapse.</span></span>
+              </label>
+              <label class="chk-item">
+                <input type="checkbox" value="coded_jpeg_rcpc" /> Coded JPEG (Rc=1/2)
+                <span class="info-tip" tabindex="0">i<span class="tip-box">Baseline JPEG compressed stream protected with fixed Rc=1/2 RCPC FEC over OFDM.</span></span>
+              </label>
+              <label class="chk-item">
+                <input type="checkbox" value="raw_pcm_rcpc" checked /> Raw PCM (Rc=1/2)
+                <span class="info-tip" tabindex="0">i<span class="tip-box">Uncompressed spatial pixels protected by Rc=1/2 FEC; demonstrates the cost of skipping transform/entropy compression under fixed bandwidth.</span></span>
+              </label>
+              <label class="chk-item">
+                <input type="checkbox" value="unprotected_jpeg" checked /> Unprotected JPEG (Rc=1)
+                <span class="info-tip" tabindex="0">i<span class="tip-box">Standard JPEG transmitted with zero FEC parity (Rc=1); prone to severe block corruption or header failure in noisy fading channels.</span></span>
+              </label>
             </div>
           </div>
 
           <div class="run-bar">
-            <button type="button" class="btn-primary btn-large" id="run-eval-btn">Run Live JSCC Simulation</button>
+            <button type="button" class="btn-primary btn-large" id="run-eval-btn">Run Simulation</button>
             <div id="eval-status" class="eval-status"></div>
           </div>
         </div>
       </div>
 
-      <!-- Live Evaluation Output Container -->
+      <!-- Live Evaluation Output -->
       <div id="eval-output" class="eval-output hidden">
-        <div class="card">
-          <div class="card-header">
+        <div class="panel">
+          <div class="panel-head">
             <div>
-              <h3 id="res-title">Simulation Results</h3>
-              <p class="card-sub" id="res-subtitle"></p>
+              <h3 id="res-title">Simulation Output</h3>
+              <p class="panel-sub" id="res-subtitle"></p>
             </div>
-            <button type="button" class="btn-secondary" id="download-json-btn">Download Result JSON</button>
+            <button type="button" class="btn-secondary" id="download-json-btn">Export JSON</button>
           </div>
+          <div id="size-summary-bar" class="size-summary-bar"></div>
           <div class="recon-grid" id="recon-grid"></div>
         </div>
 
-        <div class="card">
-          <div class="card-header compact">
+        <div class="panel">
+          <div class="panel-head compact">
             <div>
-              <h3>Rate, Bit Error Rate &amp; Image Quality Breakdown</h3>
-              <p class="card-sub">Full source/channel rate, effective adaptive code rate R&#772;<sub>c</sub>, raw vs. post-FEC BER, and distortion comparison.</p>
+              <h3>Rates, Error Rates &amp; Quality Metrics</h3>
+              <p class="panel-sub">Final pixel dimensions, transmitted bitstream size, source/channel rates, BER, and reconstruction metrics.</p>
             </div>
           </div>
           <div class="table-wrap">
@@ -315,12 +353,13 @@
               <thead>
                 <tr>
                   <th>Method</th>
+                  <th class="num">Final Output Size</th>
                   <th class="num">Target bpp</th>
                   <th class="num">Source R<sub>s</sub></th>
                   <th class="num">Channel R<sub>ch</sub></th>
                   <th class="num">Eff. R&#772;<sub>c</sub></th>
                   <th class="num">Net Comp.</th>
-                  <th class="num">Raw Ch. BER</th>
+                  <th class="num">Raw BER</th>
                   <th class="num">Post-FEC BER</th>
                   <th class="num">CRC Drop</th>
                   <th class="num">RMSE</th>
@@ -336,21 +375,21 @@
         </div>
 
         <div class="two-col-grid">
-          <div class="card">
-            <div class="card-header compact">
+          <div class="panel">
+            <div class="panel-head compact">
               <div>
                 <h3>64-Subcarrier OFDM SNR Profile</h3>
-                <p class="card-sub">Physical channel subcarriers (teal) vs. Water-filling power allocation (blue dashed).</p>
+                <p class="panel-sub">Channel subcarriers vs. water-filling power allocation.</p>
               </div>
             </div>
             <div id="ofdm-chart-wrap" class="svg-chart-wrap"></div>
           </div>
 
-          <div class="card">
-            <div class="card-header compact">
+          <div class="panel">
+            <div class="panel-head compact">
               <div>
-                <h3 id="right-chart-title">Discrete Lagrangian UEP Tier Allocation (JSCC-UEP RCPC)</h3>
-                <p class="card-sub" id="right-chart-sub">Priority tiers paired with optimal FEC rate R<sub>c,i</sub> and strongest subcarriers.</p>
+                <h3 id="right-chart-title">Lagrangian UEP Tier Allocation</h3>
+                <p class="panel-sub" id="right-chart-sub">Bit allocation per priority tier with assigned FEC rate and subcarrier SNR.</p>
               </div>
             </div>
             <div id="klt-bars-wrap" class="klt-bars-wrap"></div>
@@ -375,65 +414,58 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: ARCHITECTURE ==================== -->
+    <!-- ==================== TAB 3: METHOD ==================== -->
     <section id="tab-architecture" class="tab-panel">
-      <div class="card">
-        <h3>End-to-End Spectrum-Agnostic JSCC-UEP Pipeline</h3>
+      <div class="panel">
+        <h3>Pipeline Overview</h3>
         <p class="arch-lead">
-          Unlike deep JSCC encoders bound to fixed band counts, this analytical framework decomposes any (H, W, C) cube
-          into ranked spatial-spectral packets whose exact MSE sensitivity guides rate-compatible FEC and OFDM subcarrier assignment.
+          Accepts arbitrary image shapes (H, W, C) across single-band grayscale, RGB, and multispectral cubes without retraining, pairing progressive source packets with rate-compatible FEC and OFDM subcarrier sorting.
         </p>
         <div class="pipeline-steps">
           <div class="pipe-step">
-            <span class="pipe-num">01</span>
-            <h4>Spectral KLT (C &ge; 3)</h4>
-            <p>Diagonalizes cross-band covariance &Sigma; = V&Lambda;V<sup>T</sup> so top eigenbands capture &gt;95&ndash;99% of cube energy. Transmits float32 (&mu;, V) header at R<sub>c</sub>=1/3 on cleanest subcarrier.</p>
+            <h4>1. Spectral KLT (C &ge; 3)</h4>
+            <p>Diagonalizes cross-band covariance so leading principal components hold most cube energy. Mean and eigenvectors travel at R<sub>c</sub>=1/3 on the cleanest subcarrier.</p>
           </div>
           <div class="pipe-step">
-            <span class="pipe-num">02</span>
-            <h4>2D-DWT &amp; Quadtree Tiers</h4>
-            <p>Edge-pads arbitrary dimensions to 2<sup>L</sup>, runs CDF 9/7 or LeGall 5/3 DWT, and partitions each eigenband into 6 independent SPECK quadtree tiers (T<sub>1</sub>&ndash;T<sub>6</sub>) protected by 16-bit CRCs.</p>
+            <h4>2. 2D-DWT &amp; Quadtree Tiers</h4>
+            <p>Pads dimensions to dyadic multiples, applies CDF 9/7 or LeGall 5/3 DWT, and splits each band into 6 progressive tiers (T<sub>1</sub>&ndash;T<sub>6</sub>) with 16-bit CRCs.</p>
           </div>
           <div class="pipe-step">
-            <span class="pipe-num">03</span>
-            <h4>Lagrangian UEP Optimizer</h4>
-            <p>Bisects &lambda; &ge; 0 across fixed-point passes minimizing E[D] = &Sigma;[D<sub>s,i</sub> + &Delta;D<sub>i</sub> P<sub>err,i</sub>] under &Sigma; R<sub>s,i</sub>/R<sub>c,i</sub> &le; R<sub>total</sub>, pruning noisy fine tiers cleanly.</p>
+            <h4>3. Lagrangian UEP</h4>
+            <p>Searches &lambda; &ge; 0 to minimize expected MSE distortion under the total channel bit budget, strongly protecting coarse structure and pruning high-noise tail tiers.</p>
           </div>
           <div class="pipe-step">
-            <span class="pipe-num">04</span>
-            <h4>Hagenauer RCPC + OFDM</h4>
-            <p>One 1/3-rate convolutional mother codec realizes 8 nested rates (1/3&hellip;8/9, 1) in 252-bit frames decoded by cycle-free 16-state Soft-Viterbi over sorted OFDM subcarriers.</p>
+            <h4>4. Hagenauer RCPC + OFDM</h4>
+            <p>Uses a 1/3 mother convolutional codec punctured across 8 nested rates (1/3&ndash;8/9, 1) with 16-state Soft-Viterbi decoding over ordered OFDM subcarriers.</p>
           </div>
         </div>
       </div>
 
       <div class="two-col-grid">
-        <div class="card">
-          <h3>Why Data Compression Helps Even After FEC</h3>
-          <p>
-            Transmitting raw 8-bit pixels with R<sub>c</sub>=1/2 FEC requires 16.0 bpp (24.0 bpp at R<sub>c</sub>=1/3).
-            By pre-compressing 16&times;&ndash;32&times; via KLT + 2D-DWT + Tiered Quadtree SPIHT, the stream absorbs FEC parity
-            while delivering <strong>8&times;&ndash;32&times; net bandwidth savings</strong> and <strong>4.4&times; lower RMSE</strong> at 1.50 bpp than Raw Spatial PCM + FEC.
+        <div class="panel">
+          <h3>Effect of Compression After FEC</h3>
+          <p class="muted-text">
+            Sending uncompressed 8-bit pixels at R<sub>c</sub>=1/2 requires 16.0 bpp per band. Compressing by 16&times;&ndash;32&times; via KLT + 2D-DWT + tiered quadtree coding leaves room for adaptive FEC parity inside the 0.25&ndash;1.00 bpp channel budget.
           </p>
         </div>
-        <div class="card">
-          <h3>Repository &amp; Verification Status</h3>
+        <div class="panel">
+          <h3>Supported Inputs</h3>
           <ul class="clean-list">
-            <li><strong>15 Verified Benchmarks:</strong> 7 BW Grayscale + 4 Color RGB + 4 AVIRIS/ROSIS Multispectral cubes checked via SHA-256 manifest.</li>
-            <li><strong>Automated Suite:</strong> <code>pytest -v</code> passes all 7 end-to-end tests across every supported baseline.</li>
-            <li><strong>Reproducible Outputs:</strong> Raw CSVs in <code>results/metrics/</code>, 13 plots in <code>results/figures/</code>, 19 grids in <code>results/visuals/</code>, IEEE 22-page PDF in <code>documentation/</code>.</li>
+            <li>Grayscale images: <code>.png</code>, <code>.jpg</code>, <code>.bmp</code>, <code>.pgm</code>, <code>.tif</code></li>
+            <li>Color RGB images: <code>.png</code>, <code>.jpg</code>, <code>.bmp</code>, <code>.webp</code>, <code>.tif</code></li>
+            <li>Multispectral cubes: <code>.npy</code>, <code>.npz</code>, <code>.mat</code>, multi-page <code>.tif</code></li>
           </ul>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Lightbox Modal -->
+  <!-- Lightbox -->
   <div id="lightbox" class="lightbox hidden">
     <div class="lightbox-backdrop"></div>
     <div class="lightbox-content">
       <button type="button" id="lightbox-close" class="lightbox-close">&times;</button>
-      <img id="lightbox-img" alt="Zoomed Figure" />
+      <img id="lightbox-img" alt="Figure preview" />
       <div class="lightbox-caption">
         <h4 id="lightbox-title"></h4>
         <p id="lightbox-desc"></p>

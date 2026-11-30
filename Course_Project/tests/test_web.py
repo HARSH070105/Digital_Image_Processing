@@ -65,9 +65,29 @@ def _dispatch_http(method: str, path: str, body_obj: Any = None) -> Tuple[int, D
 
 
 def test_web_api_overview_presets_and_evaluate() -> None:
-    st, _, raw = _dispatch_http("GET", "/")
+    st, hdrs, raw = _dispatch_http("GET", "/")
     assert st == 200
-    assert b"Spectrum-Agnostic JSCC-UEP Workbench" in raw
+    assert hdrs.get("access-control-allow-origin") == "*"
+    assert b"JSCC-UEP Image Simulator" in raw
+    assert b"Harsh" not in raw
+    assert b"2023112004" not in raw
+    assert b"IEEE" not in raw
+
+    st, hdrs, _ = _dispatch_http("OPTIONS", "/api/evaluate")
+    assert st == 204
+    assert hdrs.get("access-control-allow-origin") == "*"
+
+    st, _, css_raw = _dispatch_http("GET", "/styles.css")
+    assert st == 200
+    assert b"--accent:" in css_raw
+
+    st, _, js_raw = _dispatch_http("GET", "/app.js")
+    assert st == 200
+    assert b"resolveApiBase" in js_raw
+
+    st, _, pdf_raw = _dispatch_http("GET", "/report.pdf")
+    assert st == 200
+    assert pdf_raw[:4] == b"%PDF"
 
     st, _, raw = _dispatch_http("GET", "/api/health")
     assert st == 200
@@ -79,6 +99,8 @@ def test_web_api_overview_presets_and_evaluate() -> None:
     assert st == 200
     ov = json.loads(raw.decode("utf-8"))
     assert ov["kpis"]["datasets_verified"] == 15
+    assert all(v is not None for v in ov["kpis"].values())
+    assert ov["kpis"]["post_fec_comp_gain_rmse"] > 1.0
     assert len(ov["presets"]) == 15
     assert len(ov["figures"]) >= 8
 
@@ -86,6 +108,7 @@ def test_web_api_overview_presets_and_evaluate() -> None:
     assert st == 200
     mt = json.loads(raw.decode("utf-8"))
     assert len(mt["rows"]) == 72
+    assert all(v is not None for row in mt["rows"] for v in row.values())
 
     st, _, png_bytes = _dispatch_http("GET", "/api/dataset-preview/lena")
     assert st == 200
@@ -126,6 +149,22 @@ def test_web_api_overview_presets_and_evaluate() -> None:
 
     st, _, raw = _dispatch_http(
         "POST",
+        "/api/preview-upload",
+        {
+            "filename": "custom_rgb.png",
+            "image_b64": f"data:image/png;base64,{b64_png}",
+        },
+    )
+    assert st == 200
+    prev_u = json.loads(raw.decode("utf-8"))
+    assert prev_u["original_shape"] == [64, 64, 3]
+    assert prev_u["eval_shape"] == [64, 64, 3]
+    assert prev_u["original_raw_bytes"] == 64 * 64 * 3
+    assert prev_u["upload_file_bytes"] > 0
+    assert prev_u["preview_b64"].startswith("data:image/png;base64,")
+
+    st, _, raw = _dispatch_http(
+        "POST",
         "/api/evaluate",
         {
             "filename": "custom_rgb.png",
@@ -139,7 +178,13 @@ def test_web_api_overview_presets_and_evaluate() -> None:
     assert st == 200
     res_u = json.loads(raw.decode("utf-8"))
     assert res_u["image_info"]["modality"] == "rgb"
+    assert res_u["image_info"]["original_shape"] == [64, 64, 3]
     assert res_u["image_info"]["eval_shape"] == [64, 64, 3]
+    assert res_u["image_info"]["original_raw_bytes"] == 64 * 64 * 3
+    assert res_u["image_info"]["upload_file_bytes"] > 0
+    assert res_u["results"][0]["recon_shape"] == [64, 64, 3]
+    assert res_u["results"][0]["channel_bytes"] > 0
+    assert res_u["results"][0]["source_bytes"] > 0
     assert len(res_u["klt_variance_pct"]) == 3
     assert len(res_u["results"][0]["tier_allocation"]) > 0
 
