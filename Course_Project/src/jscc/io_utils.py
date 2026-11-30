@@ -8,7 +8,10 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 import scipy.io as sio
-import tifffile
+try:
+    import tifffile
+except ImportError:  # pragma: no cover - optional fallback for browser WASM
+    tifffile = None
 from PIL import Image
 
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".pgm", ".npy", ".npz", ".mat"}

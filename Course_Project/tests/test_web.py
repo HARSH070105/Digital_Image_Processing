@@ -83,7 +83,12 @@ def test_web_api_overview_presets_and_evaluate() -> None:
 
     st, _, js_raw = _dispatch_http("GET", "/app.js")
     assert st == 200
-    assert b"resolveApiBase" in js_raw
+    assert b"detectBackendMode" in js_raw
+    assert b"runPyodideFunction" in js_raw
+
+    st, _, eng_raw = _dispatch_http("GET", "/browser_engine.py")
+    assert st == 200
+    assert b"evaluate_json" in eng_raw
 
     st, _, pdf_raw = _dispatch_http("GET", "/report.pdf")
     assert st == 200
@@ -228,3 +233,60 @@ def test_web_api_overview_presets_and_evaluate() -> None:
     res_npy = json.loads(raw.decode("utf-8"))
     assert res_npy["image_info"]["modality"] == "multispectral"
     assert res_npy["image_info"]["bands"] == 5
+
+
+def test_static_github_pages_and_browser_engine() -> None:
+    static_root = PROJECT_ROOT / "web" / "static"
+    ov_path = static_root / "data" / "overview.json"
+    mt_path = static_root / "data" / "master_table.json"
+    assert (PROJECT_ROOT / ".nojekyll").is_file()
+    assert (PROJECT_ROOT / "index.html").is_file()
+    assert ov_path.is_file() and mt_path.is_file()
+
+    ov = json.loads(ov_path.read_text(encoding="utf-8"))
+    mt = json.loads(mt_path.read_text(encoding="utf-8"))
+    assert len(ov["presets"]) == 15
+    assert len(mt["rows"]) == 72
+
+    for p in ov["presets"]:
+        assert (static_root / "data" / "previews" / f"{p['name']}.png").is_file()
+        assert (PROJECT_ROOT / p["path"]).is_file()
+    for f in ov["figures"]:
+        assert (PROJECT_ROOT / "results" / "figures" / f["file"]).is_file()
+    for v in ov["visuals"]:
+        assert (PROJECT_ROOT / "results" / "visuals" / v["file"]).is_file()
+
+    sys.path.insert(0, str(static_root))
+    import browser_engine  # noqa: E402
+
+    arr = np.full((64, 64, 3), 128, dtype=np.uint8)
+    buf = io.BytesIO()
+    Image.fromarray(arr).save(buf, format="PNG")
+    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+
+    prev = json.loads(
+        browser_engine.preview_upload_json(
+            json.dumps({"filename": "gh_test.png", "image_b64": b64, "max_dim": 256})
+        )
+    )
+    assert prev["original_shape"] == [64, 64, 3]
+    assert prev["eval_shape"] == [64, 64, 3]
+
+    ev = json.loads(
+        browser_engine.evaluate_json(
+            json.dumps(
+                {
+                    "filename": "gh_test.png",
+                    "image_b64": b64,
+                    "channel_case": "case_a",
+                    "avg_snr_db": 4.0,
+                    "target_bpp": 0.5,
+                    "methods": ["jscc_uep_rcpc"],
+                }
+            )
+        )
+    )
+    assert ev["image_info"]["original_shape"] == [64, 64, 3]
+    assert ev["results"][0]["recon_shape"] == [64, 64, 3]
+    assert ev["results"][0]["psnr_db"] >= 40.0
+

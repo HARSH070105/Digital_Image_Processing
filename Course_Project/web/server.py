@@ -654,7 +654,7 @@ class JSCCRequestHandler(BaseHTTPRequestHandler):
         if path == "/" or path == "/index.html":
             self._send_file(STATIC_DIR, "index.html")
             return
-        if path in ("/styles.css", "/app.js"):
+        if path in ("/styles.css", "/app.js", "/browser_engine.py"):
             self._send_file(STATIC_DIR, path.lstrip("/"))
             return
         if path == "/favicon.ico":
@@ -662,8 +662,21 @@ class JSCCRequestHandler(BaseHTTPRequestHandler):
             self._send_cors_headers()
             self.end_headers()
             return
+        if path.startswith("/web/static/"):
+            self._send_file(STATIC_DIR, path[len("/web/static/"):])
+            return
         if path.startswith("/static/"):
             self._send_file(STATIC_DIR, path[len("/static/"):])
+            return
+        if path.startswith("/data/"):
+            rel = path[len("/data/"):]
+            if rel.startswith(("benchmarks/", "color/", "multispectral/")):
+                self._send_file(DATA_DIR, rel)
+                return
+            self._send_file(STATIC_DIR / "data", rel)
+            return
+        if path.startswith("/src/jscc/"):
+            self._send_file(SRC_DIR / "jscc", path[len("/src/jscc/"):])
             return
         if path.startswith("/results/figures/"):
             self._send_file(RESULTS_DIR / "figures", path[len("/results/figures/"):])
@@ -671,7 +684,7 @@ class JSCCRequestHandler(BaseHTTPRequestHandler):
         if path.startswith("/results/visuals/"):
             self._send_file(RESULTS_DIR / "visuals", path[len("/results/visuals/"):])
             return
-        if path in ("/report.pdf", "/documentation/Final_Report_2023112004_DIP_JSSC.pdf"):
+        if path in ("/report.pdf", "/documentation/report.pdf", "/documentation/Final_Report_2023112004_DIP_JSSC.pdf"):
             self._send_file(DOCS_DIR, "Final_Report_2023112004_DIP_JSSC.pdf")
             return
         if path == "/api/health":

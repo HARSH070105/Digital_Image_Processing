@@ -1,46 +1,92 @@
 (() => {
   const DEFAULT_LOCAL_API = "http://127.0.0.1:8765";
+  const PYODIDE_INDEX_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+  const JSCC_MODULE_FILES = [
+    "__init__.py",
+    "baselines.py",
+    "channel.py",
+    "fec.py",
+    "io_utils.py",
+    "metrics.py",
+    "pipeline.py",
+    "rd_optimizer.py",
+    "spectral.py",
+    "spiht.py",
+    "wavelets.py",
+  ];
+
+  const inWebStaticDir = window.location.pathname.includes("/web/static");
+  const STATIC_BASE = inWebStaticDir ? "." : "";
+  const REPO_BASE = inWebStaticDir ? "../.." : "";
 
   const state = {
+    backendMode: "static", // "api" | "static"
     apiBase: "",
+    pyodidePromise: null,
     overview: null,
     masterRows: [],
     presetsByName: {},
     inputMode: "preset", // "preset" | "upload"
-    uploadedFile: null,  // { filename, b64, sizeLabel }
+    uploadedFile: null,  // { filename, b64, fileBytes, sizeLabel }
     lastEvalResult: null,
     galleryFilter: "all",
   };
+
+  function joinPath(base, rel) {
+    if (!base) return rel.startsWith("/") ? rel : `/${rel}`;
+    return `${base.replace(/\/$/, "")}/${rel.replace(/^\//, "")}`;
+  }
 
   function apiUrl(path) {
     return `${state.apiBase}${path}`;
   }
 
-  async function resolveApiBase() {
-    const isHttp = window.location.protocol.startsWith("http");
-    const candidates = [];
-    if (isHttp) {
-      candidates.push("");
-    }
-    if (!isHttp || window.location.origin !== DEFAULT_LOCAL_API) {
-      candidates.push(DEFAULT_LOCAL_API);
-    }
+  function staticAssetUrl(relPath) {
+    return joinPath(STATIC_BASE, relPath);
+  }
 
-    for (const base of candidates) {
-      try {
-        const resp = await fetch(`${base}/api/health`, { cache: "no-store" });
-        if (resp.ok) {
-          const data = await resp.json();
-          if (data && data.status === "ok") {
-            state.apiBase = base;
-            return true;
-          }
+  function repoAssetUrl(relPath) {
+    return joinPath(REPO_BASE, relPath);
+  }
+
+  async function tryFetchWithTimeout(url, ms = 750) {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+    try {
+      const resp = await fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined });
+      if (!resp.ok) return false;
+      const data = await resp.json();
+      return Boolean(data && data.status === "ok");
+    } catch (_err) {
+      return false;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function detectBackendMode() {
+    const host = window.location.hostname;
+    const isLocalHost = host === "localhost" || host === "127.0.0.1" || host === "";
+    const isHttp = window.location.protocol.startsWith("http");
+
+    if (isHttp && isLocalHost) {
+      if (await tryFetchWithTimeout("/api/health", 750)) {
+        state.backendMode = "api";
+        state.apiBase = "";
+        return "api";
+      }
+      if (window.location.origin !== DEFAULT_LOCAL_API) {
+        if (await tryFetchWithTimeout(`${DEFAULT_LOCAL_API}/api/health`, 750)) {
+          state.backendMode = "api";
+          state.apiBase = DEFAULT_LOCAL_API;
+          return "api";
         }
-      } catch (_err) {
-        // Try next candidate
       }
     }
-    return false;
+
+    state.backendMode = "static";
+    state.apiBase = "";
+    return "static";
   }
 
   function showConnectionBanner(msg) {
@@ -65,12 +111,107 @@
     return Number(v).toFixed(digits);
   }
 
+  function fmtBytes(bytes) {
+    if (bytes === null || bytes === undefined || Number.isNaN(Number(bytes))) return "-";
+    const b = Number(bytes);
+    if (b < 1024) return `${b} B`;
+    if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+    return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  // ---------------- Pyodide Static Simulation Engine ----------------
+  function loadScriptOnce(src) {
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector(`script[src="${src}"]`);
+      if (existing) {
+        if (typeof window.loadPyodide === "function") {
+          resolve();
+          return;
+        }
+        existing.addEventListener("load", () => resolve());
+        existing.addEventListener("error", () => reject(new Error(`Failed to load ${src}`)));
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error(`Failed to load Pyodide runtime from ${src}`));
+      document.head.appendChild(script);
+    });
+  }
+
+  async function arrayBufferToBase64(buf) {
+    const bytes = new Uint8Array(buf);
+    let binary = "";
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(binary);
+  }
+
+  async function ensurePyodideEngine(onProgress) {
+    if (state.pyodidePromise) return state.pyodidePromise;
+
+    state.pyodidePromise = (async () => {
+      if (onProgress) onProgress("Loading browser Python runtime (Pyodide) for first simulation...");
+      await loadScriptOnce(`${PYODIDE_INDEX_URL}pyodide.js`);
+      const py = await window.loadPyodide({ indexURL: PYODIDE_INDEX_URL });
+
+      if (onProgress) onProgress("Loading NumPy, SciPy, PyWavelets, Pillow & scikit-image...");
+      await py.loadPackage(["numpy", "scipy", "pywavelets", "pillow", "scikit-image"]);
+      try {
+        await py.loadPackage(["tifffile"]);
+      } catch (_ignored) {
+        // Optional fallback handled cleanly by Pillow in io_utils.py
+      }
+
+      if (onProgress) onProgress("Mounting JSCC source modules...");
+      py.FS.mkdirTree("/app/jscc");
+      await Promise.all(
+        JSCC_MODULE_FILES.map(async (fname) => {
+          const resp = await fetch(repoAssetUrl(`src/jscc/${fname}`), { cache: "no-store" });
+          if (!resp.ok) throw new Error(`Could not fetch src/jscc/${fname}`);
+          py.FS.writeFile(`/app/jscc/${fname}`, await resp.text());
+        })
+      );
+
+      const engResp = await fetch(staticAssetUrl("browser_engine.py"), { cache: "no-store" });
+      if (!engResp.ok) throw new Error("Could not fetch browser_engine.py");
+      py.FS.writeFile("/app/browser_engine.py", await engResp.text());
+
+      await py.runPythonAsync(`
+import sys
+if "/app" not in sys.path:
+    sys.path.insert(0, "/app")
+import browser_engine
+`);
+      return py;
+    })().catch((err) => {
+      state.pyodidePromise = null;
+      throw err;
+    });
+
+    return state.pyodidePromise;
+  }
+
+  async function runPyodideFunction(fnName, payload, onProgress) {
+    const py = await ensurePyodideEngine(onProgress);
+    if (onProgress) onProgress("Running JSCC-UEP simulation in browser...");
+    // Yield one frame so status message renders cleanly before heavy computation
+    await new Promise((r) => setTimeout(r, 20));
+    py.globals.set("_jscc_payload_json", JSON.stringify(payload));
+    const outJson = py.runPython(`browser_engine.${fnName}(_jscc_payload_json)`);
+    return JSON.parse(String(outJson));
   }
 
   // ---------------- Tabs ----------------
@@ -107,8 +248,9 @@
 
   // ---------------- Overview, Summary & Gallery ----------------
   async function loadOverview() {
-    const resp = await fetch(apiUrl("/api/overview"), { cache: "no-store" });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status} from /api/overview`);
+    const url = state.backendMode === "api" ? apiUrl("/api/overview") : staticAssetUrl("data/overview.json");
+    const resp = await fetch(url, { cache: "no-store" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} loading overview`);
     const data = await resp.json();
     state.overview = data;
 
@@ -123,7 +265,10 @@
     document.getElementById("kpi-comp-gain").textContent = `${fmtNum(k.post_fec_comp_gain_rmse, 2)}x`;
 
     const reportBtn = document.getElementById("pdf-report-btn");
-    reportBtn.href = apiUrl("/report.pdf");
+    reportBtn.href =
+      state.backendMode === "api"
+        ? apiUrl("/report.pdf")
+        : repoAssetUrl("documentation/report.pdf");
     if (!data.has_pdf_report) {
       reportBtn.classList.add("hidden");
     }
@@ -135,9 +280,14 @@
   function renderGallery() {
     if (!state.overview) return;
     const grid = document.getElementById("gallery-grid");
+    const figureUrl = (f) =>
+      state.backendMode === "api" ? apiUrl(`/results/figures/${f.file}`) : repoAssetUrl(`results/figures/${f.file}`);
+    const visualUrl = (v) =>
+      state.backendMode === "api" ? apiUrl(`/results/visuals/${v.file}`) : repoAssetUrl(`results/visuals/${v.file}`);
+
     const items = [
-      ...(state.overview.figures || []).map((f) => ({ ...f, url: apiUrl(`/results/figures/${f.file}`) })),
-      ...(state.overview.visuals || []).map((v) => ({ ...v, url: apiUrl(`/results/visuals/${v.file}`) })),
+      ...(state.overview.figures || []).map((f) => ({ ...f, url: figureUrl(f) })),
+      ...(state.overview.visuals || []).map((v) => ({ ...v, url: visualUrl(v) })),
     ].filter((x) => state.galleryFilter === "all" || x.category === state.galleryFilter);
 
     if (items.length === 0) {
@@ -174,8 +324,9 @@
 
   // ---------------- Master Table ----------------
   async function loadMasterTable() {
-    const resp = await fetch(apiUrl("/api/master-table"), { cache: "no-store" });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status} from /api/master-table`);
+    const url = state.backendMode === "api" ? apiUrl("/api/master-table") : staticAssetUrl("data/master_table.json");
+    const resp = await fetch(url, { cache: "no-store" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} loading master table`);
     const data = await resp.json();
     state.masterRows = data.rows || [];
     renderMasterTable();
@@ -210,18 +361,18 @@
         <tr class="${jsccBadge ? "row-best" : ""}">
           <td><strong>${escapeHtml(r.modality)}</strong></td>
           <td>${ch}</td>
-          <td class="num">${Number(r.target_bpp).toFixed(2)}</td>
+          <td class="num">${fmtNum(r.target_bpp, 2)}</td>
           <td class="num">${Math.round(Number(r.avg_snr_db))} dB</td>
-          <td class="num">${Number(r.rcpc_src_bpp).toFixed(2)}</td>
-          <td class="num">${Number(r.rcpc_ch_bpp).toFixed(2)}</td>
-          <td class="num"><strong>${Number(r.rcpc_eff_rc).toFixed(2)}</strong></td>
+          <td class="num">${fmtNum(r.rcpc_src_bpp, 2)}</td>
+          <td class="num">${fmtNum(r.rcpc_ch_bpp, 2)}</td>
+          <td class="num"><strong>${fmtNum(r.rcpc_eff_rc, 2)}</strong></td>
           <td class="num">${fmtBer(r.raw_ber)}</td>
           <td class="num">${fmtBer(r.rcpc_post_ber)}</td>
-          <td class="num"><strong>${Number(r.rcpc_rmse).toFixed(2)} / ${Number(r.rcpc_psnr).toFixed(2)} dB</strong></td>
-          <td class="num">${Number(r.ldpc_psnr).toFixed(2)} dB</td>
+          <td class="num"><strong>${fmtNum(r.rcpc_rmse, 2)} / ${fmtNum(r.rcpc_psnr, 2)} dB</strong></td>
+          <td class="num">${fmtNum(r.ldpc_psnr, 2)} dB</td>
           <td class="num">${fmtBer(r.eep_post_ber)}</td>
-          <td class="num" style="${eepCollapsed ? "color:#b84028;font-weight:600;" : ""}">${Number(r.eep_rmse).toFixed(2)} / ${Number(r.eep_psnr).toFixed(2)} dB</td>
-          <td class="num">${Number(r.wf_psnr).toFixed(2)} dB</td>
+          <td class="num" style="${eepCollapsed ? "color:#b84028;font-weight:600;" : ""}">${fmtNum(r.eep_rmse, 2)} / ${fmtNum(r.eep_psnr, 2)} dB</td>
+          <td class="num">${fmtNum(r.wf_psnr, 2)} dB</td>
         </tr>`;
       })
       .join("");
@@ -268,14 +419,6 @@
     updateSourcePreviewFromPreset();
   }
 
-  function fmtBytes(bytes) {
-    if (bytes === null || bytes === undefined || Number.isNaN(Number(bytes))) return "-";
-    const b = Number(bytes);
-    if (b < 1024) return `${b} B`;
-    if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
-    return `${(b / (1024 * 1024)).toFixed(2)} MB`;
-  }
-
   function computeEvalShape(origShape, maxDimVal) {
     if (!origShape || origShape.length < 2) return origShape;
     if (!maxDimVal || maxDimVal === "native") return origShape;
@@ -313,14 +456,17 @@
     const shp = info.shape ? info.shape.join(" x ") : "benchmark";
     document.getElementById("preset-meta").textContent = `${info.modality_label} · Shape: ${shp} · ${info.source}`;
     if (state.inputMode === "preset") {
-      document.getElementById("source-preview-img").src = apiUrl(`/api/dataset-preview/${encodeURIComponent(name)}`);
+      document.getElementById("source-preview-img").src =
+        state.backendMode === "api"
+          ? apiUrl(`/api/dataset-preview/${encodeURIComponent(name)}`)
+          : staticAssetUrl(`data/previews/${encodeURIComponent(name)}.png`);
       document.getElementById("source-preview-title").textContent = `${name} (${shp})`;
       document.getElementById("source-preview-desc").textContent = info.description || info.path;
       if (info.shape && info.shape.length >= 2) {
         const c = info.shape.length > 2 ? info.shape[2] : 1;
         const fullOrig = [info.shape[0], info.shape[1], c];
         const evalShp = computeEvalShape(fullOrig, document.getElementById("ctrl-maxdim").value);
-        renderSourceSizeTags(fullOrig, evalShp, fullOrig[0] * fullOrig[1] * fullOrig[2], null);
+        renderSourceSizeTags(fullOrig, evalShp, fullOrig[0] * fullOrig[1] * fullOrig[2], info.file_bytes || null);
       } else {
         renderSourceSizeTags(null);
       }
@@ -368,41 +514,84 @@
   document.getElementById("mode-btn-preset").addEventListener("click", () => setInputMode("preset"));
   document.getElementById("mode-btn-upload").addEventListener("click", () => setInputMode("upload"));
 
+  function probeBrowserImageSize(b64Url) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve([img.naturalHeight, img.naturalWidth]);
+      img.onerror = () => resolve(null);
+      img.src = b64Url;
+    });
+  }
+
   async function showUploadPreview(fileObj) {
     const ext = fileObj.filename.split(".").pop().toLowerCase();
+    const isStandardWebImg = ["png", "jpg", "jpeg", "bmp", "webp"].includes(ext);
     document.getElementById("upload-meta").textContent = `Selected: ${fileObj.filename} (${fileObj.sizeLabel})`;
     document.getElementById("source-preview-title").textContent = fileObj.filename;
-    document.getElementById("source-preview-desc").textContent = `Uploaded file: ${fileObj.sizeLabel} — inspecting dimensions...`;
+    document.getElementById("source-preview-desc").textContent = `Uploaded file: ${fileObj.sizeLabel}`;
     renderSourceSizeTags(null);
-    if (["png", "jpg", "jpeg", "bmp", "webp"].includes(ext)) {
+
+    if (isStandardWebImg) {
       document.getElementById("source-preview-img").src = fileObj.b64;
     } else {
       document.getElementById("source-preview-img").removeAttribute("src");
     }
 
-    try {
-      const resp = await fetch(apiUrl("/api/preview-upload"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+    if (state.backendMode === "api") {
+      document.getElementById("source-preview-desc").textContent = `Uploaded file: ${fileObj.sizeLabel} — inspecting dimensions...`;
+      try {
+        const resp = await fetch(apiUrl("/api/preview-upload"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            filename: fileObj.filename,
+            image_b64: fileObj.b64,
+            max_dim: document.getElementById("ctrl-maxdim").value,
+          }),
+        });
+        if (!resp.ok) {
+          const errData = await resp.json().catch(() => ({}));
+          throw new Error(errData.error || `HTTP ${resp.status}`);
+        }
+        const info = await resp.json();
+        if (state.inputMode === "upload" && state.uploadedFile && state.uploadedFile.filename === fileObj.filename) {
+          document.getElementById("source-preview-img").src = info.preview_b64;
+          document.getElementById("source-preview-title").textContent = `${fileObj.filename}`;
+          document.getElementById("source-preview-desc").textContent = `${info.modality.toUpperCase()} · Original: ${info.original_shape.join(" x ")} -> Final Eval: ${info.eval_shape.join(" x ")}`;
+          renderSourceSizeTags(info.original_shape, info.eval_shape, info.original_raw_bytes, info.upload_file_bytes);
+        }
+        return;
+      } catch (err) {
+        document.getElementById("source-preview-desc").textContent = `Ready (${fileObj.sizeLabel}). Preview note: ${err.message}`;
+        return;
+      }
+    }
+
+    // Static / GitHub Pages mode: fast client-side dimension probe for PNG/JPG/BMP/WebP, Pyodide for .tif/.npy/.npz/.mat
+    if (isStandardWebImg) {
+      const hw = await probeBrowserImageSize(fileObj.b64);
+      if (hw) {
+        const origShape = [hw[0], hw[1], 3];
+        const evalShape = computeEvalShape(origShape, document.getElementById("ctrl-maxdim").value);
+        document.getElementById("source-preview-desc").textContent = `Original: ${hw[0]} x ${hw[1]} (file ${fileObj.sizeLabel}) — ready to simulate in browser.`;
+        renderSourceSizeTags(origShape, evalShape, hw[0] * hw[1] * 3, fileObj.fileBytes);
+      }
+    } else if (state.pyodidePromise) {
+      try {
+        const info = await runPyodideFunction("preview_upload_json", {
           filename: fileObj.filename,
           image_b64: fileObj.b64,
+          file_bytes: fileObj.fileBytes,
           max_dim: document.getElementById("ctrl-maxdim").value,
-        }),
-      });
-      if (!resp.ok) {
-        const errData = await resp.json().catch(() => ({}));
-        throw new Error(errData.error || `HTTP ${resp.status}`);
-      }
-      const info = await resp.json();
-      if (state.inputMode === "upload" && state.uploadedFile && state.uploadedFile.filename === fileObj.filename) {
+        });
         document.getElementById("source-preview-img").src = info.preview_b64;
-        document.getElementById("source-preview-title").textContent = `${fileObj.filename}`;
-        document.getElementById("source-preview-desc").textContent = `${info.modality.toUpperCase()} · Original: ${info.original_shape.join(" x ")} → Final Eval: ${info.eval_shape.join(" x ")}`;
+        document.getElementById("source-preview-desc").textContent = `${info.modality.toUpperCase()} · Original: ${info.original_shape.join(" x ")} -> Final Eval: ${info.eval_shape.join(" x ")}`;
         renderSourceSizeTags(info.original_shape, info.eval_shape, info.original_raw_bytes, info.upload_file_bytes);
+      } catch (_ignored) {
+        document.getElementById("source-preview-desc").textContent = `Ready (${fileObj.sizeLabel}) — click Run Simulation to decode and evaluate.`;
       }
-    } catch (err) {
-      document.getElementById("source-preview-desc").textContent = `Ready (${fileObj.sizeLabel}). Preview note: ${err.message}`;
+    } else {
+      document.getElementById("source-preview-desc").textContent = `Uploaded cube (${fileObj.sizeLabel}) — click Run Simulation to decode and evaluate.`;
     }
   }
 
@@ -417,7 +606,8 @@
       state.uploadedFile = {
         filename: file.name,
         b64: String(reader.result),
-        sizeLabel: `${(file.size / 1024).toFixed(1)} KB`,
+        fileBytes: file.size,
+        sizeLabel: fmtBytes(file.size),
       };
       setInputMode("upload");
       showUploadPreview(state.uploadedFile);
@@ -488,7 +678,7 @@
     if (state.inputMode === "preset") {
       const presetVal = document.getElementById("preset-select").value;
       if (!presetVal) {
-        status.textContent = "No dataset loaded yet. Check backend connection.";
+        status.textContent = "No dataset loaded yet.";
         status.classList.add("error");
         return;
       }
@@ -501,22 +691,43 @@
       }
       body.image_b64 = state.uploadedFile.b64;
       body.filename = state.uploadedFile.filename;
+      body.file_bytes = state.uploadedFile.fileBytes;
     }
 
     btn.disabled = true;
     status.classList.remove("error");
-    status.textContent = "Running simulation...";
 
     try {
-      const resp = await fetch(apiUrl("/api/evaluate"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        throw new Error(data.error || `HTTP ${resp.status}`);
+      let data;
+      if (state.backendMode === "api") {
+        status.textContent = "Running simulation on local Python backend...";
+        const resp = await fetch(apiUrl("/api/evaluate"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.error || `HTTP ${resp.status}`);
+        }
+      } else {
+        if (state.inputMode === "preset") {
+          const pInfo = state.presetsByName[body.preset_name];
+          if (!pInfo || !pInfo.path) throw new Error("Missing preset dataset path.");
+          status.textContent = `Fetching ${pInfo.name} dataset...`;
+          const pResp = await fetch(repoAssetUrl(pInfo.path));
+          if (!pResp.ok) throw new Error(`Could not load dataset file (${pInfo.path})`);
+          const buf = await pResp.arrayBuffer();
+          body.image_b64 = await arrayBufferToBase64(buf);
+          body.filename = pInfo.path.split("/").pop();
+          body.display_name = pInfo.name;
+          body.file_bytes = buf.byteLength;
+        }
+        data = await runPyodideFunction("evaluate_json", body, (msg) => {
+          status.textContent = msg;
+        });
       }
+
       state.lastEvalResult = data;
       renderEvalOutput(data);
       status.textContent = `Done in ${data.total_elapsed_s}s (${data.results.length} methods).`;
@@ -709,7 +920,7 @@
           <td class="num">${t.source_bits.toLocaleString()}</td>
           <td class="num">${t.channel_bits.toLocaleString()}</td>
           <td class="num"><strong>${escapeHtml(t.fec_rate)}</strong></td>
-          <td class="num">${t.eff_snr_db.toFixed(2)} dB</td>
+          <td class="num">${fmtNum(t.eff_snr_db, 2)} dB</td>
           <td class="num">${t.delta_d_mse.toLocaleString()}</td>
           <td>${crcTag}</td>
         </tr>`;
@@ -729,20 +940,15 @@
 
   // ---------------- Boot ----------------
   async function boot() {
-    const ok = await resolveApiBase();
-    if (!ok) {
-      showConnectionBanner("Backend API is not reachable. Start the local server with: .venv/bin/python web/server.py --port 8765");
-      document.getElementById("master-table-body").innerHTML =
-        `<tr><td colspan="14" class="empty-cell">Backend server is offline.</td></tr>`;
-      document.getElementById("preset-meta").textContent = "Server offline.";
-      return;
-    }
-
+    await detectBackendMode();
     hideConnectionBanner();
     try {
       await Promise.all([loadOverview(), loadMasterTable()]);
+      if (state.backendMode === "static") {
+        document.getElementById("eval-status").textContent = "Ready (browser Python engine loads automatically when you click Run Simulation).";
+      }
     } catch (err) {
-      showConnectionBanner(`Failed to load benchmark data: ${err.message}`);
+      showConnectionBanner(`Failed to load static or server benchmark data: ${err.message}`);
     }
   }
 

@@ -1,0 +1,49 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Assemble clean static Pages bundle
+        run: |
+          mkdir -p _site/web _site/results _site/documentation _site/src _site/data
+          cp index.html _site/
+          cp .nojekyll _site/
+          cp -r web/static _site/web/
+          cp -r results/figures _site/results/
+          cp -r results/visuals _site/results/
+          cp documentation/Final_Report_2023112004_DIP_JSSC.pdf _site/documentation/report.pdf
+          cp -r src/jscc _site/src/
+          cp -r data/benchmarks _site/data/
+          cp -r data/color _site/data/
+          cp -r data/multispectral _site/data/
+          cp data/dataset_manifest.json _site/data/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
