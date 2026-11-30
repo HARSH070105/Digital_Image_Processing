@@ -1,0 +1,841 @@
+wavelet,channel_case,avg_snr_db,target_bpp,actual_channel_bpp,image,mc_trial,method,method_label,psnr_db,ssim
+cdf97,case_a_multipath,4.0,0.25,0.21729,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.503,0.76842
+cdf97,case_a_multipath,4.0,0.25,0.25,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),30.0314,0.81919
+cdf97,case_a_multipath,4.0,0.25,0.25,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,21.5738,0.47078
+dct_jpeg,case_a_multipath,4.0,0.25,0.24329,lena,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,0.25,0.15576,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6503,0.6424
+cdf97,case_a_multipath,4.0,0.25,0.25,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),30.0194,0.8191
+cdf97,case_a_multipath,4.0,0.25,0.25,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,30.0314,0.81919
+dct_jpeg,case_a_multipath,4.0,0.25,0.24329,lena,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,0.25,0.16821,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),26.3934,0.72602
+cdf97,case_a_multipath,4.0,0.25,0.25,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),30.0314,0.81919
+cdf97,case_a_multipath,4.0,0.25,0.25,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,30.0314,0.81919
+dct_jpeg,case_a_multipath,4.0,0.25,0.24329,lena,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,0.25,0.18457,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),22.3386,0.60133
+cdf97,case_a_multipath,4.0,0.25,0.25,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.962,0.74066
+cdf97,case_a_multipath,4.0,0.25,0.25,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,27.962,0.74066
+dct_jpeg,case_a_multipath,4.0,0.25,0.24005,cameraman,0,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,0.25,0.14697,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),22.3386,0.60133
+cdf97,case_a_multipath,4.0,0.25,0.25,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.962,0.74066
+cdf97,case_a_multipath,4.0,0.25,0.25,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,22.7617,0.53902
+dct_jpeg,case_a_multipath,4.0,0.25,0.24005,cameraman,1,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,0.25,0.15234,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),22.3386,0.60133
+cdf97,case_a_multipath,4.0,0.25,0.25,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),20.1488,0.43721
+cdf97,case_a_multipath,4.0,0.25,0.25,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,27.962,0.74066
+dct_jpeg,case_a_multipath,4.0,0.25,0.24005,cameraman,2,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,0.25,0.22192,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.4121,0.59935
+cdf97,case_a_multipath,4.0,0.25,0.25,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.4986,0.64625
+cdf97,case_a_multipath,4.0,0.25,0.25,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,24.4986,0.64625
+dct_jpeg,case_a_multipath,4.0,0.25,0.23419,barbara,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,0.25,0.18726,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.2656,0.58663
+cdf97,case_a_multipath,4.0,0.25,0.25,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.4986,0.64625
+cdf97,case_a_multipath,4.0,0.25,0.25,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,24.4986,0.64625
+dct_jpeg,case_a_multipath,4.0,0.25,0.23419,barbara,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,0.25,0.20532,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.2656,0.58663
+cdf97,case_a_multipath,4.0,0.25,0.25,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.4986,0.64625
+cdf97,case_a_multipath,4.0,0.25,0.25,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,24.4986,0.64625
+dct_jpeg,case_a_multipath,4.0,0.25,0.23419,barbara,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,0.25,0.22363,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.805,0.62919
+cdf97,case_a_multipath,4.0,0.25,0.25,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.9958,0.77133
+cdf97,case_a_multipath,4.0,0.25,0.25,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,29.9958,0.77133
+dct_jpeg,case_a_multipath,4.0,0.25,0.23978,peppers,0,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_a_multipath,4.0,0.25,0.2063,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.805,0.62919
+cdf97,case_a_multipath,4.0,0.25,0.25,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.9958,0.77133
+cdf97,case_a_multipath,4.0,0.25,0.25,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,29.9958,0.77133
+dct_jpeg,case_a_multipath,4.0,0.25,0.23978,peppers,1,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_a_multipath,4.0,0.25,0.20898,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.805,0.62919
+cdf97,case_a_multipath,4.0,0.25,0.25,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.9958,0.77133
+cdf97,case_a_multipath,4.0,0.25,0.25,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,29.9958,0.77133
+dct_jpeg,case_a_multipath,4.0,0.25,0.23978,peppers,2,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_a_multipath,4.0,0.5,0.44287,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.1369,0.80742
+cdf97,case_a_multipath,4.0,0.5,0.5,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.1719,0.87723
+cdf97,case_a_multipath,4.0,0.5,0.5,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,33.1719,0.87723
+dct_jpeg,case_a_multipath,4.0,0.5,0.49936,lena,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,0.5,0.5,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0932,0.80343
+cdf97,case_a_multipath,4.0,0.5,0.5,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),19.4485,0.37378
+cdf97,case_a_multipath,4.0,0.5,0.5,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,33.1719,0.87723
+dct_jpeg,case_a_multipath,4.0,0.5,0.49936,lena,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,0.5,0.44287,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.1369,0.80742
+cdf97,case_a_multipath,4.0,0.5,0.5,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.1698,0.87721
+cdf97,case_a_multipath,4.0,0.5,0.5,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,33.1719,0.87723
+dct_jpeg,case_a_multipath,4.0,0.5,0.49936,lena,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,0.5,0.44214,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.6233,0.73835
+cdf97,case_a_multipath,4.0,0.5,0.5,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),26.7952,0.67211
+cdf97,case_a_multipath,4.0,0.5,0.5,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,29.7971,0.80776
+dct_jpeg,case_a_multipath,4.0,0.5,0.49091,cameraman,0,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,0.5,0.48315,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.6277,0.73872
+cdf97,case_a_multipath,4.0,0.5,0.5,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.2121,0.70531
+cdf97,case_a_multipath,4.0,0.5,0.5,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,29.7971,0.80776
+dct_jpeg,case_a_multipath,4.0,0.5,0.49091,cameraman,1,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,0.5,0.4541,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.6233,0.73835
+cdf97,case_a_multipath,4.0,0.5,0.5,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.7971,0.80776
+cdf97,case_a_multipath,4.0,0.5,0.5,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,29.7971,0.80776
+dct_jpeg,case_a_multipath,4.0,0.5,0.49091,cameraman,2,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,0.5,0.45044,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6439,0.63155
+cdf97,case_a_multipath,4.0,0.5,0.5,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),23.3147,0.64153
+cdf97,case_a_multipath,4.0,0.5,0.5,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,27.0506,0.75894
+dct_jpeg,case_a_multipath,4.0,0.5,0.49716,barbara,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,0.5,0.47144,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6211,0.62776
+cdf97,case_a_multipath,4.0,0.5,0.5,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),22.6273,0.585
+cdf97,case_a_multipath,4.0,0.5,0.5,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,27.0506,0.75894
+dct_jpeg,case_a_multipath,4.0,0.5,0.49716,barbara,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,0.5,0.45044,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6439,0.63155
+cdf97,case_a_multipath,4.0,0.5,0.5,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),19.8488,0.34726
+cdf97,case_a_multipath,4.0,0.5,0.5,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,27.0506,0.75894
+dct_jpeg,case_a_multipath,4.0,0.5,0.49716,barbara,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,0.5,0.48462,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.7594,0.77735
+cdf97,case_a_multipath,4.0,0.5,0.5,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.3185,0.81759
+cdf97,case_a_multipath,4.0,0.5,0.5,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,32.3185,0.81759
+dct_jpeg,case_a_multipath,4.0,0.5,0.49744,peppers,0,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_a_multipath,4.0,0.5,0.38379,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.0362,0.70811
+cdf97,case_a_multipath,4.0,0.5,0.5,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.5705,0.74895
+cdf97,case_a_multipath,4.0,0.5,0.5,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,32.3185,0.81759
+dct_jpeg,case_a_multipath,4.0,0.5,0.49744,peppers,1,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_a_multipath,4.0,0.5,0.48462,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.7594,0.77735
+cdf97,case_a_multipath,4.0,0.5,0.5,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),28.5223,0.71127
+cdf97,case_a_multipath,4.0,0.5,0.5,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,32.3185,0.81759
+dct_jpeg,case_a_multipath,4.0,0.5,0.49744,peppers,2,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_a_multipath,4.0,0.75,0.65039,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.15,0.80808
+cdf97,case_a_multipath,4.0,0.75,0.75,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),35.0023,0.90385
+cdf97,case_a_multipath,4.0,0.75,0.75,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,35.0023,0.90385
+dct_jpeg,case_a_multipath,4.0,0.75,0.74603,lena,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,0.75,0.7002,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.3018,0.83584
+cdf97,case_a_multipath,4.0,0.75,0.75,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.6269,0.78803
+cdf97,case_a_multipath,4.0,0.75,0.75,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,35.0023,0.90385
+dct_jpeg,case_a_multipath,4.0,0.75,0.74603,lena,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,0.75,0.65039,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.15,0.80808
+cdf97,case_a_multipath,4.0,0.75,0.75,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),35.0023,0.90385
+cdf97,case_a_multipath,4.0,0.75,0.75,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,35.0023,0.90385
+dct_jpeg,case_a_multipath,4.0,0.75,0.74603,lena,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,0.75,0.62305,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.6626,0.74281
+cdf97,case_a_multipath,4.0,0.75,0.75,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),31.3158,0.85492
+cdf97,case_a_multipath,4.0,0.75,0.75,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,31.3158,0.85492
+dct_jpeg,case_a_multipath,4.0,0.75,0.74139,cameraman,0,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,0.75,0.68164,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.8882,0.76678
+cdf97,case_a_multipath,4.0,0.75,0.75,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),30.6399,0.83859
+cdf97,case_a_multipath,4.0,0.75,0.75,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,31.3153,0.8549
+dct_jpeg,case_a_multipath,4.0,0.75,0.74139,cameraman,1,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,0.75,0.71973,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.6758,0.74511
+cdf97,case_a_multipath,4.0,0.75,0.75,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),28.8117,0.78619
+cdf97,case_a_multipath,4.0,0.75,0.75,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,31.3158,0.85492
+dct_jpeg,case_a_multipath,4.0,0.75,0.74139,cameraman,2,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,0.75,0.6582,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6494,0.6321
+cdf97,case_a_multipath,4.0,0.75,0.75,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),25.7963,0.70873
+cdf97,case_a_multipath,4.0,0.75,0.75,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,20.4708,0.42373
+dct_jpeg,case_a_multipath,4.0,0.75,0.74149,barbara,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,0.75,0.70508,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.2781,0.66366
+cdf97,case_a_multipath,4.0,0.75,0.75,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),22.977,0.59433
+cdf97,case_a_multipath,4.0,0.75,0.75,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,29.063,0.82393
+dct_jpeg,case_a_multipath,4.0,0.75,0.74149,barbara,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,0.75,0.72266,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6605,0.63483
+cdf97,case_a_multipath,4.0,0.75,0.75,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.063,0.82393
+cdf97,case_a_multipath,4.0,0.75,0.75,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,29.063,0.82393
+dct_jpeg,case_a_multipath,4.0,0.75,0.74149,barbara,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,0.75,0.66211,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.7613,0.77743
+cdf97,case_a_multipath,4.0,0.75,0.75,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.2322,0.83492
+cdf97,case_a_multipath,4.0,0.75,0.75,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,33.2322,0.83492
+dct_jpeg,case_a_multipath,4.0,0.75,0.74426,peppers,0,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_a_multipath,4.0,0.75,0.70898,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.404,0.78727
+cdf97,case_a_multipath,4.0,0.75,0.75,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.2159,0.72746
+cdf97,case_a_multipath,4.0,0.75,0.75,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,33.2322,0.83492
+dct_jpeg,case_a_multipath,4.0,0.75,0.74426,peppers,1,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_a_multipath,4.0,0.75,0.72656,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.7975,0.78156
+cdf97,case_a_multipath,4.0,0.75,0.75,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.2322,0.83492
+cdf97,case_a_multipath,4.0,0.75,0.75,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,33.2322,0.83492
+dct_jpeg,case_a_multipath,4.0,0.75,0.74426,peppers,2,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_a_multipath,4.0,1.0,0.84375,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.5894,0.85057
+cdf97,case_a_multipath,4.0,1.0,1.0,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),36.5054,0.92067
+cdf97,case_a_multipath,4.0,1.0,1.0,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,33.9046,0.88826
+dct_jpeg,case_a_multipath,4.0,1.0,0.98029,lena,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,1.0,0.7002,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.3018,0.83584
+cdf97,case_a_multipath,4.0,1.0,1.0,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),36.4981,0.92055
+cdf97,case_a_multipath,4.0,1.0,1.0,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,32.0766,0.84668
+dct_jpeg,case_a_multipath,4.0,1.0,0.98029,lena,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,1.0,0.84375,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.5894,0.85057
+cdf97,case_a_multipath,4.0,1.0,1.0,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),22.3185,0.49012
+cdf97,case_a_multipath,4.0,1.0,1.0,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,36.5054,0.92067
+dct_jpeg,case_a_multipath,4.0,1.0,0.98029,lena,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,1.0,0.91309,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0784,0.78583
+cdf97,case_a_multipath,4.0,1.0,1.0,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.5126,0.88471
+cdf97,case_a_multipath,4.0,1.0,1.0,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,24.5975,0.57284
+dct_jpeg,case_a_multipath,4.0,1.0,0.99509,cameraman,0,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,1.0,0.91309,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.6758,0.74511
+cdf97,case_a_multipath,4.0,1.0,1.0,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.53,0.57129
+cdf97,case_a_multipath,4.0,1.0,1.0,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,30.0243,0.82921
+dct_jpeg,case_a_multipath,4.0,1.0,0.99509,cameraman,1,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,1.0,0.81641,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0556,0.78339
+cdf97,case_a_multipath,4.0,1.0,1.0,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.5126,0.88471
+cdf97,case_a_multipath,4.0,1.0,1.0,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,32.5126,0.88471
+dct_jpeg,case_a_multipath,4.0,1.0,0.99509,cameraman,2,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,1.0,0.84277,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6652,0.63597
+cdf97,case_a_multipath,4.0,1.0,1.0,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),19.7504,0.33655
+cdf97,case_a_multipath,4.0,1.0,1.0,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,30.6852,0.8541
+dct_jpeg,case_a_multipath,4.0,1.0,0.99463,barbara,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,1.0,0.70508,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.2781,0.66366
+cdf97,case_a_multipath,4.0,1.0,1.0,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),20.1396,0.36822
+cdf97,case_a_multipath,4.0,1.0,1.0,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,28.0804,0.80088
+dct_jpeg,case_a_multipath,4.0,1.0,0.99463,barbara,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,1.0,0.84277,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6652,0.63597
+cdf97,case_a_multipath,4.0,1.0,1.0,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),30.6868,0.85411
+cdf97,case_a_multipath,4.0,1.0,1.0,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,30.6868,0.85411
+dct_jpeg,case_a_multipath,4.0,1.0,0.99463,barbara,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,1.0,0.85547,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.7106,0.80292
+cdf97,case_a_multipath,4.0,1.0,1.0,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.7048,0.84589
+cdf97,case_a_multipath,4.0,1.0,1.0,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,34.0866,0.85366
+dct_jpeg,case_a_multipath,4.0,1.0,0.97757,peppers,0,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_a_multipath,4.0,1.0,0.70898,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.404,0.78727
+cdf97,case_a_multipath,4.0,1.0,1.0,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.0446,0.80735
+cdf97,case_a_multipath,4.0,1.0,1.0,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,34.0866,0.85366
+dct_jpeg,case_a_multipath,4.0,1.0,0.97757,peppers,1,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_a_multipath,4.0,1.0,0.91992,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.8102,0.78304
+cdf97,case_a_multipath,4.0,1.0,1.0,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.0762,0.80526
+cdf97,case_a_multipath,4.0,1.0,1.0,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,34.0866,0.85366
+dct_jpeg,case_a_multipath,4.0,1.0,0.97757,peppers,2,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_a_multipath,4.0,1.25,1.0957,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.1835,0.81202
+cdf97,case_a_multipath,4.0,1.25,1.25,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),37.4774,0.93121
+cdf97,case_a_multipath,4.0,1.25,1.25,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,37.4774,0.93121
+dct_jpeg,case_a_multipath,4.0,1.25,1.21912,lena,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,1.25,0.95215,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.6314,0.85314
+cdf97,case_a_multipath,4.0,1.25,1.25,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),23.6468,0.52881
+cdf97,case_a_multipath,4.0,1.25,1.25,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,37.4774,0.93121
+dct_jpeg,case_a_multipath,4.0,1.25,1.21912,lena,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,1.25,1.08691,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.1835,0.81202
+cdf97,case_a_multipath,4.0,1.25,1.25,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),37.4774,0.93121
+cdf97,case_a_multipath,4.0,1.25,1.25,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,37.4774,0.93121
+dct_jpeg,case_a_multipath,4.0,1.25,1.21912,lena,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_a_multipath,4.0,1.25,0.97559,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0848,0.78647
+cdf97,case_a_multipath,4.0,1.25,1.25,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),30.6768,0.83068
+cdf97,case_a_multipath,4.0,1.25,1.25,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,33.6053,0.90932
+dct_jpeg,case_a_multipath,4.0,1.25,1.2475,cameraman,0,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,1.25,0.91309,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.6758,0.74511
+cdf97,case_a_multipath,4.0,1.25,1.25,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),20.1922,0.41649
+cdf97,case_a_multipath,4.0,1.25,1.25,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,33.8692,0.91396
+dct_jpeg,case_a_multipath,4.0,1.25,1.2475,cameraman,1,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,1.25,1.21484,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0848,0.78647
+cdf97,case_a_multipath,4.0,1.25,1.25,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.8692,0.91396
+cdf97,case_a_multipath,4.0,1.25,1.25,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,33.8692,0.91396
+dct_jpeg,case_a_multipath,4.0,1.25,1.2475,cameraman,2,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_a_multipath,4.0,1.25,1.23535,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.8005,0.71826
+cdf97,case_a_multipath,4.0,1.25,1.25,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),31.844,0.8764
+cdf97,case_a_multipath,4.0,1.25,1.25,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,31.1342,0.86493
+dct_jpeg,case_a_multipath,4.0,1.25,1.24463,barbara,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,1.25,0.96289,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6609,0.63488
+cdf97,case_a_multipath,4.0,1.25,1.25,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),21.598,0.47748
+cdf97,case_a_multipath,4.0,1.25,1.25,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,31.937,0.87801
+dct_jpeg,case_a_multipath,4.0,1.25,1.24463,barbara,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,1.25,1.10645,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6652,0.63597
+cdf97,case_a_multipath,4.0,1.25,1.25,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),31.937,0.87801
+cdf97,case_a_multipath,4.0,1.25,1.25,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,31.937,0.87801
+dct_jpeg,case_a_multipath,4.0,1.25,1.24463,barbara,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_a_multipath,4.0,1.25,1.11328,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.8121,0.78321
+cdf97,case_a_multipath,4.0,1.25,1.25,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),34.6447,0.86551
+cdf97,case_a_multipath,4.0,1.25,1.25,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,34.6469,0.86558
+dct_jpeg,case_a_multipath,4.0,1.25,1.21637,peppers,0,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_a_multipath,4.0,1.25,0.9668,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.7991,0.78163
+cdf97,case_a_multipath,4.0,1.25,1.25,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),30.8412,0.76531
+cdf97,case_a_multipath,4.0,1.25,1.25,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,34.6469,0.86558
+dct_jpeg,case_a_multipath,4.0,1.25,1.21637,peppers,1,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_a_multipath,4.0,1.25,1.11035,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.8121,0.78321
+cdf97,case_a_multipath,4.0,1.25,1.25,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),31.8975,0.79872
+cdf97,case_a_multipath,4.0,1.25,1.25,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,34.6469,0.86558
+dct_jpeg,case_a_multipath,4.0,1.25,1.21637,peppers,2,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,0.25,0.21729,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.503,0.76842
+cdf97,case_b_attenuation,4.0,0.25,0.25,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),30.0314,0.81919
+cdf97,case_b_attenuation,4.0,0.25,0.25,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,30.0314,0.81919
+dct_jpeg,case_b_attenuation,4.0,0.25,0.24329,lena,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,0.25,0.21729,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6503,0.6424
+cdf97,case_b_attenuation,4.0,0.25,0.25,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),30.0314,0.81919
+cdf97,case_b_attenuation,4.0,0.25,0.25,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,30.0314,0.81919
+dct_jpeg,case_b_attenuation,4.0,0.25,0.24329,lena,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,0.25,0.21729,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.503,0.76842
+cdf97,case_b_attenuation,4.0,0.25,0.25,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),25.6457,0.67239
+cdf97,case_b_attenuation,4.0,0.25,0.25,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,27.0976,0.73954
+dct_jpeg,case_b_attenuation,4.0,0.25,0.24329,lena,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,0.25,0.21094,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.3457,0.70222
+cdf97,case_b_attenuation,4.0,0.25,0.25,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.962,0.74066
+cdf97,case_b_attenuation,4.0,0.25,0.25,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,27.962,0.74066
+dct_jpeg,case_b_attenuation,4.0,0.25,0.24005,cameraman,0,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,0.25,0.18457,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.1511,0.68938
+cdf97,case_b_attenuation,4.0,0.25,0.25,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.962,0.74066
+cdf97,case_b_attenuation,4.0,0.25,0.25,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,21.679,0.50403
+dct_jpeg,case_b_attenuation,4.0,0.25,0.24005,cameraman,1,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,0.25,0.21094,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.3457,0.70222
+cdf97,case_b_attenuation,4.0,0.25,0.25,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.962,0.74066
+cdf97,case_b_attenuation,4.0,0.25,0.25,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,27.962,0.74066
+dct_jpeg,case_b_attenuation,4.0,0.25,0.24005,cameraman,2,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,0.25,0.22192,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.4121,0.59935
+cdf97,case_b_attenuation,4.0,0.25,0.25,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),21.7358,0.47624
+cdf97,case_b_attenuation,4.0,0.25,0.25,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,24.4986,0.64625
+dct_jpeg,case_b_attenuation,4.0,0.25,0.23419,barbara,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,0.25,0.22192,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.4121,0.59935
+cdf97,case_b_attenuation,4.0,0.25,0.25,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.4986,0.64625
+cdf97,case_b_attenuation,4.0,0.25,0.25,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,20.8485,0.43675
+dct_jpeg,case_b_attenuation,4.0,0.25,0.23419,barbara,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,0.25,0.22192,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.4121,0.59935
+cdf97,case_b_attenuation,4.0,0.25,0.25,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.4986,0.64625
+cdf97,case_b_attenuation,4.0,0.25,0.25,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,24.4986,0.64625
+dct_jpeg,case_b_attenuation,4.0,0.25,0.23419,barbara,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,0.25,0.22192,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.7995,0.6286
+cdf97,case_b_attenuation,4.0,0.25,0.25,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.9958,0.77133
+cdf97,case_b_attenuation,4.0,0.25,0.25,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,29.9958,0.77133
+dct_jpeg,case_b_attenuation,4.0,0.25,0.23978,peppers,0,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,0.25,0.22192,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0255,0.73912
+cdf97,case_b_attenuation,4.0,0.25,0.25,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.9958,0.77133
+cdf97,case_b_attenuation,4.0,0.25,0.25,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,29.9958,0.77133
+dct_jpeg,case_b_attenuation,4.0,0.25,0.23978,peppers,1,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,0.25,0.22192,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0255,0.73912
+cdf97,case_b_attenuation,4.0,0.25,0.25,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.9958,0.77133
+cdf97,case_b_attenuation,4.0,0.25,0.25,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,19.2945,0.38453
+dct_jpeg,case_b_attenuation,4.0,0.25,0.23978,peppers,2,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,0.5,0.5,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.4921,0.84562
+cdf97,case_b_attenuation,4.0,0.5,0.5,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.1719,0.87723
+cdf97,case_b_attenuation,4.0,0.5,0.5,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,33.17,0.87723
+dct_jpeg,case_b_attenuation,4.0,0.5,0.49936,lena,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,0.5,0.5,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0932,0.80343
+cdf97,case_b_attenuation,4.0,0.5,0.5,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),26.931,0.70379
+cdf97,case_b_attenuation,4.0,0.5,0.5,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,22.0161,0.48388
+dct_jpeg,case_b_attenuation,4.0,0.5,0.49936,lena,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,0.5,0.5,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0932,0.80343
+cdf97,case_b_attenuation,4.0,0.5,0.5,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.1719,0.87723
+cdf97,case_b_attenuation,4.0,0.5,0.5,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,18.8893,0.34551
+dct_jpeg,case_b_attenuation,4.0,0.5,0.49936,lena,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,0.5,0.44214,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.6233,0.73835
+cdf97,case_b_attenuation,4.0,0.5,0.5,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),26.8942,0.6783
+cdf97,case_b_attenuation,4.0,0.5,0.5,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,29.5304,0.79735
+dct_jpeg,case_b_attenuation,4.0,0.5,0.49091,cameraman,0,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,0.5,0.44214,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.6233,0.73835
+cdf97,case_b_attenuation,4.0,0.5,0.5,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.7971,0.80776
+cdf97,case_b_attenuation,4.0,0.5,0.5,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,27.4528,0.72404
+dct_jpeg,case_b_attenuation,4.0,0.5,0.49091,cameraman,1,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,0.5,0.44214,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.6233,0.73835
+cdf97,case_b_attenuation,4.0,0.5,0.5,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.7971,0.80776
+cdf97,case_b_attenuation,4.0,0.5,0.5,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,29.0615,0.78243
+dct_jpeg,case_b_attenuation,4.0,0.5,0.49091,cameraman,2,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,0.5,0.43774,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6439,0.63155
+cdf97,case_b_attenuation,4.0,0.5,0.5,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.0506,0.75894
+cdf97,case_b_attenuation,4.0,0.5,0.5,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,27.0506,0.75894
+dct_jpeg,case_b_attenuation,4.0,0.5,0.49716,barbara,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,0.5,0.45044,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6439,0.63155
+cdf97,case_b_attenuation,4.0,0.5,0.5,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.0506,0.75894
+cdf97,case_b_attenuation,4.0,0.5,0.5,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,27.0506,0.75894
+dct_jpeg,case_b_attenuation,4.0,0.5,0.49716,barbara,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,0.5,0.45044,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6439,0.63155
+cdf97,case_b_attenuation,4.0,0.5,0.5,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.0506,0.75894
+cdf97,case_b_attenuation,4.0,0.5,0.5,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,27.0506,0.75894
+dct_jpeg,case_b_attenuation,4.0,0.5,0.49716,barbara,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,0.5,0.48462,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.7594,0.77735
+cdf97,case_b_attenuation,4.0,0.5,0.5,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.3185,0.81759
+cdf97,case_b_attenuation,4.0,0.5,0.5,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,31.559,0.79624
+dct_jpeg,case_b_attenuation,4.0,0.5,0.49744,peppers,0,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,0.5,0.48462,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.7594,0.77735
+cdf97,case_b_attenuation,4.0,0.5,0.5,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.3185,0.81759
+cdf97,case_b_attenuation,4.0,0.5,0.5,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,32.3175,0.81758
+dct_jpeg,case_b_attenuation,4.0,0.5,0.49744,peppers,1,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,0.5,0.48462,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.7594,0.77735
+cdf97,case_b_attenuation,4.0,0.5,0.5,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.317,0.81756
+cdf97,case_b_attenuation,4.0,0.5,0.5,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,32.317,0.81751
+dct_jpeg,case_b_attenuation,4.0,0.5,0.49744,peppers,2,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,0.75,0.56836,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0946,0.80349
+cdf97,case_b_attenuation,4.0,0.75,0.75,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.2532,0.85816
+cdf97,case_b_attenuation,4.0,0.75,0.75,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,35.0023,0.90385
+dct_jpeg,case_b_attenuation,4.0,0.75,0.74603,lena,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,0.75,0.56836,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0946,0.80349
+cdf97,case_b_attenuation,4.0,0.75,0.75,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.6452,0.70484
+cdf97,case_b_attenuation,4.0,0.75,0.75,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,25.7164,0.64523
+dct_jpeg,case_b_attenuation,4.0,0.75,0.74603,lena,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,0.75,0.56836,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0946,0.80349
+cdf97,case_b_attenuation,4.0,0.75,0.75,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),35.0023,0.90385
+cdf97,case_b_attenuation,4.0,0.75,0.75,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,22.8752,0.51615
+dct_jpeg,case_b_attenuation,4.0,0.75,0.74603,lena,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,0.75,0.74023,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.9985,0.77889
+cdf97,case_b_attenuation,4.0,0.75,0.75,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.906,0.58905
+cdf97,case_b_attenuation,4.0,0.75,0.75,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,31.3158,0.85492
+dct_jpeg,case_b_attenuation,4.0,0.75,0.74139,cameraman,0,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,0.75,0.74023,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.9985,0.77889
+cdf97,case_b_attenuation,4.0,0.75,0.75,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),28.8451,0.78805
+cdf97,case_b_attenuation,4.0,0.75,0.75,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,26.6939,0.67813
+dct_jpeg,case_b_attenuation,4.0,0.75,0.74139,cameraman,1,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,0.75,0.62305,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.6626,0.74281
+cdf97,case_b_attenuation,4.0,0.75,0.75,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),31.3158,0.85492
+cdf97,case_b_attenuation,4.0,0.75,0.75,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,28.7722,0.78396
+dct_jpeg,case_b_attenuation,4.0,0.75,0.74139,cameraman,2,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,0.75,0.6582,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6494,0.6321
+cdf97,case_b_attenuation,4.0,0.75,0.75,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),22.3513,0.55876
+cdf97,case_b_attenuation,4.0,0.75,0.75,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,29.063,0.82393
+dct_jpeg,case_b_attenuation,4.0,0.75,0.74149,barbara,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,0.75,0.57617,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6265,0.62831
+cdf97,case_b_attenuation,4.0,0.75,0.75,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.0489,0.82356
+cdf97,case_b_attenuation,4.0,0.75,0.75,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,24.0737,0.64662
+dct_jpeg,case_b_attenuation,4.0,0.75,0.74149,barbara,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,0.75,0.6582,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6494,0.6321
+cdf97,case_b_attenuation,4.0,0.75,0.75,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),20.5536,0.42885
+cdf97,case_b_attenuation,4.0,0.75,0.75,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,26.9442,0.75343
+dct_jpeg,case_b_attenuation,4.0,0.75,0.74149,barbara,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,0.75,0.66211,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.7613,0.77743
+cdf97,case_b_attenuation,4.0,0.75,0.75,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.2322,0.83492
+cdf97,case_b_attenuation,4.0,0.75,0.75,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,33.2322,0.83492
+dct_jpeg,case_b_attenuation,4.0,0.75,0.74426,peppers,0,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,0.75,0.66211,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.7613,0.77743
+cdf97,case_b_attenuation,4.0,0.75,0.75,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),19.457,0.372
+cdf97,case_b_attenuation,4.0,0.75,0.75,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,26.2492,0.63093
+dct_jpeg,case_b_attenuation,4.0,0.75,0.74426,peppers,1,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,0.75,0.72656,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.7975,0.78156
+cdf97,case_b_attenuation,4.0,0.75,0.75,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),22.2705,0.65716
+cdf97,case_b_attenuation,4.0,0.75,0.75,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,33.2322,0.83492
+dct_jpeg,case_b_attenuation,4.0,0.75,0.74426,peppers,2,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,1.0,0.76172,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.4945,0.84568
+cdf97,case_b_attenuation,4.0,1.0,1.0,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),36.5054,0.92067
+cdf97,case_b_attenuation,4.0,1.0,1.0,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,34.1405,0.89376
+dct_jpeg,case_b_attenuation,4.0,1.0,0.98029,lena,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,1.0,0.76172,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.4945,0.84568
+cdf97,case_b_attenuation,4.0,1.0,1.0,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),36.5054,0.92067
+cdf97,case_b_attenuation,4.0,1.0,1.0,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,36.504,0.92065
+dct_jpeg,case_b_attenuation,4.0,1.0,0.98029,lena,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,1.0,0.76172,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.4945,0.84568
+cdf97,case_b_attenuation,4.0,1.0,1.0,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),36.5054,0.92067
+cdf97,case_b_attenuation,4.0,1.0,1.0,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,35.3901,0.90764
+dct_jpeg,case_b_attenuation,4.0,1.0,0.98029,lena,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,1.0,0.91309,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0784,0.78583
+cdf97,case_b_attenuation,4.0,1.0,1.0,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.4936,0.5708
+cdf97,case_b_attenuation,4.0,1.0,1.0,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,32.4958,0.88397
+dct_jpeg,case_b_attenuation,4.0,1.0,0.99509,cameraman,0,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,1.0,0.91309,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0784,0.78583
+cdf97,case_b_attenuation,4.0,1.0,1.0,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.5126,0.88471
+cdf97,case_b_attenuation,4.0,1.0,1.0,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,27.6003,0.72887
+dct_jpeg,case_b_attenuation,4.0,1.0,0.99509,cameraman,1,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,1.0,0.91309,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.6758,0.74511
+cdf97,case_b_attenuation,4.0,1.0,1.0,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.5126,0.88471
+cdf97,case_b_attenuation,4.0,1.0,1.0,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,32.5126,0.88471
+dct_jpeg,case_b_attenuation,4.0,1.0,0.99509,cameraman,2,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,1.0,0.85156,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.355,0.67589
+cdf97,case_b_attenuation,4.0,1.0,1.0,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.7491,0.78733
+cdf97,case_b_attenuation,4.0,1.0,1.0,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,30.6868,0.85411
+dct_jpeg,case_b_attenuation,4.0,1.0,0.99463,barbara,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,1.0,0.85156,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.355,0.67589
+cdf97,case_b_attenuation,4.0,1.0,1.0,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),30.685,0.8541
+cdf97,case_b_attenuation,4.0,1.0,1.0,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,30.2769,0.8466
+dct_jpeg,case_b_attenuation,4.0,1.0,0.99463,barbara,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,1.0,0.97168,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.6652,0.63597
+cdf97,case_b_attenuation,4.0,1.0,1.0,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),30.6868,0.85411
+cdf97,case_b_attenuation,4.0,1.0,1.0,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,24.3973,0.64643
+dct_jpeg,case_b_attenuation,4.0,1.0,0.99463,barbara,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,1.0,0.77344,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.6043,0.79766
+cdf97,case_b_attenuation,4.0,1.0,1.0,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.0329,0.71962
+cdf97,case_b_attenuation,4.0,1.0,1.0,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,34.0866,0.85366
+dct_jpeg,case_b_attenuation,4.0,1.0,0.97757,peppers,0,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,1.0,0.77344,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.6043,0.79766
+cdf97,case_b_attenuation,4.0,1.0,1.0,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),20.9955,0.41469
+cdf97,case_b_attenuation,4.0,1.0,1.0,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,33.8666,0.84932
+dct_jpeg,case_b_attenuation,4.0,1.0,0.97757,peppers,1,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,1.0,0.85547,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.7106,0.80292
+cdf97,case_b_attenuation,4.0,1.0,1.0,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.7918,0.82778
+cdf97,case_b_attenuation,4.0,1.0,1.0,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,26.0247,0.61704
+dct_jpeg,case_b_attenuation,4.0,1.0,0.97757,peppers,2,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,1.25,1.16602,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),31.4937,0.87157
+cdf97,case_b_attenuation,4.0,1.25,1.25,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.0623,0.8667
+cdf97,case_b_attenuation,4.0,1.25,1.25,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,36.4267,0.91838
+dct_jpeg,case_b_attenuation,4.0,1.25,1.21912,lena,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,1.25,1.125,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.9869,0.86025
+cdf97,case_b_attenuation,4.0,1.25,1.25,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.5943,0.88055
+cdf97,case_b_attenuation,4.0,1.25,1.25,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,37.464,0.93112
+dct_jpeg,case_b_attenuation,4.0,1.25,1.21912,lena,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,1.25,0.84375,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.5894,0.85057
+cdf97,case_b_attenuation,4.0,1.25,1.25,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),31.2032,0.81757
+cdf97,case_b_attenuation,4.0,1.25,1.25,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,37.4758,0.93117
+dct_jpeg,case_b_attenuation,4.0,1.25,1.21912,lena,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.5027,0.50762
+cdf97,case_b_attenuation,4.0,1.25,0.91309,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0784,0.78583
+cdf97,case_b_attenuation,4.0,1.25,1.25,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.8398,0.57352
+cdf97,case_b_attenuation,4.0,1.25,1.25,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,33.2882,0.90302
+dct_jpeg,case_b_attenuation,4.0,1.25,1.2475,cameraman,0,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,1.25,0.91309,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0784,0.78583
+cdf97,case_b_attenuation,4.0,1.25,1.25,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),26.8459,0.67721
+cdf97,case_b_attenuation,4.0,1.25,1.25,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,29.2312,0.79455
+dct_jpeg,case_b_attenuation,4.0,1.25,1.2475,cameraman,1,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,1.25,1.04492,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.0837,0.78633
+cdf97,case_b_attenuation,4.0,1.25,1.25,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.8692,0.91396
+cdf97,case_b_attenuation,4.0,1.25,1.25,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,32.8677,0.89668
+dct_jpeg,case_b_attenuation,4.0,1.25,1.2475,cameraman,2,unprotected_jpeg,Baseline: Unprotected JPEG,10.7871,0.43155
+cdf97,case_b_attenuation,4.0,1.25,1.23535,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.8005,0.71826
+cdf97,case_b_attenuation,4.0,1.25,1.25,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),23.0916,0.59458
+cdf97,case_b_attenuation,4.0,1.25,1.25,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,21.3119,0.45297
+dct_jpeg,case_b_attenuation,4.0,1.25,1.24463,barbara,0,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,1.25,1.23535,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.8005,0.71826
+cdf97,case_b_attenuation,4.0,1.25,1.25,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),23.1315,0.57645
+cdf97,case_b_attenuation,4.0,1.25,1.25,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,22.2884,0.5342
+dct_jpeg,case_b_attenuation,4.0,1.25,1.24463,barbara,1,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,1.25,1.23535,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.8005,0.71826
+cdf97,case_b_attenuation,4.0,1.25,1.25,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),30.1647,0.84894
+cdf97,case_b_attenuation,4.0,1.25,1.25,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,31.1168,0.86255
+dct_jpeg,case_b_attenuation,4.0,1.25,1.24463,barbara,2,unprotected_jpeg,Baseline: Unprotected JPEG,14.193,0.33543
+cdf97,case_b_attenuation,4.0,1.25,0.85547,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.7106,0.80292
+cdf97,case_b_attenuation,4.0,1.25,1.25,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),31.581,0.79279
+cdf97,case_b_attenuation,4.0,1.25,1.25,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,29.1717,0.71999
+dct_jpeg,case_b_attenuation,4.0,1.25,1.21637,peppers,0,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,1.25,0.85547,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.7106,0.80292
+cdf97,case_b_attenuation,4.0,1.25,1.25,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),22.4201,0.47246
+cdf97,case_b_attenuation,4.0,1.25,1.25,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,31.4302,0.78592
+dct_jpeg,case_b_attenuation,4.0,1.25,1.21637,peppers,1,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+cdf97,case_b_attenuation,4.0,1.25,0.85547,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.7106,0.80292
+cdf97,case_b_attenuation,4.0,1.25,1.25,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),34.6469,0.86558
+cdf97,case_b_attenuation,4.0,1.25,1.25,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,34.6469,0.86558
+dct_jpeg,case_b_attenuation,4.0,1.25,1.21637,peppers,2,unprotected_jpeg,Baseline: Unprotected JPEG,13.35,0.44255
+legall53,case_a_multipath,4.0,0.25,0.19897,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),26.8914,0.75374
+legall53,case_a_multipath,4.0,0.25,0.25,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.5734,0.81951
+legall53,case_a_multipath,4.0,0.25,0.25,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,23.5158,0.59112
+legall53,case_a_multipath,4.0,0.25,0.24878,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.4403,0.70068
+legall53,case_a_multipath,4.0,0.25,0.25,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),21.0158,0.46697
+legall53,case_a_multipath,4.0,0.25,0.25,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,29.5734,0.81951
+legall53,case_a_multipath,4.0,0.25,0.21216,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.419,0.64348
+legall53,case_a_multipath,4.0,0.25,0.25,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.5734,0.81951
+legall53,case_a_multipath,4.0,0.25,0.25,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,29.5734,0.81951
+legall53,case_a_multipath,4.0,0.25,0.1687,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.7895,0.68717
+legall53,case_a_multipath,4.0,0.25,0.25,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.7052,0.74873
+legall53,case_a_multipath,4.0,0.25,0.25,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,22.4177,0.56326
+legall53,case_a_multipath,4.0,0.25,0.16382,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),22.1513,0.6103
+legall53,case_a_multipath,4.0,0.25,0.25,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.7052,0.74873
+legall53,case_a_multipath,4.0,0.25,0.25,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,27.7052,0.74873
+legall53,case_a_multipath,4.0,0.25,0.1687,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.7895,0.68717
+legall53,case_a_multipath,4.0,0.25,0.25,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.7052,0.74873
+legall53,case_a_multipath,4.0,0.25,0.25,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,27.7052,0.74873
+legall53,case_a_multipath,4.0,0.25,0.22827,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.3196,0.59905
+legall53,case_a_multipath,4.0,0.25,0.25,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.0765,0.64908
+legall53,case_a_multipath,4.0,0.25,0.25,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,24.0765,0.64908
+legall53,case_a_multipath,4.0,0.25,0.1731,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),21.807,0.50343
+legall53,case_a_multipath,4.0,0.25,0.25,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),23.9719,0.64047
+legall53,case_a_multipath,4.0,0.25,0.25,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,24.0765,0.64908
+legall53,case_a_multipath,4.0,0.25,0.17847,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.0993,0.58071
+legall53,case_a_multipath,4.0,0.25,0.25,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.0765,0.64908
+legall53,case_a_multipath,4.0,0.25,0.25,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,24.0765,0.64908
+legall53,case_a_multipath,4.0,0.25,0.21411,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.5366,0.63071
+legall53,case_a_multipath,4.0,0.25,0.25,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.8158,0.77356
+legall53,case_a_multipath,4.0,0.25,0.25,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,25.9742,0.64422
+legall53,case_a_multipath,4.0,0.25,0.15088,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.5366,0.63071
+legall53,case_a_multipath,4.0,0.25,0.25,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.8158,0.77356
+legall53,case_a_multipath,4.0,0.25,0.25,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,20.0717,0.42303
+legall53,case_a_multipath,4.0,0.25,0.1936,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.5366,0.63071
+legall53,case_a_multipath,4.0,0.25,0.25,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.8158,0.77356
+legall53,case_a_multipath,4.0,0.25,0.25,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,29.8158,0.77356
+legall53,case_a_multipath,4.0,0.5,0.48901,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.7769,0.79932
+legall53,case_a_multipath,4.0,0.5,0.5,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),23.9553,0.60316
+legall53,case_a_multipath,4.0,0.5,0.5,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,32.5395,0.87573
+legall53,case_a_multipath,4.0,0.5,0.48901,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.7769,0.79932
+legall53,case_a_multipath,4.0,0.5,0.5,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),26.7965,0.72201
+legall53,case_a_multipath,4.0,0.5,0.5,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,32.5619,0.87585
+legall53,case_a_multipath,4.0,0.5,0.46851,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.8317,0.80426
+legall53,case_a_multipath,4.0,0.5,0.5,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.5677,0.80461
+legall53,case_a_multipath,4.0,0.5,0.5,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,32.5619,0.87585
+legall53,case_a_multipath,4.0,0.5,0.47217,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.3744,0.73713
+legall53,case_a_multipath,4.0,0.5,0.5,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.5967,0.81212
+legall53,case_a_multipath,4.0,0.5,0.5,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,29.5967,0.81212
+legall53,case_a_multipath,4.0,0.5,0.46143,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.3745,0.73713
+legall53,case_a_multipath,4.0,0.5,0.5,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),26.0699,0.69263
+legall53,case_a_multipath,4.0,0.5,0.5,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,24.8463,0.62071
+legall53,case_a_multipath,4.0,0.5,0.45801,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.3739,0.7371
+legall53,case_a_multipath,4.0,0.5,0.5,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.5967,0.81212
+legall53,case_a_multipath,4.0,0.5,0.5,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,29.5967,0.81212
+legall53,case_a_multipath,4.0,0.5,0.49609,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.5564,0.62912
+legall53,case_a_multipath,4.0,0.5,0.5,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),26.1532,0.74933
+legall53,case_a_multipath,4.0,0.5,0.5,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,26.1396,0.7487
+legall53,case_a_multipath,4.0,0.5,0.45874,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.5527,0.62881
+legall53,case_a_multipath,4.0,0.5,0.5,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),23.0702,0.62339
+legall53,case_a_multipath,4.0,0.5,0.5,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,26.1532,0.74933
+legall53,case_a_multipath,4.0,0.5,0.46362,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.5527,0.62881
+legall53,case_a_multipath,4.0,0.5,0.5,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),19.6905,0.35326
+legall53,case_a_multipath,4.0,0.5,0.5,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,26.1532,0.74933
+legall53,case_a_multipath,4.0,0.5,0.47607,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.4168,0.77637
+legall53,case_a_multipath,4.0,0.5,0.5,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.0908,0.81822
+legall53,case_a_multipath,4.0,0.5,0.5,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,23.4991,0.56098
+legall53,case_a_multipath,4.0,0.5,0.49365,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.3485,0.76997
+legall53,case_a_multipath,4.0,0.5,0.5,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),21.6716,0.4881
+legall53,case_a_multipath,4.0,0.5,0.5,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,32.0908,0.81822
+legall53,case_a_multipath,4.0,0.5,0.47607,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.4168,0.77637
+legall53,case_a_multipath,4.0,0.5,0.5,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),20.8274,0.45299
+legall53,case_a_multipath,4.0,0.5,0.5,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,32.0908,0.81822
+legall53,case_a_multipath,4.0,0.75,0.59473,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.786,0.79977
+legall53,case_a_multipath,4.0,0.75,0.75,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),28.3463,0.7691
+legall53,case_a_multipath,4.0,0.75,0.75,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,34.2503,0.902
+legall53,case_a_multipath,4.0,0.75,0.7207,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),29.8087,0.83262
+legall53,case_a_multipath,4.0,0.75,0.75,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),19.6672,0.37434
+legall53,case_a_multipath,4.0,0.75,0.75,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,34.2503,0.902
+legall53,case_a_multipath,4.0,0.75,0.68262,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.8409,0.80473
+legall53,case_a_multipath,4.0,0.75,0.75,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),34.2318,0.90189
+legall53,case_a_multipath,4.0,0.75,0.75,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,34.2503,0.902
+legall53,case_a_multipath,4.0,0.75,0.65527,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.4065,0.74218
+legall53,case_a_multipath,4.0,0.75,0.75,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),31.0377,0.86099
+legall53,case_a_multipath,4.0,0.75,0.75,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,31.0377,0.86099
+legall53,case_a_multipath,4.0,0.75,0.70215,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.42,0.76273
+legall53,case_a_multipath,4.0,0.75,0.75,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),28.3346,0.77458
+legall53,case_a_multipath,4.0,0.75,0.75,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,28.053,0.76575
+legall53,case_a_multipath,4.0,0.75,0.65527,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.4065,0.74218
+legall53,case_a_multipath,4.0,0.75,0.75,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.4118,0.81711
+legall53,case_a_multipath,4.0,0.75,0.75,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,31.0377,0.86099
+legall53,case_a_multipath,4.0,0.75,0.74292,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.5668,0.63136
+legall53,case_a_multipath,4.0,0.75,0.75,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),22.1572,0.55194
+legall53,case_a_multipath,4.0,0.75,0.75,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,20.5985,0.42083
+legall53,case_a_multipath,4.0,0.75,0.72852,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.0514,0.65339
+legall53,case_a_multipath,4.0,0.75,0.75,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),18.2373,0.26296
+legall53,case_a_multipath,4.0,0.75,0.75,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,28.085,0.8057
+legall53,case_a_multipath,4.0,0.75,0.64258,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.5565,0.62911
+legall53,case_a_multipath,4.0,0.75,0.75,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),28.0827,0.80559
+legall53,case_a_multipath,4.0,0.75,0.75,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,28.085,0.8057
+legall53,case_a_multipath,4.0,0.75,0.69434,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.4305,0.77685
+legall53,case_a_multipath,4.0,0.75,0.75,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.1494,0.83804
+legall53,case_a_multipath,4.0,0.75,0.75,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,33.0099,0.8361
+legall53,case_a_multipath,4.0,0.75,0.67969,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.0681,0.78176
+legall53,case_a_multipath,4.0,0.75,0.75,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.0635,0.73413
+legall53,case_a_multipath,4.0,0.75,0.75,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,33.144,0.83801
+legall53,case_a_multipath,4.0,0.75,0.64355,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.4298,0.77683
+legall53,case_a_multipath,4.0,0.75,0.75,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.1484,0.83803
+legall53,case_a_multipath,4.0,0.75,0.75,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,33.1494,0.83804
+legall53,case_a_multipath,4.0,1.0,0.87598,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.0735,0.84496
+legall53,case_a_multipath,4.0,1.0,1.0,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),20.5398,0.43303
+legall53,case_a_multipath,4.0,1.0,1.0,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,35.8888,0.91822
+legall53,case_a_multipath,4.0,1.0,0.6709,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),29.5456,0.821
+legall53,case_a_multipath,4.0,1.0,1.0,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),21.9824,0.47922
+legall53,case_a_multipath,4.0,1.0,1.0,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,35.8888,0.91822
+legall53,case_a_multipath,4.0,1.0,0.87598,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.0735,0.84496
+legall53,case_a_multipath,4.0,1.0,1.0,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),35.8888,0.91822
+legall53,case_a_multipath,4.0,1.0,1.0,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,35.8888,0.91822
+legall53,case_a_multipath,4.0,1.0,0.84863,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.5664,0.77669
+legall53,case_a_multipath,4.0,1.0,1.0,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),20.0552,0.43362
+legall53,case_a_multipath,4.0,1.0,1.0,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,31.9857,0.88288
+legall53,case_a_multipath,4.0,1.0,0.70215,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.42,0.76273
+legall53,case_a_multipath,4.0,1.0,1.0,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.08,0.57433
+legall53,case_a_multipath,4.0,1.0,1.0,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,32.1576,0.88612
+legall53,case_a_multipath,4.0,1.0,0.84863,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.5664,0.77669
+legall53,case_a_multipath,4.0,1.0,1.0,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.1568,0.88612
+legall53,case_a_multipath,4.0,1.0,1.0,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,32.158,0.88613
+legall53,case_a_multipath,4.0,1.0,0.97949,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),21.8099,0.50375
+legall53,case_a_multipath,4.0,1.0,1.0,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),19.21,0.32807
+legall53,case_a_multipath,4.0,1.0,1.0,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,29.6791,0.84397
+legall53,case_a_multipath,4.0,1.0,0.72852,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.0514,0.65339
+legall53,case_a_multipath,4.0,1.0,1.0,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),19.298,0.33907
+legall53,case_a_multipath,4.0,1.0,1.0,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,29.6759,0.84395
+legall53,case_a_multipath,4.0,1.0,0.97949,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.5699,0.63217
+legall53,case_a_multipath,4.0,1.0,1.0,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.7824,0.79622
+legall53,case_a_multipath,4.0,1.0,1.0,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,29.6791,0.84397
+legall53,case_a_multipath,4.0,1.0,0.8877,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.646,0.8064
+legall53,case_a_multipath,4.0,1.0,1.0,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.7918,0.85399
+legall53,case_a_multipath,4.0,1.0,1.0,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,33.7931,0.85396
+legall53,case_a_multipath,4.0,1.0,0.67969,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.0681,0.78176
+legall53,case_a_multipath,4.0,1.0,1.0,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),31.0583,0.78118
+legall53,case_a_multipath,4.0,1.0,1.0,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,33.7943,0.85401
+legall53,case_a_multipath,4.0,1.0,0.8877,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.646,0.8064
+legall53,case_a_multipath,4.0,1.0,1.0,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.5139,0.84772
+legall53,case_a_multipath,4.0,1.0,1.0,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,33.7943,0.85401
+legall53,case_a_multipath,4.0,1.25,1.02832,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.7317,0.85823
+legall53,case_a_multipath,4.0,1.25,1.25,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),36.8368,0.92855
+legall53,case_a_multipath,4.0,1.25,1.25,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,36.8368,0.92855
+legall53,case_a_multipath,4.0,1.25,1.10156,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),31.1083,0.84615
+legall53,case_a_multipath,4.0,1.25,1.25,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),11.2474,0.14179
+legall53,case_a_multipath,4.0,1.25,1.25,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,22.4608,0.50728
+legall53,case_a_multipath,4.0,1.25,1.19824,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.8663,0.80816
+legall53,case_a_multipath,4.0,1.25,1.25,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),36.8368,0.92855
+legall53,case_a_multipath,4.0,1.25,1.25,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,36.8368,0.92855
+legall53,case_a_multipath,4.0,1.25,1.06055,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.9699,0.79204
+legall53,case_a_multipath,4.0,1.25,1.25,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.5174,0.91355
+legall53,case_a_multipath,4.0,1.25,1.25,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,33.5174,0.91355
+legall53,case_a_multipath,4.0,1.25,0.9541,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.5806,0.77853
+legall53,case_a_multipath,4.0,1.25,1.25,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.4483,0.73106
+legall53,case_a_multipath,4.0,1.25,1.25,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,33.5164,0.91353
+legall53,case_a_multipath,4.0,1.25,1.12695,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.4169,0.74435
+legall53,case_a_multipath,4.0,1.25,1.25,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.5174,0.91355
+legall53,case_a_multipath,4.0,1.25,1.25,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,33.5174,0.91355
+legall53,case_a_multipath,4.0,1.25,1.17285,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.4637,0.69487
+legall53,case_a_multipath,4.0,1.25,1.25,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),30.7792,0.86532
+legall53,case_a_multipath,4.0,1.25,1.25,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,30.7792,0.86532
+legall53,case_a_multipath,4.0,1.25,1.00684,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.567,0.6314
+legall53,case_a_multipath,4.0,1.25,1.25,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),19.4917,0.34018
+legall53,case_a_multipath,4.0,1.25,1.25,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,24.9688,0.68651
+legall53,case_a_multipath,4.0,1.25,1.17285,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.4637,0.69487
+legall53,case_a_multipath,4.0,1.25,1.25,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),30.7792,0.86532
+legall53,case_a_multipath,4.0,1.25,1.25,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,30.7792,0.86532
+legall53,case_a_multipath,4.0,1.25,0.8877,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.646,0.8064
+legall53,case_a_multipath,4.0,1.25,1.25,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.2912,0.66437
+legall53,case_a_multipath,4.0,1.25,1.25,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,34.4045,0.86391
+legall53,case_a_multipath,4.0,1.25,1.11035,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),31.1169,0.79552
+legall53,case_a_multipath,4.0,1.25,1.25,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),20.1494,0.40955
+legall53,case_a_multipath,4.0,1.25,1.25,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,22.6204,0.49361
+legall53,case_a_multipath,4.0,1.25,1.18652,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.4707,0.78108
+legall53,case_a_multipath,4.0,1.25,1.25,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),34.404,0.86391
+legall53,case_a_multipath,4.0,1.25,1.25,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,34.4045,0.86391
+legall53,case_b_attenuation,4.0,0.25,0.22827,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.16,0.76621
+legall53,case_b_attenuation,4.0,0.25,0.25,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.5734,0.81951
+legall53,case_b_attenuation,4.0,0.25,0.25,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,29.5734,0.81951
+legall53,case_b_attenuation,4.0,0.25,0.19897,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),26.8914,0.75374
+legall53,case_b_attenuation,4.0,0.25,0.25,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.5677,0.81922
+legall53,case_b_attenuation,4.0,0.25,0.25,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,29.209,0.81056
+legall53,case_b_attenuation,4.0,0.25,0.24854,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.506,0.7819
+legall53,case_b_attenuation,4.0,0.25,0.25,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.5734,0.81951
+legall53,case_b_attenuation,4.0,0.25,0.25,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,29.5734,0.81951
+legall53,case_b_attenuation,4.0,0.25,0.24658,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.2561,0.74843
+legall53,case_b_attenuation,4.0,0.25,0.25,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.7052,0.74873
+legall53,case_b_attenuation,4.0,0.25,0.25,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,27.7052,0.74873
+legall53,case_b_attenuation,4.0,0.25,0.24658,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.2561,0.74843
+legall53,case_b_attenuation,4.0,0.25,0.25,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.7052,0.74873
+legall53,case_b_attenuation,4.0,0.25,0.25,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,27.7026,0.74871
+legall53,case_b_attenuation,4.0,0.25,0.24658,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.2166,0.71617
+legall53,case_b_attenuation,4.0,0.25,0.25,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.7052,0.74873
+legall53,case_b_attenuation,4.0,0.25,0.25,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,27.7052,0.74873
+legall53,case_b_attenuation,4.0,0.25,0.17847,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.0993,0.58071
+legall53,case_b_attenuation,4.0,0.25,0.25,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.0765,0.64908
+legall53,case_b_attenuation,4.0,0.25,0.25,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,24.0765,0.64908
+legall53,case_b_attenuation,4.0,0.25,0.17847,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),21.807,0.50343
+legall53,case_b_attenuation,4.0,0.25,0.25,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.0765,0.64908
+legall53,case_b_attenuation,4.0,0.25,0.25,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,21.5773,0.48226
+legall53,case_b_attenuation,4.0,0.25,0.22827,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.3196,0.59905
+legall53,case_b_attenuation,4.0,0.25,0.25,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.0765,0.64908
+legall53,case_b_attenuation,4.0,0.25,0.25,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,24.0765,0.64908
+legall53,case_b_attenuation,4.0,0.25,0.20068,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.3528,0.72913
+legall53,case_b_attenuation,4.0,0.25,0.25,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),23.536,0.56537
+legall53,case_b_attenuation,4.0,0.25,0.25,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,23.3775,0.55572
+legall53,case_b_attenuation,4.0,0.25,0.20068,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.3528,0.72913
+legall53,case_b_attenuation,4.0,0.25,0.25,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.8158,0.77356
+legall53,case_b_attenuation,4.0,0.25,0.25,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,23.2237,0.54141
+legall53,case_b_attenuation,4.0,0.25,0.20068,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.3528,0.72913
+legall53,case_b_attenuation,4.0,0.25,0.25,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.8158,0.77356
+legall53,case_b_attenuation,4.0,0.25,0.25,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,29.8158,0.77356
+legall53,case_b_attenuation,4.0,0.5,0.48901,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.7769,0.79932
+legall53,case_b_attenuation,4.0,0.5,0.5,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.0874,0.72719
+legall53,case_b_attenuation,4.0,0.5,0.5,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,32.012,0.8663
+legall53,case_b_attenuation,4.0,0.5,0.48901,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.7769,0.79932
+legall53,case_b_attenuation,4.0,0.5,0.5,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.5612,0.87584
+legall53,case_b_attenuation,4.0,0.5,0.5,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,20.0803,0.40437
+legall53,case_b_attenuation,4.0,0.5,0.48901,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.7769,0.79932
+legall53,case_b_attenuation,4.0,0.5,0.5,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.5619,0.87585
+legall53,case_b_attenuation,4.0,0.5,0.5,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,27.5875,0.74214
+legall53,case_b_attenuation,4.0,0.5,0.45972,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.3744,0.73713
+legall53,case_b_attenuation,4.0,0.5,0.5,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.5967,0.81212
+legall53,case_b_attenuation,4.0,0.5,0.5,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,28.1252,0.76931
+legall53,case_b_attenuation,4.0,0.5,0.45972,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.3744,0.73713
+legall53,case_b_attenuation,4.0,0.5,0.5,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.5967,0.81212
+legall53,case_b_attenuation,4.0,0.5,0.5,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,29.5967,0.81212
+legall53,case_b_attenuation,4.0,0.5,0.45972,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.3744,0.73713
+legall53,case_b_attenuation,4.0,0.5,0.5,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),17.5204,0.367
+legall53,case_b_attenuation,4.0,0.5,0.5,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,21.6954,0.50452
+legall53,case_b_attenuation,4.0,0.5,0.49609,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.1346,0.6644
+legall53,case_b_attenuation,4.0,0.5,0.5,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),26.1532,0.74933
+legall53,case_b_attenuation,4.0,0.5,0.5,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,26.1532,0.74933
+legall53,case_b_attenuation,4.0,0.5,0.49609,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.5564,0.62912
+legall53,case_b_attenuation,4.0,0.5,0.5,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),26.1532,0.74933
+legall53,case_b_attenuation,4.0,0.5,0.5,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,26.1532,0.74933
+legall53,case_b_attenuation,4.0,0.5,0.49609,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.5564,0.62912
+legall53,case_b_attenuation,4.0,0.5,0.5,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),25.911,0.74336
+legall53,case_b_attenuation,4.0,0.5,0.5,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,26.1101,0.74868
+legall53,case_b_attenuation,4.0,0.5,0.47607,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.4168,0.77637
+legall53,case_b_attenuation,4.0,0.5,0.5,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),26.7866,0.67547
+legall53,case_b_attenuation,4.0,0.5,0.5,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,31.345,0.80469
+legall53,case_b_attenuation,4.0,0.5,0.49365,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.3485,0.76997
+legall53,case_b_attenuation,4.0,0.5,0.5,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.1311,0.68452
+legall53,case_b_attenuation,4.0,0.5,0.5,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,32.0908,0.81822
+legall53,case_b_attenuation,4.0,0.5,0.49365,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.3485,0.76997
+legall53,case_b_attenuation,4.0,0.5,0.5,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.0908,0.81822
+legall53,case_b_attenuation,4.0,0.5,0.5,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,31.0042,0.79762
+legall53,case_b_attenuation,4.0,0.75,0.68262,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.8409,0.80473
+legall53,case_b_attenuation,4.0,0.75,0.75,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),34.2503,0.902
+legall53,case_b_attenuation,4.0,0.75,0.75,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,34.2503,0.902
+legall53,case_b_attenuation,4.0,0.75,0.68262,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.8409,0.80473
+legall53,case_b_attenuation,4.0,0.75,0.75,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),25.8667,0.67877
+legall53,case_b_attenuation,4.0,0.75,0.75,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,23.9162,0.59524
+legall53,case_b_attenuation,4.0,0.75,0.68262,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.8409,0.80473
+legall53,case_b_attenuation,4.0,0.75,0.75,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),20.1438,0.41498
+legall53,case_b_attenuation,4.0,0.75,0.75,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,34.2497,0.90199
+legall53,case_b_attenuation,4.0,0.75,0.57324,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.3775,0.73746
+legall53,case_b_attenuation,4.0,0.75,0.75,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),31.0377,0.86099
+legall53,case_b_attenuation,4.0,0.75,0.75,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,31.0377,0.86099
+legall53,case_b_attenuation,4.0,0.75,0.57324,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.3775,0.73746
+legall53,case_b_attenuation,4.0,0.75,0.75,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),31.0229,0.86091
+legall53,case_b_attenuation,4.0,0.75,0.75,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,22.5547,0.51583
+legall53,case_b_attenuation,4.0,0.75,0.57324,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),25.3775,0.73746
+legall53,case_b_attenuation,4.0,0.75,0.75,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),21.7482,0.47929
+legall53,case_b_attenuation,4.0,0.75,0.75,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,26.9165,0.72548
+legall53,case_b_attenuation,4.0,0.75,0.74487,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.5668,0.63136
+legall53,case_b_attenuation,4.0,0.75,0.75,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.0106,0.7708
+legall53,case_b_attenuation,4.0,0.75,0.75,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,24.9494,0.6971
+legall53,case_b_attenuation,4.0,0.75,0.74487,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.5668,0.63136
+legall53,case_b_attenuation,4.0,0.75,0.75,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),24.509,0.67889
+legall53,case_b_attenuation,4.0,0.75,0.75,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,18.3033,0.26528
+legall53,case_b_attenuation,4.0,0.75,0.74487,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),23.5668,0.63136
+legall53,case_b_attenuation,4.0,0.75,0.75,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),28.085,0.8057
+legall53,case_b_attenuation,4.0,0.75,0.75,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,21.435,0.49718
+legall53,case_b_attenuation,4.0,0.75,0.60352,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.3626,0.77045
+legall53,case_b_attenuation,4.0,0.75,0.75,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.1494,0.83804
+legall53,case_b_attenuation,4.0,0.75,0.75,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,27.1844,0.67552
+legall53,case_b_attenuation,4.0,0.75,0.60352,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.3626,0.77045
+legall53,case_b_attenuation,4.0,0.75,0.75,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.1307,0.83787
+legall53,case_b_attenuation,4.0,0.75,0.75,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,32.4416,0.82574
+legall53,case_b_attenuation,4.0,0.75,0.60352,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),28.3626,0.77045
+legall53,case_b_attenuation,4.0,0.75,0.75,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.4846,0.82706
+legall53,case_b_attenuation,4.0,0.75,0.75,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,23.7952,0.55689
+legall53,case_b_attenuation,4.0,1.0,0.78809,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),29.9855,0.83984
+legall53,case_b_attenuation,4.0,1.0,1.0,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),35.8888,0.91822
+legall53,case_b_attenuation,4.0,1.0,1.0,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,35.8888,0.91822
+legall53,case_b_attenuation,4.0,1.0,0.78809,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),29.9855,0.83984
+legall53,case_b_attenuation,4.0,1.0,1.0,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.3162,0.78949
+legall53,case_b_attenuation,4.0,1.0,1.0,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,35.8873,0.91821
+legall53,case_b_attenuation,4.0,1.0,0.78809,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),29.9855,0.83984
+legall53,case_b_attenuation,4.0,1.0,1.0,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),35.8888,0.91822
+legall53,case_b_attenuation,4.0,1.0,1.0,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,34.9176,0.90668
+legall53,case_b_attenuation,4.0,1.0,0.84863,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.5664,0.77669
+legall53,case_b_attenuation,4.0,1.0,1.0,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.157,0.88611
+legall53,case_b_attenuation,4.0,1.0,1.0,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,27.2095,0.82905
+legall53,case_b_attenuation,4.0,1.0,0.84863,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.5664,0.77669
+legall53,case_b_attenuation,4.0,1.0,1.0,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),20.292,0.41836
+legall53,case_b_attenuation,4.0,1.0,1.0,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,28.8762,0.79658
+legall53,case_b_attenuation,4.0,1.0,0.84863,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.5664,0.77669
+legall53,case_b_attenuation,4.0,1.0,1.0,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.158,0.88613
+legall53,case_b_attenuation,4.0,1.0,1.0,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,21.9503,0.49008
+legall53,case_b_attenuation,4.0,1.0,0.88672,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.135,0.66444
+legall53,case_b_attenuation,4.0,1.0,1.0,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.6791,0.84397
+legall53,case_b_attenuation,4.0,1.0,1.0,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,27.736,0.79996
+legall53,case_b_attenuation,4.0,1.0,0.88672,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.135,0.66444
+legall53,case_b_attenuation,4.0,1.0,1.0,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),27.852,0.80313
+legall53,case_b_attenuation,4.0,1.0,1.0,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,21.3019,0.47956
+legall53,case_b_attenuation,4.0,1.0,0.88672,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.135,0.66444
+legall53,case_b_attenuation,4.0,1.0,1.0,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),19.8587,0.359
+legall53,case_b_attenuation,4.0,1.0,1.0,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,29.6792,0.84397
+legall53,case_b_attenuation,4.0,1.0,0.79688,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.5376,0.79969
+legall53,case_b_attenuation,4.0,1.0,1.0,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),32.8353,0.8265
+legall53,case_b_attenuation,4.0,1.0,1.0,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,26.0419,0.63705
+legall53,case_b_attenuation,4.0,1.0,0.79688,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.5376,0.79969
+legall53,case_b_attenuation,4.0,1.0,1.0,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),28.5123,0.70544
+legall53,case_b_attenuation,4.0,1.0,1.0,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,32.6959,0.82245
+legall53,case_b_attenuation,4.0,1.0,0.79688,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),30.5376,0.79969
+legall53,case_b_attenuation,4.0,1.0,1.0,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.7943,0.85401
+legall53,case_b_attenuation,4.0,1.0,1.0,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,27.9983,0.6869
+legall53,case_b_attenuation,4.0,1.25,1.21875,lena,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),31.7474,0.86483
+legall53,case_b_attenuation,4.0,1.25,1.25,lena,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),36.8368,0.92855
+legall53,case_b_attenuation,4.0,1.25,1.25,lena,0,separation_waterfilling,Baseline: Water-filling + SPIHT,28.019,0.74716
+legall53,case_b_attenuation,4.0,1.25,1.21875,lena,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),31.7474,0.86483
+legall53,case_b_attenuation,4.0,1.25,1.25,lena,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),36.6611,0.92829
+legall53,case_b_attenuation,4.0,1.25,1.25,lena,1,separation_waterfilling,Baseline: Water-filling + SPIHT,20.2908,0.41246
+legall53,case_b_attenuation,4.0,1.25,1.21875,lena,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),31.7474,0.86483
+legall53,case_b_attenuation,4.0,1.25,1.25,lena,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),36.8319,0.92842
+legall53,case_b_attenuation,4.0,1.25,1.25,lena,2,separation_waterfilling,Baseline: Water-filling + SPIHT,19.8096,0.38398
+legall53,case_b_attenuation,4.0,1.25,0.98633,cameraman,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.966,0.79157
+legall53,case_b_attenuation,4.0,1.25,1.25,cameraman,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),26.1785,0.66599
+legall53,case_b_attenuation,4.0,1.25,1.25,cameraman,0,separation_waterfilling,Baseline: Water-filling + SPIHT,33.5174,0.91355
+legall53,case_b_attenuation,4.0,1.25,0.9541,cameraman,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.5806,0.77853
+legall53,case_b_attenuation,4.0,1.25,1.25,cameraman,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),5.9366,0.05204
+legall53,case_b_attenuation,4.0,1.25,1.25,cameraman,1,separation_waterfilling,Baseline: Water-filling + SPIHT,24.091,0.56657
+legall53,case_b_attenuation,4.0,1.25,0.98633,cameraman,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),27.966,0.79157
+legall53,case_b_attenuation,4.0,1.25,1.25,cameraman,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),33.5174,0.91355
+legall53,case_b_attenuation,4.0,1.25,1.25,cameraman,2,separation_waterfilling,Baseline: Water-filling + SPIHT,32.5697,0.89737
+legall53,case_b_attenuation,4.0,1.25,1.16797,barbara,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.1496,0.66736
+legall53,case_b_attenuation,4.0,1.25,1.25,barbara,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),21.8114,0.53862
+legall53,case_b_attenuation,4.0,1.25,1.25,barbara,0,separation_waterfilling,Baseline: Water-filling + SPIHT,21.0469,0.46113
+legall53,case_b_attenuation,4.0,1.25,1.00684,barbara,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.1464,0.66669
+legall53,case_b_attenuation,4.0,1.25,1.25,barbara,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.8463,0.84726
+legall53,case_b_attenuation,4.0,1.25,1.25,barbara,1,separation_waterfilling,Baseline: Water-filling + SPIHT,23.2145,0.6182
+legall53,case_b_attenuation,4.0,1.25,1.16797,barbara,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),24.1496,0.66736
+legall53,case_b_attenuation,4.0,1.25,1.25,barbara,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.3287,0.83412
+legall53,case_b_attenuation,4.0,1.25,1.25,barbara,2,separation_waterfilling,Baseline: Water-filling + SPIHT,30.7792,0.86532
+legall53,case_b_attenuation,4.0,1.25,1.22754,peppers,0,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),31.7204,0.8134
+legall53,case_b_attenuation,4.0,1.25,1.25,peppers,0,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),29.8374,0.74747
+legall53,case_b_attenuation,4.0,1.25,1.25,peppers,0,separation_waterfilling,Baseline: Water-filling + SPIHT,32.6287,0.82443
+legall53,case_b_attenuation,4.0,1.25,1.22754,peppers,1,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),31.7204,0.8134
+legall53,case_b_attenuation,4.0,1.25,1.25,peppers,1,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),34.4045,0.86391
+legall53,case_b_attenuation,4.0,1.25,1.25,peppers,1,separation_waterfilling,Baseline: Water-filling + SPIHT,24.1438,0.55521
+legall53,case_b_attenuation,4.0,1.25,1.22754,peppers,2,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),31.7204,0.8134
+legall53,case_b_attenuation,4.0,1.25,1.25,peppers,2,eep_monolithic_spiht,Baseline: EEP SPIHT (Rc=1/2),34.4044,0.86391
+legall53,case_b_attenuation,4.0,1.25,1.25,peppers,2,separation_waterfilling,Baseline: Water-filling + SPIHT,32.4506,0.81937

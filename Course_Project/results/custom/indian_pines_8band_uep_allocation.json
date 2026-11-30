@@ -1,0 +1,447 @@
+{
+  "image": "indian_pines_8band",
+  "shape_hwc": [
+    145,
+    145,
+    8
+  ],
+  "spectral_mode": "klt",
+  "channel_case": "case_a_multipath",
+  "avg_snr_db": 4.0,
+  "lambda_star": 0.00015100123709999025,
+  "expected_psnr_db": 33.304272891564096,
+  "tiers": [
+    {
+      "tier": "B0_T1_LL_Coarse",
+      "source_bits": 236,
+      "fec_rate": "8/9",
+      "channel_bits": 288,
+      "n_subcarriers": 1,
+      "eff_snr_db": 8.29,
+      "delta_d_mse": 157.855
+    },
+    {
+      "tier": "B0_T2_LH_HL_Coarse",
+      "source_bits": 1834,
+      "fec_rate": "8/9",
+      "channel_bits": 2304,
+      "n_subcarriers": 2,
+      "eff_snr_db": 8.21,
+      "delta_d_mse": 94.956
+    },
+    {
+      "tier": "B0_T3_Mid_Edges_Coarse_Diag",
+      "source_bits": 4021,
+      "fec_rate": "8/9",
+      "channel_bits": 4608,
+      "n_subcarriers": 4,
+      "eff_snr_db": 7.77,
+      "delta_d_mse": 64.035
+    },
+    {
+      "tier": "B0_T4_Fine_Edges_Mid_Diag",
+      "source_bits": 9395,
+      "fec_rate": "8/9",
+      "channel_bits": 10944,
+      "n_subcarriers": 8,
+      "eff_snr_db": 7.01,
+      "delta_d_mse": 24.152
+    },
+    {
+      "tier": "B0_T5_Finest_Edges_Fine_Diag",
+      "source_bits": 16447,
+      "fec_rate": "4/7",
+      "channel_bits": 29568,
+      "n_subcarriers": 24,
+      "eff_snr_db": 3.97,
+      "delta_d_mse": 13.443
+    },
+    {
+      "tier": "B1_T5_Finest_Edges_Fine_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B1_T4_Fine_Edges_Mid_Diag",
+      "source_bits": 1713,
+      "fec_rate": "1/3",
+      "channel_bits": 5376,
+      "n_subcarriers": 4,
+      "eff_snr_db": 0.34,
+      "delta_d_mse": 1.954
+    },
+    {
+      "tier": "B1_T2_LH_HL_Coarse",
+      "source_bits": 728,
+      "fec_rate": "1/3",
+      "channel_bits": 2304,
+      "n_subcarriers": 2,
+      "eff_snr_db": 0.05,
+      "delta_d_mse": 3.988
+    },
+    {
+      "tier": "B1_T3_Mid_Edges_Coarse_Diag",
+      "source_bits": 2437,
+      "fec_rate": "1/3",
+      "channel_bits": 7680,
+      "n_subcarriers": 6,
+      "eff_snr_db": -0.49,
+      "delta_d_mse": 3.733
+    },
+    {
+      "tier": "B2_T2_LH_HL_Coarse",
+      "source_bits": 705,
+      "fec_rate": "1/3",
+      "channel_bits": 2304,
+      "n_subcarriers": 2,
+      "eff_snr_db": -1.74,
+      "delta_d_mse": 2.445
+    },
+    {
+      "tier": "B2_T3_Mid_Edges_Coarse_Diag",
+      "source_bits": 867,
+      "fec_rate": "1/3",
+      "channel_bits": 3072,
+      "n_subcarriers": 3,
+      "eff_snr_db": -2.34,
+      "delta_d_mse": 1.575
+    },
+    {
+      "tier": "B1_T1_LL_Coarse",
+      "source_bits": 102,
+      "fec_rate": "1/3",
+      "channel_bits": 768,
+      "n_subcarriers": 1,
+      "eff_snr_db": -3.11,
+      "delta_d_mse": 2.146
+    },
+    {
+      "tier": "B0_T6_HH1_Finest_Detail",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B2_T5_Finest_Edges_Fine_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B2_T4_Fine_Edges_Mid_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B3_T5_Finest_Edges_Fine_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B4_T2_LH_HL_Coarse",
+      "source_bits": 490,
+      "fec_rate": "1/3",
+      "channel_bits": 1536,
+      "n_subcarriers": 2,
+      "eff_snr_db": -4.79,
+      "delta_d_mse": 1.193
+    },
+    {
+      "tier": "B2_T1_LL_Coarse",
+      "source_bits": 102,
+      "fec_rate": "1/3",
+      "channel_bits": 768,
+      "n_subcarriers": 1,
+      "eff_snr_db": -5.71,
+      "delta_d_mse": 1.094
+    },
+    {
+      "tier": "B1_T6_HH1_Finest_Detail",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B4_T3_Mid_Edges_Coarse_Diag",
+      "source_bits": 437,
+      "fec_rate": "1/3",
+      "channel_bits": 1536,
+      "n_subcarriers": 1,
+      "eff_snr_db": -7.34,
+      "delta_d_mse": 0.43
+    },
+    {
+      "tier": "B3_T1_LL_Coarse",
+      "source_bits": 102,
+      "fec_rate": "1/3",
+      "channel_bits": 768,
+      "n_subcarriers": 1,
+      "eff_snr_db": -8.11,
+      "delta_d_mse": 0.944
+    },
+    {
+      "tier": "B3_T4_Fine_Edges_Mid_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B4_T5_Finest_Edges_Fine_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B3_T2_LH_HL_Coarse",
+      "source_bits": 470,
+      "fec_rate": "1/3",
+      "channel_bits": 1536,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.0,
+      "delta_d_mse": 0.599
+    },
+    {
+      "tier": "B4_T4_Fine_Edges_Mid_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B3_T3_Mid_Edges_Coarse_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B4_T1_LL_Coarse",
+      "source_bits": 122,
+      "fec_rate": "1/3",
+      "channel_bits": 768,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.509
+    },
+    {
+      "tier": "B3_T6_HH1_Finest_Detail",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B2_T6_HH1_Finest_Detail",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B4_T6_HH1_Finest_Detail",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B5_T2_LH_HL_Coarse",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B5_T1_LL_Coarse",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B5_T3_Mid_Edges_Coarse_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B6_T2_LH_HL_Coarse",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B6_T3_Mid_Edges_Coarse_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B6_T1_LL_Coarse",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B5_T4_Fine_Edges_Mid_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B6_T5_Finest_Edges_Fine_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B6_T4_Fine_Edges_Mid_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B5_T5_Finest_Edges_Fine_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B6_T6_HH1_Finest_Detail",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B7_T2_LH_HL_Coarse",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B7_T1_LL_Coarse",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B7_T5_Finest_Edges_Fine_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B7_T3_Mid_Edges_Coarse_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B5_T6_HH1_Finest_Detail",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B7_T4_Fine_Edges_Mid_Diag",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    },
+    {
+      "tier": "B7_T6_HH1_Finest_Detail",
+      "source_bits": 0,
+      "fec_rate": "1/3",
+      "channel_bits": 0,
+      "n_subcarriers": 1,
+      "eff_snr_db": -9.66,
+      "delta_d_mse": 0.0
+    }
+  ]
+}

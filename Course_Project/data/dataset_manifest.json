@@ -1,0 +1,391 @@
+{
+  "images": [
+    {
+      "name": "lena",
+      "benchmark_path": "data/benchmarks/lena.png",
+      "raw_path": "data/raw/lena_gray_512.tif",
+      "source_label": "Standard Test Images / CMU Lenna Archive",
+      "download_url": "https://raw.githubusercontent.com/mohammadimtiazz/standard-test-images-for-Image-Processing/master/standard_test_images/lena_gray_512.tif",
+      "citation_url": "http://www.cs.cmu.edu/~chuck/lennapg/",
+      "original_size": [
+        512,
+        512
+      ],
+      "original_mode": "L",
+      "standardized_size": [
+        512,
+        512,
+        1
+      ],
+      "sha256_raw": "75824cab02dcd70035a61fe0d66f9459742a135ef79bbc022d8e5ecd12bc9efc",
+      "sha256_processed": "5e555e20d2b19b338687c7a9513ca19ae4061e18260d0d516d029b7ed4ae90a2",
+      "description": "Classic 512x512 portrait benchmark with smooth regions, edges, and fine hair textures."
+    },
+    {
+      "name": "barbara",
+      "benchmark_path": "data/benchmarks/barbara.png",
+      "raw_path": "data/raw/barbara.bmp",
+      "source_label": "Standard Test Images for Image Processing (barbara.bmp)",
+      "download_url": "https://raw.githubusercontent.com/mohammadimtiazz/standard-test-images-for-Image-Processing/master/standard_test_images/barbara.bmp",
+      "citation_url": "https://github.com/mohammadimtiazz/standard-test-images-for-Image-Processing",
+      "original_size": [
+        512,
+        512
+      ],
+      "original_mode": "P",
+      "standardized_size": [
+        512,
+        512,
+        1
+      ],
+      "sha256_raw": "36da2c8ae2a5832da8bf18dec4772b65a0062419bc20b96575fbcb0047cd1182",
+      "sha256_processed": "0e1d495bb8d7c9d2833255b7551501faa76e072eb5791ab1101595c2da5fbe08",
+      "description": "512x512 grayscale texture benchmark featuring high-frequency periodic stripes on scarf and tablecloth."
+    },
+    {
+      "name": "peppers",
+      "benchmark_path": "data/benchmarks/peppers.png",
+      "raw_path": "data/raw/peppers_gray.tif",
+      "source_label": "USC-SIPI Image Database (Vol. 3 Misc, 4.2.07)",
+      "download_url": "https://raw.githubusercontent.com/mohammadimtiazz/standard-test-images-for-Image-Processing/master/standard_test_images/peppers_gray.tif",
+      "citation_url": "https://sipi.usc.edu/database/database.php?volume=misc",
+      "original_size": [
+        512,
+        512
+      ],
+      "original_mode": "LA",
+      "standardized_size": [
+        512,
+        512,
+        1
+      ],
+      "sha256_raw": "837c310a56be1196e9d667915d50b99c083ca94a1b80c4e1b7f19b5d79410120",
+      "sha256_processed": "06e49aa1aa2d6c937ec7d60bef5ac65072d7475881836baa1138b8915326c201",
+      "description": "USC-SIPI peppers benchmark combining large smooth gradients with sharp object boundaries."
+    },
+    {
+      "name": "mandrill",
+      "benchmark_path": "data/benchmarks/mandrill.png",
+      "raw_path": "data/raw/mandril_gray.tif",
+      "source_label": "USC-SIPI Image Database (Vol. 3 Misc, 4.2.03)",
+      "download_url": "https://raw.githubusercontent.com/mohammadimtiazz/standard-test-images-for-Image-Processing/master/standard_test_images/mandril_gray.tif",
+      "citation_url": "https://sipi.usc.edu/database/database.php?volume=misc",
+      "original_size": [
+        512,
+        512
+      ],
+      "original_mode": "L",
+      "standardized_size": [
+        512,
+        512,
+        1
+      ],
+      "sha256_raw": "236c10194ee2ebca5f48b6558067d1ed99507c0bf54bb17759ee99b15848c4b8",
+      "sha256_processed": "718f5421642d057964a1304173501ee3b812868b6b85d314ae2a2e183c52aa5a",
+      "description": "USC-SIPI mandrill (baboon) benchmark dominated by dense high-frequency fur and whiskers."
+    },
+    {
+      "name": "boat",
+      "benchmark_path": "data/benchmarks/boat.png",
+      "raw_path": "data/raw/boat.png",
+      "source_label": "USC-SIPI Image Database (Vol. 3 Misc, boat.512)",
+      "download_url": "https://raw.githubusercontent.com/mohammadimtiazz/standard-test-images-for-Image-Processing/master/standard_test_images/boat.png",
+      "citation_url": "https://sipi.usc.edu/database/database.php?volume=misc",
+      "original_size": [
+        512,
+        512
+      ],
+      "original_mode": "L",
+      "standardized_size": [
+        512,
+        512,
+        1
+      ],
+      "sha256_raw": "18bea4de1634456f5791d16301863fc974401d144cd6afb86f09a6be4620fe54",
+      "sha256_processed": "dc0d73cc0051bf6c1ba693e2ecaaf4de08b1af6b2cd9aea2c3bb820396d101b0",
+      "description": "USC-SIPI 512x512 monochrome fishing boat with fine mast rigging and water reflections."
+    },
+    {
+      "name": "house",
+      "benchmark_path": "data/benchmarks/house.png",
+      "raw_path": "data/raw/house.tif",
+      "source_label": "USC-SIPI Image Database (Vol. 3 Misc, 4.1.05)",
+      "download_url": "https://raw.githubusercontent.com/mohammadimtiazz/standard-test-images-for-Image-Processing/master/standard_test_images/house.tif",
+      "citation_url": "https://sipi.usc.edu/database/database.php?volume=misc",
+      "original_size": [
+        512,
+        512
+      ],
+      "original_mode": "LA",
+      "standardized_size": [
+        512,
+        512,
+        1
+      ],
+      "sha256_raw": "90083845dc04d9046903cc06a385d364edfd31541dbd100c8994584886146032",
+      "sha256_processed": "df388ab75c8572a6444ca782081c8bd2ddc1645c0768acd3dc0314ea3ef51a00",
+      "description": "Architectural benchmark with clean geometric edges and textured roof/brick patterns."
+    },
+    {
+      "name": "cameraman",
+      "benchmark_path": "data/benchmarks/cameraman.png",
+      "raw_path": "data/raw/cameraman_skimage.png",
+      "source_label": "MIT / scikit-image canonical data (skimage.data.camera)",
+      "download_url": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.camera",
+      "citation_url": "https://scikit-image.org/docs/stable/api/skimage.data.html",
+      "original_size": [
+        512,
+        512
+      ],
+      "original_mode": "L",
+      "standardized_size": [
+        512,
+        512,
+        1
+      ],
+      "sha256_raw": "ffd02455471de684a50e0d887bb6516398530d0ea08b2fc6cef4ce210b4e36a1",
+      "sha256_processed": "ffd02455471de684a50e0d887bb6516398530d0ea08b2fc6cef4ce210b4e36a1",
+      "description": "Classic 512x512 cameraman benchmark featuring sharp silhouette edges and low-contrast grass/sky."
+    }
+  ],
+  "color_images": [
+    {
+      "name": "lena_color",
+      "benchmark_path": "data/color/lena_color.png",
+      "raw_path": "data/raw/lena_color_512.tif",
+      "source_label": "Standard Test Images / CMU Lenna Color (512x512 RGB)",
+      "download_url": "https://raw.githubusercontent.com/mohammadimtiazz/standard-test-images-for-Image-Processing/master/standard_test_images/lena_color_512.tif",
+      "citation_url": "http://www.cs.cmu.edu/~chuck/lennapg/",
+      "original_size": [
+        512,
+        512
+      ],
+      "original_mode": "RGB",
+      "standardized_size": [
+        512,
+        512,
+        3
+      ],
+      "sha256_raw": "5424a860d9d2c84cf910f8aa4ea74a3fb64b2b0ab5187468559aaa9126c58426",
+      "sha256_processed": "aec04ff1e01583c6ea2da234c0c5c2094554e8ce6e79b734f5f9e6e47ff7a477",
+      "description": "512x512 3-band RGB portrait benchmark for color spectral decorrelation (YCbCr / KLT)."
+    },
+    {
+      "name": "peppers_color",
+      "benchmark_path": "data/color/peppers_color.png",
+      "raw_path": "data/raw/peppers_color.tif",
+      "source_label": "USC-SIPI Image Database (Vol. 3 Misc, 4.2.07 RGB)",
+      "download_url": "https://raw.githubusercontent.com/mohammadimtiazz/standard-test-images-for-Image-Processing/master/standard_test_images/peppers_color.tif",
+      "citation_url": "https://sipi.usc.edu/database/database.php?volume=misc",
+      "original_size": [
+        512,
+        512
+      ],
+      "original_mode": "LA",
+      "standardized_size": [
+        512,
+        512,
+        3
+      ],
+      "sha256_raw": "d3d923762687e3694e7438d72afb166936f282c8f3881c5271d42550588dfa34",
+      "sha256_processed": "f07367156c13a93e7bedf424c69176a75c566b00bfaf6577fd8f4ab7d6d2e67b",
+      "description": "512x512 RGB peppers with strong red/green/yellow chrominance separation."
+    },
+    {
+      "name": "mandrill_color",
+      "benchmark_path": "data/color/mandrill_color.png",
+      "raw_path": "data/raw/mandril_color.tif",
+      "source_label": "USC-SIPI Image Database (Vol. 3 Misc, 4.2.03 RGB)",
+      "download_url": "https://raw.githubusercontent.com/mohammadimtiazz/standard-test-images-for-Image-Processing/master/standard_test_images/mandril_color.tif",
+      "citation_url": "https://sipi.usc.edu/database/database.php?volume=misc",
+      "original_size": [
+        512,
+        512
+      ],
+      "original_mode": "RGB",
+      "standardized_size": [
+        512,
+        512,
+        3
+      ],
+      "sha256_raw": "99fb15af3047232578472c017de38a5ea8aeac2b85ef8fdb85052af138894964",
+      "sha256_processed": "cc4701f96e48a4ba4270d6e402eaab4ad61d851bed2c932d6267577a55a8be9e",
+      "description": "512x512 RGB mandrill with vivid blue/red facial color contrast and fine fur texture."
+    },
+    {
+      "name": "astronaut_color",
+      "benchmark_path": "data/color/astronaut_color.png",
+      "raw_path": "data/raw/astronaut_skimage.png",
+      "source_label": "NASA / scikit-image canonical RGB data (skimage.data.astronaut)",
+      "download_url": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut",
+      "citation_url": "https://scikit-image.org/docs/stable/api/skimage.data.html",
+      "original_size": [
+        512,
+        512
+      ],
+      "original_mode": "RGB",
+      "standardized_size": [
+        512,
+        512,
+        3
+      ],
+      "sha256_raw": "b8c8afe36141c45dd06f55d257d6b951b4c77a1a2c31fe09e78452cdda2dfcd4",
+      "sha256_processed": "b8c8afe36141c45dd06f55d257d6b951b4c77a1a2c31fe09e78452cdda2dfcd4",
+      "description": "512x512 RGB NASA portrait (Eileen Collins) with skin tones, metallic shuttle details, and textile edges."
+    }
+  ],
+  "multispectral_cubes": [
+    {
+      "name": "indian_pines_8band",
+      "benchmark_path": "data/multispectral/indian_pines_8band.npz",
+      "raw_path": "data/raw/Indian_pines_corrected.mat",
+      "source_label": "AVIRIS Indian Pines (UPV/EHU Hyperspectral Benchmark via RPNet Mirror)",
+      "download_url": "https://raw.githubusercontent.com/YonghaoXu/RPNet/master/dataset/Indian_pines_corrected.mat",
+      "citation_url": "https://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes#Indian_Pines",
+      "original_shape": [
+        145,
+        145,
+        200
+      ],
+      "standardized_shape": [
+        145,
+        145,
+        8
+      ],
+      "sampled_band_indices": [
+        4,
+        31,
+        59,
+        86,
+        113,
+        140,
+        168,
+        195
+      ],
+      "rgb_proxy_bands": [
+        2,
+        1,
+        0
+      ],
+      "sha256_raw": "b62c7633959ba6380a8e739bd98457d0c4344a05cd75a9da4351b5fa73c5501e",
+      "sha256_processed": "42525fd060d21f6528f547b9fbeee89481f9006394bf54e76e45a9acb3cfba9b",
+      "description": "8-band VNIR/SWIR multispectral subset sampled across 200 AVIRIS channels (400-2500 nm) over Indiana agricultural/forest test site."
+    },
+    {
+      "name": "indian_pines_16band",
+      "benchmark_path": "data/multispectral/indian_pines_16band.npz",
+      "raw_path": "data/raw/Indian_pines_corrected.mat",
+      "source_label": "AVIRIS Indian Pines 16-Band (UPV/EHU Hyperspectral Benchmark via RPNet Mirror)",
+      "download_url": "https://raw.githubusercontent.com/YonghaoXu/RPNet/master/dataset/Indian_pines_corrected.mat",
+      "citation_url": "https://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes#Indian_Pines",
+      "original_shape": [
+        145,
+        145,
+        200
+      ],
+      "standardized_shape": [
+        145,
+        145,
+        16
+      ],
+      "sampled_band_indices": [
+        4,
+        17,
+        29,
+        42,
+        55,
+        68,
+        80,
+        93,
+        106,
+        119,
+        131,
+        144,
+        157,
+        170,
+        182,
+        195
+      ],
+      "rgb_proxy_bands": [
+        5,
+        3,
+        1
+      ],
+      "sha256_raw": "b62c7633959ba6380a8e739bd98457d0c4344a05cd75a9da4351b5fa73c5501e",
+      "sha256_processed": "954c72aa551c38121d061706aac8923dc59f4a0970e14748ca6fea2cba05a26e",
+      "description": "16-band high-spectral-resolution cube sampled across 200 AVIRIS channels (400-2500 nm)."
+    },
+    {
+      "name": "pavia_urban_8band",
+      "benchmark_path": "data/multispectral/pavia_urban_8band.npz",
+      "raw_path": "data/raw/PaviaU.mat",
+      "source_label": "ROSIS Pavia University (UPV/EHU Urban Multispectral Benchmark via HuggingFace HSI_Datasets)",
+      "download_url": "https://huggingface.co/datasets/Tanishq165/HSI_Datasets/resolve/main/Pavia%20University/PaviaU_data.mat",
+      "citation_url": "https://huggingface.co/datasets/Tanishq165/HSI_Datasets",
+      "original_shape": [
+        610,
+        340,
+        103
+      ],
+      "standardized_shape": [
+        256,
+        256,
+        8
+      ],
+      "sampled_band_indices": [
+        4,
+        17,
+        31,
+        44,
+        58,
+        71,
+        85,
+        98
+      ],
+      "rgb_proxy_bands": [
+        4,
+        2,
+        0
+      ],
+      "sha256_raw": "28447fa87f7a5797845e9a189c0da85e23b1d06a4ba7361e5ff44efbf834d2fb",
+      "sha256_processed": "8f390e7d408145fda1b11f3c3a704ad5f7a134fff21564c364db6aa7b5141afc",
+      "description": "256x256x8 urban multispectral crop sampled across 103 ROSIS channels (430-860 nm) featuring roofs, asphalt, and vegetation."
+    },
+    {
+      "name": "salinas_8band",
+      "benchmark_path": "data/multispectral/salinas_8band.npz",
+      "raw_path": "data/raw/Salinas_corrected.mat",
+      "source_label": "AVIRIS Salinas Valley (UPV/EHU Agricultural Multispectral Benchmark via HuggingFace HSI_Datasets)",
+      "download_url": "https://huggingface.co/datasets/Tanishq165/HSI_Datasets/resolve/main/Salinas/salinas_data.mat",
+      "citation_url": "https://huggingface.co/datasets/Tanishq165/HSI_Datasets",
+      "original_shape": [
+        204,
+        512,
+        217
+      ],
+      "standardized_shape": [
+        204,
+        217,
+        8
+      ],
+      "sampled_band_indices": [
+        4,
+        34,
+        63,
+        93,
+        123,
+        153,
+        182,
+        212
+      ],
+      "rgb_proxy_bands": [
+        2,
+        1,
+        0
+      ],
+      "sha256_raw": "19466bf09c8dab4d1be10315c4aecf617aee06f75bf114f67338d440cd1bea91",
+      "sha256_processed": "179be8d51c3b0508c65dc38c1dd3c8651aae98286e2a8d769f8bda69ef592504",
+      "description": "256x217x8 agricultural multispectral crop sampled across 204 AVIRIS channels (400-2500 nm) over Salinas Valley, California."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+image,modality,shape,method,method_label,spectral_mode,wavelet,channel_case,avg_snr_db,target_bpp_per_band,actual_channel_bpp_per_band,psnr_db,ssim,sam_deg,ergas,catastrophic_failure
+indian_pines_8band,multispectral,145x145x8,jscc_uep_rcpc,Proposed JSCC-UEP (RCPC),klt,cdf97,case_a_multipath,4.0,0.5,0.4983,33.042,0.8687,2.629,12.336,0
+indian_pines_8band,multispectral,145x145x8,jscc_uep_ldpc,Proposed JSCC-UEP (LDPC),klt,cdf97,case_a_multipath,4.0,0.5,0.4566,31.316,0.8267,3.23,13.091,0
+indian_pines_8band,multispectral,145x145x8,separation_waterfilling,Water-filling + SPIHT,independent,cdf97,case_a_multipath,4.0,0.5,0.5114,28.503,0.809,3.95,16.575,0
+indian_pines_8band,multispectral,145x145x8,eep_monolithic_spiht,EEP SPIHT (Rc=1/2),independent,cdf97,case_a_multipath,4.0,0.5,0.5114,28.502,0.809,3.951,16.591,0
+indian_pines_8band,multispectral,145x145x8,unprotected_jpeg_scan,Unprotected JPEG (Scan),per_band_jpeg,dct_jpeg,case_a_multipath,4.0,0.5,0.4907,7.499,0.2504,43.21,1570.471,1

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=58.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jscc-uep"
+version = "1.0.0"
+description = "Joint Source-and-Channel Coding (DWT-SPIHT + RCPC/LDPC + Lagrangian UEP) over Heterogeneous OFDM Channels"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "PyWavelets>=1.4",
+    "scikit-image>=0.21",
+    "pillow>=9.5",
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+    "seaborn>=0.12",
+    "tqdm>=4.65",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
