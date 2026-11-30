@@ -15,8 +15,8 @@ All datasets and experimental outputs are cleanly separated:
 Course_Project/
 ├── documentation/                          # All reports, LaTeX source & component diagrams
 │   ├── diagrams/                           # Standalone component visuals (KLT & DWT tiers)
-│   ├── report.tex                          # Single-column LaTeX monograph with TikZ, equations & tables
-│   ├── report.pdf                          # Compiled PDF report (via tectonic)
+│   ├── Final_Report_2023112004_DIP_JSSC.tex # IEEE single-column LaTeX monograph
+│   ├── Final_Report_2023112004_DIP_JSSC.pdf # Compiled IEEE single-column PDF report
 │   └── report.md                           # Concise Markdown technical summary
 ├── data/                                   # All real datasets & user custom images
 │   ├── raw/                                # Original downloaded files (.tif, .bmp, .png, .mat)
@@ -26,10 +26,13 @@ Course_Project/
 │   ├── custom/                             # Drop any Grayscale, RGB, or Multispectral file here
 │   └── dataset_manifest.json               # Full provenance, download URLs, shapes & SHA-256 hashes
 ├── results/                                # Quantitative outputs, plots & reconstruction grids
-│   ├── metrics/                            # CSV & JSON experiment tables + Lagrangian allocations
-│   ├── figures/                            # 9 publication-quality analytical plots (fig1 .. fig9)
+│   ├── metrics/                            # CSV & JSON tables + unified_rates_errors_agg.csv
+│   ├── figures/                            # 13 publication-quality analytical plots (fig1 .. fig13)
 │   ├── visuals/                            # Side-by-side visual comparison grids (Gray, RGB, MS)
 │   └── custom/                             # Outputs from scripts/evaluate_custom.py
+├── web/                                    # Interactive web dashboard & live image tester
+│   ├── server.py                           # ThreadingHTTPServer API & simulator backend (port 8765)
+│   └── static/                             # HTML/CSS/JS frontend (Major Results + Live Image Tester)
 ├── src/jscc/                               # Modular Python package
 │   ├── spectral.py                         # Spectral decorrelation (KLT/PCA, YCbCr, Independent)
 │   ├── wavelets.py                         # Arbitrary-shape 2D-DWT (CDF 9/7, LeGall 5/3) & ΔMSE sensitivity
@@ -37,7 +40,7 @@ Course_Project/
 │   ├── fec.py                              # Variable-rate RCPC (Kc=5, P=8) + Soft Viterbi & LDPC (N=240)
 │   ├── channel.py                          # Heterogeneous OFDM (Case A Multipath, Case B Attenuation) + Water-filling
 │   ├── rd_optimizer.py                     # Discrete Lagrangian R-D UEP Allocator (Eq. 3-5)
-│   ├── baselines.py                        # EEP (Rc=1/2), Raw & Header-Safe JPEG, Separation Water-filling
+│   ├── baselines.py                        # EEP (Rc=1/2), Coded JPEG, Raw PCM, Raw & Header-Safe JPEG, Water-filling
 │   ├── metrics.py                          # PSNR, mean SSIM, SAM (degrees), ERGAS, Failure Rate
 │   ├── pipeline.py                         # Unified spectrum-agnostic transceiver
 │   └── io_utils.py                         # Cube loader (.png/.jpg/.tif/.npy/.npz/.mat) & bit-packing
@@ -45,11 +48,14 @@ Course_Project/
 │   ├── download_data.py                    # Downloads all Grayscale, RGB & Multispectral datasets
 │   ├── run_experiments.py                  # Full Grayscale SNR sweep, sensitivity, R-D & ablations
 │   ├── run_spectral_experiments.py         # Color RGB, Multispectral & JPEG Header-vs-Scan suite
-│   ├── generate_report.py                  # Builds all 9 figures, report.md & PDF report
+│   ├── run_rate_noise_study.py             # 2D Rate x Noise, FEC selection & post-FEC compression study
+│   ├── generate_unified_summary_table.py   # Consolidated BW/RGB/MS table across channels, rates & SNRs
+│   ├── generate_report.py                  # Builds all 13 figures & summary report.md
 │   └── evaluate_custom.py                  # Easy CLI to test any custom image or multispectral cube
 ├── tests/
-│   └── test_jscc.py                        # Unit & end-to-end tests across C=1, C=3, and C=8
-└── 2023112004_DIP_proposal_JSSC.pdf
+│   ├── test_jscc.py                        # Unit & end-to-end tests across C=1, C=3, and C=8
+│   └── test_web.py                         # Web dashboard & live API evaluation tests
+└── documentation/2023112004_DIP_proposal_JSSC.pdf
 ```
 
 ---
@@ -93,12 +99,23 @@ All source datasets are logged with exact download URLs and SHA-256 checksums in
 - **Zero Catastrophic Failures on Grayscale & RGB**: Under severe Case A fading (`0–2 dB`), JSCC-UEP (`RCPC`) maintains **0.0% catastrophic failure rate** (`PSNR < 15 dB`), achieving **24.79–25.13 dB** on Grayscale (vs. **8.75–15.40 dB** for EEP SPIHT) and **24.24–23.80 dB** on Color RGB (vs. **8.55–10.20 dB** for EEP SPIHT).
 - **Why Unprotected Raw JPEG Turns Gray**: Uncoded bit errors in the initial ~500-byte JPEG header markers (`SOI`, `DQT`, `DHT`, `SOF0`, `SOS`) break file parsing (`100%` crash rate at `0–6 dB` Case A), triggering a mid-gray fallback (`13.78 dB`). Even when headers are artificially protected (`unprotected_jpeg_scan`), uncoded DCT scan errors desynchronize Huffman coding into severe block streaking (`11.6–12.4 dB`).
 
-Full tables, intuitive explanations, component block diagrams, and plots are compiled in **[documentation/report.pdf](documentation/report.pdf)** (LaTeX source: [documentation/report.tex](documentation/report.tex)) and **[documentation/report.md](documentation/report.md)**.
+Full tables (including the 72-row unified BW/RGB/Multispectral summary), intuitive explanations, component block diagrams, and plots are compiled in **[documentation/Final_Report_2023112004_DIP_JSSC.pdf](documentation/Final_Report_2023112004_DIP_JSSC.pdf)** (LaTeX source: [documentation/Final_Report_2023112004_DIP_JSSC.tex](documentation/Final_Report_2023112004_DIP_JSSC.tex)) and **[documentation/report.md](documentation/report.md)**.
 
 To recompile the LaTeX report after edits:
 ```bash
-tectonic documentation/report.tex
+tectonic documentation/Final_Report_2023112004_DIP_JSSC.tex
 ```
+
+---
+
+## How to Launch the Interactive Website
+
+Start the interactive web workbench to explore verified results (interactive Table IX & figure lightbox gallery), pick any of the 15 tested benchmark images, or upload your own custom BW/RGB/multispectral image:
+
+```bash
+.venv/bin/python web/server.py --host 127.0.0.1 --port 8765
+```
+Then open **[http://127.0.0.1:8765](http://127.0.0.1:8765)** in your browser.
 
 ---
 
@@ -124,7 +141,11 @@ pip install -r requirements.txt
 # 2. Color RGB, Multispectral & JPEG Header-vs-Scan experiments
 .venv/bin/python scripts/run_spectral_experiments.py
 
-# 3. Generate all 9 figures in results/figures/ and summary tables in documentation/report.md
+# 3. 2D Rate x Noise sweep & post-FEC compression study + unified table
+.venv/bin/python scripts/run_rate_noise_study.py
+.venv/bin/python scripts/generate_unified_summary_table.py
+
+# 4. Generate all 13 figures in results/figures/ and documentation/report.md
 .venv/bin/python scripts/generate_report.py
 ```
 
@@ -163,5 +184,5 @@ cp /path/to/your_image_or_cube.* data/custom/
 ## Running Verification Tests
 
 ```bash
-.venv/bin/pytest -v tests/test_jscc.py
+.venv/bin/pytest -v tests/
 ```
