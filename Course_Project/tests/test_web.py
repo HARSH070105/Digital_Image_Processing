@@ -85,10 +85,15 @@ def test_web_api_overview_presets_and_evaluate() -> None:
     assert st == 200
     assert b"detectBackendMode" in js_raw
     assert b"runPyodideFunction" in js_raw
+    assert b"jscc_bundle.json" in js_raw
 
-    st, _, eng_raw = _dispatch_http("GET", "/browser_engine.py")
+    st, _, b_raw = _dispatch_http("GET", "/data/jscc_bundle.json")
     assert st == 200
-    assert b"evaluate_json" in eng_raw
+    assert b"jscc/spectral.py" in b_raw
+
+    st, _, s_pdf = _dispatch_http("GET", "/data/report.pdf")
+    assert st == 200
+    assert s_pdf[:4] == b"%PDF"
 
     st, _, pdf_raw = _dispatch_http("GET", "/report.pdf")
     assert st == 200
@@ -239,22 +244,27 @@ def test_static_github_pages_and_browser_engine() -> None:
     static_root = PROJECT_ROOT / "web" / "static"
     ov_path = static_root / "data" / "overview.json"
     mt_path = static_root / "data" / "master_table.json"
+    bundle_path = static_root / "data" / "jscc_bundle.json"
     assert (PROJECT_ROOT / ".nojekyll").is_file()
     assert (PROJECT_ROOT / "index.html").is_file()
-    assert ov_path.is_file() and mt_path.is_file()
+    assert ov_path.is_file() and mt_path.is_file() and bundle_path.is_file()
+    assert (static_root / "data" / "report.pdf").is_file()
 
     ov = json.loads(ov_path.read_text(encoding="utf-8"))
     mt = json.loads(mt_path.read_text(encoding="utf-8"))
+    bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
     assert len(ov["presets"]) == 15
     assert len(mt["rows"]) == 72
+    assert "jscc/spectral.py" in bundle
+    assert "browser_engine.py" in bundle
 
     for p in ov["presets"]:
         assert (static_root / "data" / "previews" / f"{p['name']}.png").is_file()
-        assert (PROJECT_ROOT / p["path"]).is_file()
+        assert (static_root / p["static_path"]).is_file()
     for f in ov["figures"]:
-        assert (PROJECT_ROOT / "results" / "figures" / f["file"]).is_file()
+        assert (static_root / f["static_path"]).is_file()
     for v in ov["visuals"]:
-        assert (PROJECT_ROOT / "results" / "visuals" / v["file"]).is_file()
+        assert (static_root / v["static_path"]).is_file()
 
     sys.path.insert(0, str(static_root))
     import browser_engine  # noqa: E402

@@ -1,23 +1,6 @@
 (() => {
   const DEFAULT_LOCAL_API = "http://127.0.0.1:8765";
   const PYODIDE_INDEX_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
-  const JSCC_MODULE_FILES = [
-    "__init__.py",
-    "baselines.py",
-    "channel.py",
-    "fec.py",
-    "io_utils.py",
-    "metrics.py",
-    "pipeline.py",
-    "rd_optimizer.py",
-    "spectral.py",
-    "spiht.py",
-    "wavelets.py",
-  ];
-
-  const inWebStaticDir = window.location.pathname.includes("/web/static");
-  const STATIC_BASE = inWebStaticDir ? "." : "";
-  const REPO_BASE = inWebStaticDir ? "../.." : "";
 
   const state = {
     backendMode: "static", // "api" | "static"
@@ -32,21 +15,12 @@
     galleryFilter: "all",
   };
 
-  function joinPath(base, rel) {
-    if (!base) return rel.startsWith("/") ? rel : `/${rel}`;
-    return `${base.replace(/\/$/, "")}/${rel.replace(/^\//, "")}`;
-  }
-
   function apiUrl(path) {
     return `${state.apiBase}${path}`;
   }
 
   function staticAssetUrl(relPath) {
-    return joinPath(STATIC_BASE, relPath);
-  }
-
-  function repoAssetUrl(relPath) {
-    return joinPath(REPO_BASE, relPath);
+    return relPath.replace(/^\/+/, "");
   }
 
   async function tryFetchWithTimeout(url, ms = 750) {
@@ -175,19 +149,14 @@
         // Optional fallback handled cleanly by Pillow in io_utils.py
       }
 
-      if (onProgress) onProgress("Mounting JSCC source modules...");
+      if (onProgress) onProgress("Mounting JSCC source bundle...");
+      const bundleResp = await fetch(staticAssetUrl("data/jscc_bundle.json"), { cache: "no-store" });
+      if (!bundleResp.ok) throw new Error(`HTTP ${bundleResp.status} loading data/jscc_bundle.json`);
+      const bundle = await bundleResp.json();
       py.FS.mkdirTree("/app/jscc");
-      await Promise.all(
-        JSCC_MODULE_FILES.map(async (fname) => {
-          const resp = await fetch(repoAssetUrl(`src/jscc/${fname}`), { cache: "no-store" });
-          if (!resp.ok) throw new Error(`Could not fetch src/jscc/${fname}`);
-          py.FS.writeFile(`/app/jscc/${fname}`, await resp.text());
-        })
-      );
-
-      const engResp = await fetch(staticAssetUrl("browser_engine.py"), { cache: "no-store" });
-      if (!engResp.ok) throw new Error("Could not fetch browser_engine.py");
-      py.FS.writeFile("/app/browser_engine.py", await engResp.text());
+      for (const [relPath, codeText] of Object.entries(bundle)) {
+        py.FS.writeFile(`/app/${relPath}`, codeText);
+      }
 
       await py.runPythonAsync(`
 import sys
@@ -268,7 +237,7 @@ import browser_engine
     reportBtn.href =
       state.backendMode === "api"
         ? apiUrl("/report.pdf")
-        : repoAssetUrl("documentation/report.pdf");
+        : staticAssetUrl("data/report.pdf");
     if (!data.has_pdf_report) {
       reportBtn.classList.add("hidden");
     }
@@ -281,9 +250,13 @@ import browser_engine
     if (!state.overview) return;
     const grid = document.getElementById("gallery-grid");
     const figureUrl = (f) =>
-      state.backendMode === "api" ? apiUrl(`/results/figures/${f.file}`) : repoAssetUrl(`results/figures/${f.file}`);
+      state.backendMode === "api"
+        ? apiUrl(`/results/figures/${f.file}`)
+        : staticAssetUrl(f.static_path || `data/figures/${f.file}`);
     const visualUrl = (v) =>
-      state.backendMode === "api" ? apiUrl(`/results/visuals/${v.file}`) : repoAssetUrl(`results/visuals/${v.file}`);
+      state.backendMode === "api"
+        ? apiUrl(`/results/visuals/${v.file}`)
+        : staticAssetUrl(v.static_path || `data/visuals/${v.file}`);
 
     const items = [
       ...(state.overview.figures || []).map((f) => ({ ...f, url: figureUrl(f) })),
@@ -713,13 +686,14 @@ import browser_engine
       } else {
         if (state.inputMode === "preset") {
           const pInfo = state.presetsByName[body.preset_name];
-          if (!pInfo || !pInfo.path) throw new Error("Missing preset dataset path.");
+          const presetRel = pInfo && (pInfo.static_path || `data/presets/${pInfo.path.split("/").pop()}`);
+          if (!pInfo || !presetRel) throw new Error("Missing preset dataset path.");
           status.textContent = `Fetching ${pInfo.name} dataset...`;
-          const pResp = await fetch(repoAssetUrl(pInfo.path));
-          if (!pResp.ok) throw new Error(`Could not load dataset file (${pInfo.path})`);
+          const pResp = await fetch(staticAssetUrl(presetRel));
+          if (!pResp.ok) throw new Error(`Could not load dataset (${presetRel})`);
           const buf = await pResp.arrayBuffer();
           body.image_b64 = await arrayBufferToBase64(buf);
-          body.filename = pInfo.path.split("/").pop();
+          body.filename = presetRel.split("/").pop();
           body.display_name = pInfo.name;
           body.file_bytes = buf.byteLength;
         }
