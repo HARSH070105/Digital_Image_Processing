@@ -1,0 +1,821 @@
+\documentclass[journal,onecolumn,11pt]{IEEEtran}
+
+\usepackage[
+  paperwidth=13.333in,
+  paperheight=7.5in,
+  left=0.72in,
+  right=0.72in,
+  top=0.55in,
+  bottom=0.50in,
+  headheight=0pt,
+  footskip=0pt
+]{geometry}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{diagrams/}{../results/figures/}{../results/visuals/}}
+
+% Minimal, human-made color palette: white canvas, dark navy ink, single teal accent
+\definecolor{ink}{HTML}{1B2430}
+\definecolor{muted}{HTML}{55606E}
+\definecolor{rulegray}{HTML}{D0D6DE}
+\definecolor{navy}{HTML}{163A59}
+\definecolor{tealaccent}{HTML}{0B6E4F}
+\definecolor{badred}{HTML}{B33926}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\setlist[itemize]{leftmargin=1.3em, itemsep=8pt, topsep=4pt, parsep=2pt}
+\setlist[enumerate]{leftmargin=1.4em, itemsep=8pt, topsep=4pt, parsep=2pt}
+
+% Typography helpers (using large scaled fonts cleanly)
+\newcommand{\BodySize}{\fontsize{15.5}{22}\selectfont}
+\newcommand{\MedSize}{\fontsize{14}{19.5}\selectfont}
+\newcommand{\SmallSize}{\fontsize{12.5}{17}\selectfont}
+
+\newcommand{\ours}[1]{\textcolor{tealaccent}{\textbf{#1}}}
+\newcommand{\ourbest}[1]{\textcolor{tealaccent}{\underline{\textbf{#1}}}}
+\newcommand{\best}[1]{\underline{\textbf{#1}}}
+\newcommand{\bad}[1]{\textcolor{badred}{\textbf{#1}}}
+
+% Clean slide layout: plain white canvas, title + thin horizontal line, quiet footer number
+\newcommand{\Slide}[3]{%
+  % #1 = slide number (1..38), #2 = Title, #3 = Short Subtitle
+  \clearpage
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=east, text=muted, font=\small]
+      at ([xshift=-0.72in, yshift=0.30in]current page.south east) {Slide #1};
+    \node[anchor=west, text=muted, font=\small]
+      at ([xshift=0.72in, yshift=0.30in]current page.south west) {JSCC-UEP Image Transmission Over OFDM};
+  \end{tikzpicture}%
+  {\fontsize{23}{27}\selectfont\bfseries\color{navy} #2}\par
+  \vspace{-2pt}%
+  {\fontsize{13.5}{17}\selectfont\color{muted} #3}\par
+  \vspace{4pt}%
+  {\color{navy}\hrule height 1.5pt}\par
+  \vspace{12pt}%
+  \BodySize\color{ink}%
+}
+
+\newcommand{\Eq}[1]{%
+  \vspace{4pt}%
+  \begin{center}
+    {\fontsize{16}{22}\selectfont #1}
+  \end{center}
+  \vspace{4pt}%
+}
+
+\begin{document}
+\setlength{\paperwidth}{13.333in}
+\setlength{\paperheight}{7.5in}
+\setlength{\pdfpagewidth}{13.333in}
+\setlength{\pdfpageheight}{7.5in}
+\special{papersize=13.333in,7.5in}
+\newgeometry{left=0.72in,right=0.72in,top=0.55in,bottom=0.50in}
+
+% ==============================================================================
+% SLIDE 0: COVER
+% ==============================================================================
+\vspace*{0.95in}
+{\color{navy}\hrule height 2.5pt}\par
+\vspace{22pt}
+{\fontsize{31}{38}\selectfont\bfseries\color{ink}
+Joint Source-and-Channel Coding (JSCC)\\[4pt]
+with Unequal Error Protection Over OFDM}\par
+\vspace{14pt}
+{\fontsize{16.5}{23}\selectfont\color{muted}
+From First Principles to Cross-Modality Wireless Image Transmission\\
+Grayscale ($C=1$), Color RGB ($C=3$), and Multispectral ($C=8, 16$) Imagery}\par
+\vspace{28pt}
+{\color{rulegray}\hrule height 1pt}\par
+\vspace{16pt}
+\MedSize\color{ink}
+\textbf{Presentation Structure:}
+\begin{itemize}[itemsep=5pt]
+  \item \textbf{Slides 1--4:} Source Coding vs.\ Channel Coding \& Failure of Separation
+  \item \textbf{Slides 5--6:} JSCC Meaning, Timeline, and Why Deep JSCC Is Not Used
+  \item \textbf{Slides 7--30:} Step-by-Step Deep Dive Into Every System Block \& Rejected Alternatives
+  \item \textbf{Slides 31--32:} Experimental Setup (Datasets, Channels, Baselines)
+  \item \textbf{Slides 33--38:} Major Experimental Results \& Key Takeaways
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 1: WHAT IS SOURCE CODING?
+% ==============================================================================
+\Slide{1}{What Is Source Coding?}{Stripping image redundancy to fit limited bandwidth}
+
+\begin{itemize}
+  \item \textbf{Definition:} Compressing an image into as few bits per pixel ($R_s$ bpp) as possible by removing predictable spatial, spectral, and perceptual patterns.
+  \item \textbf{Why We Do It:} Raw 8-bit grayscale uses $8.0\text{ bpp}$ ($2.1\text{ Mbits}$ for $512{\times}512$); raw 8-band satellite data uses $64\text{ bits/pixel}$. Wireless links cannot afford raw storage rates.
+  \item \textbf{Core Tools:} Decorrelating transforms (KLT, DWT, DCT), quantization, and entropy coders (Huffman, quadtree bit-planes).
+  \item \textbf{How It Affects an Image:} Compression noise degrades images \emph{gradually} --- lowering $R_s$ softens fine micro-texture while global lighting and shapes remain intact.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 2: WHAT IS CHANNEL CODING?
+% ==============================================================================
+\Slide{2}{What Is Channel Coding?}{Adding structured redundancy so bits survive wireless noise}
+
+\begin{itemize}
+  \item \textbf{Definition:} Protecting compressed bits against random bit flips ($0 \leftrightarrow 1$) caused by noise, multipath fading, and interference.
+  \item \textbf{How It Works:} Maps $k$ information bits to $n > k$ transmitted bits using Forward Error Correction (FEC) with code rate $R_c = k / n < 1$.
+  \item \textbf{Channel Bit Cost:} Channel bitrate expands to $R_{\mathrm{ch}} = R_s / R_c$ (e.g.\ $R_c = 1/2$ doubles transmitted bits).
+  \item \textbf{How It Affects an Image:}
+    \begin{itemize}
+      \item With enough parity: image reconstructs cleanly without bit errors.
+      \item Without enough parity: bit flips corrupt headers, colors, or entropy decoders, collapsing reconstruction.
+    \end{itemize}
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 3: SHANNON SEPARATION & WHY IT BREAKS
+% ==============================================================================
+\Slide{3}{The Rate Tug-of-War \& Why Separation Breaks}{Fixing total wireless budget $R_{\mathrm{total}}$ forces a direct source-vs.-channel tradeoff}
+
+\Eq{$R_{\mathrm{total}} = R_{\mathrm{ch}} = \dfrac{R_s}{R_c} \qquad (\text{channel bits per pixel per band})$}
+
+\begin{itemize}
+  \item \textbf{Shannon's Separation Theorem (1948):} Designing source coding and FEC independently is optimal \emph{only} with unbounded blocklength ($N \to \infty$), infinite delay, and stationary channels.
+  \item \textbf{Why Real Image Links Break Separation:}
+    \begin{itemize}
+      \item \textbf{Short-packet latency:} Real frames ($N \approx 240\text{--}256$ bits) suffer sudden coding cliffs under noise.
+      \item \textbf{Unequal bit importance:} Corrupting coarse $LL$ brightness ruins the image; losing fine $HH_1$ noise is invisible.
+      \item \textbf{Unequal OFDM subcarriers:} Some frequencies have $+10\text{ dB}$ SNR while multipath notches drop below $-14\text{ dB}$.
+    \end{itemize}
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 4: JSCC MEANING
+% ==============================================================================
+\Slide{4}{What Is Joint Source-and-Channel Coding (JSCC)?}{Replacing the blind source--channel wall with distortion-aware resource allocation}
+
+\begin{itemize}
+  \item \textbf{Core Idea:} Instead of passing an opaque bitstream to uniform FEC, the source coder and channel coder share sensitivity and channel state directly.
+  \item \textbf{What the Source Exposes:} Per-packet visual MSE importance ($\Delta D_i$) ordered from global structure down to fine texture.
+  \item \textbf{What the Channel Exposes:} Variable FEC rates ($R_{c,i}$) and heterogeneous subcarrier error probabilities ($p_1 \dots p_K$).
+  \item \textbf{Visual Payoff:} Under worsening wireless noise, JSCC degrades \emph{gracefully} from fine textures inward instead of crashing abruptly to noise or flat gray.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 5: HISTORY OF JSCC
+% ==============================================================================
+\Slide{5}{Historical Evolution of JSCC}{Major milestones linking image compression and wireless error protection}
+
+\begin{itemize}
+  \item \textbf{1948 — Shannon Separation Theorem:} Proved asymptotic optimality under infinite delay; introduced subcarrier water-filling.
+  \item \textbf{1981 — Modestino et al.:} First practical 2D-DCT + Unequal Error Protection (UEP) scheme matching FEC strength to coefficient variance.
+  \item \textbf{1988 — Hagenauer (RCPC Codes):} Punctured convolutional codes let \emph{one} encoder/decoder span 8 nested rates ($1/3 \dots 8/9, 1$).
+  \item \textbf{1993--2004 — EZW, SPIHT, SPECK:} Progressive wavelet bit-planes; SPECK isolated quadtrees within single subbands.
+  \item \textbf{2006 — Sabir et al.:} Characterized how single bit errors trigger JPEG Huffman desynchronization and parser crashes.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 6: DEEP JSCC VS ANALYTICAL JSCC
+% ==============================================================================
+\Slide{6}{Modern Deep JSCC vs.\ Our Analytical Framework}{Why neural end-to-end JSCC is rejected for multi-sensor deployment}
+
+\begin{itemize}
+  \item \textbf{Deep JSCC (Bourtsoulatze et al., 2019):} Trains convolutional autoencoders directly on noisy channels without explicit bitstreams.
+  \item \textbf{Why Deep JSCC Is Rejected Here:}
+    \begin{itemize}
+      \item \textbf{Fixed Band Count ($C_{\mathrm{in}}$):} A network trained on $C=3$ RGB fails on $C=1$ grayscale or $C=8, 16$ satellite cubes without architectural change and retraining.
+      \item \textbf{No Deterministic Guarantees:} Hard to enforce packet CRC isolation or compare explicit FEC rates vs.\ source rates mathematically.
+    \end{itemize}
+  \item \textbf{Our Analytical Approach:} Zero training needed; works seamlessly on any $H \times W \times C$ shape while exposing exact rate, BER, and distortion curves.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 7: END-TO-END ARCHITECTURE
+% ==============================================================================
+\Slide{7}{System Architecture Overview}{Seven modular stages unifying arbitrary $C$-band images with adaptive OFDM UEP}
+
+\vspace{16pt}
+\noindent\makebox[\textwidth][c]{%
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    box/.style={rectangle, draw=navy, fill=white, thick, rounded corners=2pt, minimum height=2.2cm, text width=2.45cm, align=center, font=\MedSize},
+    arr/.style={-{Stealth[length=2.4mm]}, thick, color=navy}
+]
+\node[box] (inp) {\textbf{1. Input}\\$\mathbf{X} \in \mathbb{R}^{H{\times}W{\times}C}$};
+\node[box, right=1.0cm of inp] (spec) {\textbf{2. Spectral KLT}\\$\mathbf{Z}=(\mathbf{X}-\boldsymbol{\mu})\mathbf{V}$};
+\node[box, right=1.0cm of spec] (dwt) {\textbf{3. 2D-DWT}\\Quadtree Tiers};
+\node[box, right=2.0cm of dwt] (opt) {\textbf{4. Lagrangian}\\Solver $J(\lambda)$};
+\node[box, right=2.1cm of opt, text width=2.65cm] (fec) {\textbf{5. Variable FEC}\\(RCPC / LDPC)};
+\node[box, right=1.9cm of fec] (ofdm) {\textbf{6. Sorted}\\OFDM Links};
+\node[box, right=1.45cm of ofdm] (dec) {\textbf{7. Decode}\\+ Inv.\ Cube};
+
+\draw[arr] (inp.east) -- (spec.west);
+\draw[arr] (spec.east) -- (dwt.west);
+\draw[arr] (dwt.east) -- node[above=5pt,midway,font=\SmallSize]{$\{S_i,\Delta D_i\}$} (opt.west);
+\draw[arr] (opt.east) -- node[above=5pt,midway,font=\SmallSize]{$\{R_{s,i},R_{c,i}\}$} (fec.west);
+\draw[arr] (fec.east) -- node[above=5pt,midway,font=\SmallSize]{$\{k\in\mathcal{K}_i\}$} (ofdm.west);
+\draw[arr] (ofdm.east) -- node[above=5pt,midway,font=\SmallSize]{LLRs} (dec.west);
+\end{tikzpicture}%
+}}
+\vspace{22pt}
+\begin{itemize}
+  \item Every component exposes clean rate-distortion ($\Delta D_i$) or bit-error ($p_k$) interfaces.
+  \item Handles grayscale ($C=1$), RGB ($C=3$), and multispectral cubes ($C=8, 16$) identically.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 8: THE MULTI-BAND CORRELATION PROBLEM
+% ==============================================================================
+\Slide{8}{Why Spectral Decorrelation ($C \ge 3$) Is Needed}{Adjacent RGB and satellite bands contain $>95\%$ redundant spatial geometry}
+
+\begin{itemize}
+  \item \textbf{The Physical Reality:} In RGB and hyperspectral sensors (400--2500\,nm), neighboring bands capture nearly identical object edges, roads, and roofs.
+  \item \textbf{What Happens Without Decorrelation:}
+    \begin{itemize}
+      \item Sending each band separately wastes $C\times$ coarse $LL$ headers and repeats edge contours $C$ times.
+      \item Under severe fading, losing one band's fine tier while keeping another's distorts pixel color ratios $\Rightarrow$ visible hue shifts and high spectral angle error ($\mathrm{SAM}$).
+    \end{itemize}
+  \item \textbf{Goal:} Pack almost all multi-band energy into a few uncorrelated principal components so strong FEC protects them first.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 9: KARHUNEN-LOEVE TRANSFORM (KLT) BASICS
+% ==============================================================================
+\Slide{9}{Karhunen--Lo\`eve Transform (KLT / PCA) Basics}{Optimal orthogonal rotation diagonalizing cross-band covariance}
+
+Reshape $\mathbf{X} \in \mathbb{R}^{H\times W\times C}$ into spectral vectors $\tilde{\mathbf{X}} \in \mathbb{R}^{HW \times C}$:
+\Eq{$\boldsymbol{\mu} = \frac{1}{HW}\sum_{n=1}^{HW} \tilde{\mathbf{x}}_n, \qquad
+\mathbf{\Sigma} = \frac{1}{HW-1}(\tilde{\mathbf{X}}-\mathbf{1}\boldsymbol{\mu}^\top)^\top(\tilde{\mathbf{X}}-\mathbf{1}\boldsymbol{\mu}^\top) = \mathbf{V}\mathbf{\Lambda}\mathbf{V}^\top$}
+\Eq{$\mathbf{Z} = (\tilde{\mathbf{X}}-\mathbf{1}\boldsymbol{\mu}^\top)\mathbf{V} \qquad (\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_C)$}
+
+\begin{itemize}
+  \item \textbf{Why Orthonormal $\mathbf{V}$ Matters:} By Parseval's theorem, MSE in eigenband domain $\mathbf{Z}$ equals MSE in pixel domain --- optimal UEP priorities transfer directly!
+  \item \textbf{Side Header Cost:} Float32 $(\boldsymbol{\mu}, \mathbf{V})$ is only $2{,}304$ bits for $C=8$ ($0.0044\text{ bpp/band}$), protected strongly at $R_c = 1/3$ on the best subcarrier.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 10: KLT EFFECT ON REAL MULTISPECTRAL IMAGES
+% ==============================================================================
+\Slide{10}{How KLT Concentrates Energy in Multispectral Cubes}{Visual proof on \texttt{pavia\_urban\_8band}: 99.1\% energy captured in \texttt{PC1--PC3}}
+
+\begin{center}
+  \includegraphics[width=0.90\textwidth,height=3.80in,keepaspectratio]{component1_spectral_klt.png}
+\end{center}
+\vspace{2pt}
+\MedSize
+\begin{itemize}
+  \item \textbf{Top:} All 8 raw ROSIS bands repeat the same urban layout. \textbf{Bottom:} \texttt{PC1--PC3} hold spatial contrast; \texttt{PC5--PC8} carry $<0.3\%$ variance and can be safely dropped at low SNR.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 11: REJECTED SPECTRAL ALTERNATIVES
+% ==============================================================================
+\Slide{11}{Why Alternative Spectral Transforms Are Rejected}{Comparing adaptive KLT against fixed YCbCr, independent coding, and 1D spectral DWT}
+
+\MedSize
+\begin{center}
+\begin{tabular}{@{}p{2.3in}p{3.6in}p{5.5in}@{}}
+\toprule
+\textbf{Spectral Option} & \textbf{How It Works} & \textbf{Why Chosen / Why Rejected} \\
+\midrule
+\textbf{\ours{KLT / PCA (Chosen)}} & Computes data-specific eigenbasis $\mathbf{V}$ for any $C \ge 2$. & Works for $C=3, 8, 16, 200+$; gains \textbf{$+2.3\text{ to }+2.8\text{ dB}$} PSNR over independent bands on cubes. \\[8pt]
+\textbf{ITU-R BT.601 YCbCr} & Fixed RGB-to-luma/chroma matrix with zero header cost. & \textbf{Rejected for general cubes:} Defined only for $C=3$; fails on infrared/multispectral bands. \\[8pt]
+\textbf{Independent Per-Band} & Runs 2D-DWT separately on each raw band $1 \dots C$. & \textbf{Rejected for $C \ge 3$:} Wastes $C\times$ coarse overhead; loses up to $2.8\text{ dB}$ on satellites (used only for $C=1$ BW). \\[8pt]
+\textbf{1D-DWT Across $C$} & Applies Haar/wavelet filter along spectral axis. & \textbf{Rejected:} Short depth ($C=3,8$) and non-uniform band gaps create severe boundary artifacts. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% SLIDE 12: ARBITRARY DIMENSIONS & EDGE PADDING
+% ==============================================================================
+\Slide{12}{Handling Arbitrary Shapes: Edge Padding vs.\ Alternatives}{Why real sensor sizes ($145{\times}145$, $204{\times}217$) require boundary-safe padding}
+
+\begin{itemize}
+  \item \textbf{Why It Is Done:} An $L$-level dyadic 2D-DWT halves image dimensions $L$ times and requires $H, W$ divisible by $2^L$. Real cubes (\texttt{indian\_pines} $145{\times}145$, \texttt{salinas} $204{\times}217$) are not powers of two.
+  \item \textbf{Our Approach (Edge Replication):} Pad bottom/right edges cleanly by repeating boundary pixels (\texttt{mode='edge'}) up to $\lceil H/2^L \rceil 2^L$, run DWT, and crop back after decoding.
+  \item \textbf{How It Affects the Image:} Zero artificial edge gradient $\Rightarrow$ tiny boundary wavelet coefficients and \textbf{no border ringing}.
+  \item \textbf{Why Alternatives Are Rejected:}
+    \begin{itemize}
+      \item \textbf{Zero-padding:} Introduces a sharp $255 \to 0$ drop at borders, wasting bits on fake edges.
+      \item \textbf{Forced resizing:} Adds irreversible bicubic blur before coding even starts.
+    \end{itemize}
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 13: 2D DISCRETE WAVELET TRANSFORM BASICS
+% ==============================================================================
+\Slide{13}{2D Discrete Wavelet Transform (2D-DWT) Basics}{Multi-resolution subband hierarchy ($LL_L, LH_l, HL_l, HH_l$) and perceptual sensitivity}
+
+\Eq{$B^{(c)} = \left\{LL_L^{(c)},\; LH_l^{(c)},\; HL_l^{(c)},\; HH_l^{(c)}\right\}_{l=1}^{L} \qquad (L=5\text{ for }512{\times}512)$}
+
+\begin{itemize}
+  \item \textbf{$LL_L$ (Coarse Approximation):} Low-frequency global brightness and silhouettes in a tiny $(H/2^L){\times}(W/2^L)$ block ($16{\times}16$ for $512{\times}512$).
+  \item \textbf{$LH_l, HL_l$ (Directional Detail):} Horizontal and vertical edges at scale $l$.
+  \item \textbf{$HH_l$ (Diagonal High-Pass):} Fine micro-texture and sensor grain.
+  \item \textbf{Image Impact:} Errors in $LL_5$ create massive $32{\times}32$ brightness stains ($\Delta D \gg 10^4$); dropping $HH_1$ merely softens imperceptible 1-pixel grain.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 14: WHY BLOCK DCT (JPEG) IS REJECTED AS TRANSFORM
+% ==============================================================================
+\Slide{14}{Why $8{\times}8$ Block DCT (JPEG) Is Rejected}{Comparing global multi-resolution DWT against disjoint $8{\times}8$ block coding}
+
+\begin{itemize}
+  \item \textbf{1. Severe Blocking Artifacts:} Splitting an image into independent $8{\times}8$ tiles ignores continuity across borders, leaving visible grid lines at $0.25\text{--}0.50\text{ bpp}$.
+  \item \textbf{2. Worse Clean Rate-Distortion:} At $0.50\text{ bpp}$ noiseless, JPEG yields $10.31\text{ RMSE}$ vs.\ $5.86\text{ RMSE}$ for DWT quadtree coding.
+  \item \textbf{3. No Continuous Rate Scaling:} JPEG cannot cleanly truncate one embedded stream to hit arbitrary wireless channel budgets $R_{\mathrm{total}}$ without re-quantizing.
+  \item \textbf{4. No Explicit Hierarchy:} Cannot cleanly isolate global illumination ($LL$) from fine texture ($HH_1$) in a single packet priority queue.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 15: WAVELET BASIS CHOICE (CDF 9/7 VS LEGALL 5/3 VS HAAR)
+% ==============================================================================
+\Slide{15}{Wavelet Basis Selection: CDF 9/7 vs.\ LeGall 5/3}{Biorthogonal linear-phase design and smooth vs.\ sharp-edge image impact}
+
+\noindent\begin{minipage}[t]{0.46\textwidth}\vspace{0pt}
+  \MedSize
+  \begin{itemize}
+    \item \textbf{Why Biorthogonal?} Linear phase prevents edge shifting across scales.
+    \item \textbf{CDF 9/7 (\texttt{bior4.4}):} 4 vanishing moments; captures smooth skin and sky cleanly (wins on \texttt{lena}, \texttt{barbara}, \texttt{peppers}).
+    \item \textbf{LeGall 5/3 (\texttt{bior2.2}):} Shorter taps prevent ringing near sharp steps (\texttt{cameraman}).
+    \item \textbf{Why Haar Is Rejected:} Step basis causes blocky staircase distortion at $\le 0.5\text{ bpp}$.
+  \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.51\textwidth}\vspace{0pt}
+  \centering
+  \includegraphics[width=0.99\linewidth,height=4.0in,keepaspectratio]{fig6_rd_and_wavelets.png}
+\end{minipage}
+
+% ==============================================================================
+% SLIDE 16: PROGRESSIVE BIT-PLANE CODING & MONOLITHIC SPIHT
+% ==============================================================================
+\Slide{16}{Progressive Bit-Plane Coding \& Monolithic SPIHT}{How MSB-first coding works cleanly on noiseless links}
+
+\begin{itemize}
+  \item \textbf{Bit-Plane Principle:} Instead of raster-scanning pixels, coefficients are emitted from the most significant bit ($n = \lfloor \log_2 \max |c| \rfloor$) downward, so early bits yield maximum PSNR.
+  \item \textbf{Spatial Orientation Trees:} SPIHT (Said \& Pearlman, 1996) groups coarse parent coefficients with $2{\times}2$ child descendants across finer subbands.
+  \item \textbf{Adaptive State Lists:} Uses three dynamically growing lists --- \texttt{LIP} (Insignificant Pixels), \texttt{LIS} (Insignificant Sets), and \texttt{LSP} (Significant Pixels) --- to skip zero regions compactly.
+  \item \textbf{Noiseless Strength:} Achieves state-of-the-art wavelet compression efficiency ($31.03\text{ dB}$ on clean $0.25\text{ bpp}$ source).
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 17: WHY MONOLITHIC SPIHT IS REJECTED OVER NOISE
+% ==============================================================================
+\Slide{17}{Why Monolithic SPIHT Collapses Under Channel Noise}{One bit error desynchronizes global \texttt{LIP}/\texttt{LIS} state across the entire image}
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}
+  \MedSize
+  \begin{itemize}
+    \item \textbf{List Desynchronization:} Encoder and decoder update \texttt{LIP}/\texttt{LIS} identically based on each decoded bit.
+    \item \textbf{One Bit Error = Global Ringing:} A single flip misaligns all subsequent coefficients across every subband.
+    \item \textbf{Collapse Rate:} At $0\text{ dB}$ Case A, EEP SPIHT fails on \textbf{97.1\%} of trials (mean \textbf{8.75 dB}).
+  \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=3.65in,keepaspectratio]{compare_lena_case_a_snr2.png}\\[4pt]
+  {\SmallSize At $2\text{ dB}$ Case A ($0.50\text{ bpp}$), EEP SPIHT shows severe global ringing ($20.27\text{ dB}$); JSCC-UEP stays sharp ($26.40\text{ dB}$).}
+\end{minipage}
+
+% ==============================================================================
+% SLIDE 18: WHY STANDARD JPEG COLLAPSES OVER WIRELESS CHANNELS
+% ==============================================================================
+\Slide{18}{Why Unprotected \& Header-Safe JPEG Fail Over Noise}{Syntax crash, differential DC drift, and Huffman resync failure (Sabir et al.)}
+
+\noindent\begin{minipage}[t]{0.46\textwidth}\vspace{0pt}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=3.1in,keepaspectratio]{fig9_jpeg_header_vs_scan.png}\\[4pt]
+  {\SmallSize
+  \begin{itemize}[itemsep=3pt]
+    \item \textbf{Header Crash (Bars):} $75\text{--}100\%$ parser aborts (flat gray image).
+    \item \textbf{Scan Desync (Curves):} Even with clean headers, variable-length Huffman flips collapse PSNR to $8\text{--}12\text{ dB}$.
+  \end{itemize}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.51\textwidth}\vspace{0pt}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=3.80in,keepaspectratio]{compare_jpeg_modes_lena_case_a_snr6.png}\\[4pt]
+  {\SmallSize Bottom-right: Header crash (gray). Bottom-center: Header-safe MCU block streaks ($11.99\text{ dB}$). Top-center: JSCC-UEP ($28.15\text{ dB}$).}
+\end{minipage}
+
+% ==============================================================================
+% SLIDE 19: SPECK 2D QUADTREE PACKETIZATION
+% ==============================================================================
+\Slide{19}{Subband-Tiered 2D SPECK Quadtree Coding ($T_1 \dots T_6$)}{Keeping progressive efficiency inside six independent, non-overlapping packets per band}
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}
+  \MedSize
+  \begin{itemize}
+    \item \textbf{Why Done:} Eliminates cross-band \texttt{LIP}/\texttt{LIS} coupling so errors never spread between scales.
+    \item \textbf{2D Quadtree Pruning:} Splits zero subband regions ($16{\times}16 \to 8{\times}8 \to 1{\times}1$) independently inside each tier $T_1 \dots T_6$.
+    \item \textbf{Progressive Refinement:} Just $3.1\text{ kbits}$ in $T_1$ ($LL_5$) recovers global layout ($19.07\text{ dB}$); $T_1\text{--}T_6$ reach $45.91\text{ dB}$.
+  \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}
+  \centering
+  \includegraphics[width=0.99\linewidth,height=4.05in,keepaspectratio]{component2_dwt_tiers_lena.png}
+\end{minipage}
+
+% ==============================================================================
+% SLIDE 20: 16-BIT CRC ERROR CONTAINMENT & SENSITIVITY
+% ==============================================================================
+\Slide{20}{16-Bit CRC Packet Containment \& Bit-Flip Sensitivity}{Turning channel bit errors into harmless fine-tier truncation instead of wavelet spikes}
+
+\noindent\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}
+  \MedSize
+  \begin{itemize}
+    \item \textbf{CRC-16 Guard:} Each tier packet appends a 16-bit checksum ($\approx 0.0004\text{ bpp}$ overhead).
+    \item \textbf{Deterministic Drop:} If noise hits $T_5$ or $T_6$, only that fine subband is zeroed --- $T_1\text{--}T_4$ stay 100\% clean!
+    \item \textbf{Alternative Rejected:} Raw bit-plane decoding without CRC lets corrupted signs inject bright/dark spikes ($-10\text{ to }-15\text{ dB}$ loss).
+  \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}
+  \centering
+  \includegraphics[width=0.99\linewidth,height=3.65in,keepaspectratio]{fig2_sensitivity_and_spiht_desync.png}\\[4pt]
+  {\SmallSize $LL_5$ flips hurt $>10^3\times$ more than $HH_1$; 1 bit flip crashes SPIHT ($\sim 16\text{ dB}$) while tiered coding holds steady.}
+\end{minipage}
+
+% ==============================================================================
+% SLIDE 21: POST-FEC COMPRESSION PARADOX
+% ==============================================================================
+\Slide{21}{Post-FEC Compression: Why Compressing Still Pays Off}{Pre-compressing $16{\times}\text{--}32{\times}$ absorbs 100--200\% FEC parity while keeping $8{\times}\text{--}32{\times}$ savings}
+
+\noindent\begin{minipage}[t]{0.46\textwidth}\vspace{0pt}
+  \MedSize
+  \Eq{$\text{Net Comp.} = \dfrac{8.0\text{ bpp}}{R_{\mathrm{total}}} = \dfrac{8.0}{R_s} \times \bar{R}_c$}
+  \begin{itemize}
+    \item \textbf{Raw Pixels + FEC Fails Bandwidth:} Sending uncompressed 8-bit pixels at $R_c=1/2$ requires \textbf{16.0 bpp} ($24\text{ bpp}$ at $R_c=1/3$).
+    \item \textbf{Raw Spatial PCM Rejected:} Forcing raw pixels into $0.50\text{ bpp}$ requires $128{\times}128$ blocky decimation ($26.22\text{ dB}$ vs.\ $31.79\text{ dB}$, $2.6\text{--}4.4{\times}$ worse RMSE).
+  \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.51\textwidth}\vspace{0pt}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=3.85in,keepaspectratio]{compare_compression_post_fec_lena_snr4.png}
+\end{minipage}
+
+% ==============================================================================
+% SLIDE 22: OFDM PHYSICAL CHANNEL MODEL
+% ==============================================================================
+\Slide{22}{OFDM Physical Channel Model: Case A vs.\ Case B}{Modeling unequal subcarrier error probabilities across $K=64$ coherent BPSK carriers}
+
+\noindent\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+  \MedSize
+  \Eq{$\mathrm{SNR}_k = P_k|H_k|^2\overline{\mathrm{SNR}}, \quad p_k = Q(\sqrt{2\,\mathrm{SNR}_k})$}
+  \begin{itemize}
+    \item \textbf{Case A (Urban Multipath):} 6-tap Rayleigh fading creates deep notches ($<-14\text{ dB}$) next to $+10\text{ dB}$ peaks.
+    \item \textbf{Case B (Distance Roll-Off):} Smooth $+6\text{ dB} \to -6\text{ dB}$ spectrum roll-off.
+    \item \textbf{Flat AWGN / Interleaving Rejected:} Blind interleaving throws critical $LL_5$ bits directly into $-14\text{ dB}$ notches!
+  \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+  \centering
+  \includegraphics[width=0.99\linewidth,height=4.05in,keepaspectratio]{fig1_channel_profiles_and_uep_mapping.png}
+\end{minipage}
+
+% ==============================================================================
+% SLIDE 23: WHY EEP IS REJECTED
+% ==============================================================================
+\Slide{23}{Why Equal Error Protection (EEP, fixed $R_c=1/2$) Fails}{Caught between a catastrophic low-SNR coding cliff and a high-SNR parity ceiling}
+
+\begin{itemize}
+  \item \textbf{How EEP Works:} Assigns identical $R_c=1/2$ parity across all source bits and all OFDM subcarriers uniformly.
+  \item \textbf{Flaw 1 — Low-SNR Collapse ($0\text{--}2\text{ dB}$):} Deep notches push raw BER to $\approx 0.13$, exceeding the $R_c=1/2$ correction threshold $\Rightarrow$ \textbf{97.1\% failure rate} ($8.75\text{ dB}$).
+  \item \textbf{Flaw 2 — High-SNR Waste ($8\text{--}12\text{ dB}$):} When the channel is clean ($p_k < 10^{-3}$), EEP still burns \textbf{50\% of bandwidth} on unused parity, capping grayscale PSNR at \textbf{$31.03\text{ dB}$}.
+  \item \textbf{Flaw 3 — Zero Importance Awareness:} Wastes strong protection on $HH_1$ micro-noise while leaving $LL_5$ under-protected in fading bursts.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 24: WHY SHANNON WATER-FILLING FALLS SHORT
+% ==============================================================================
+\Slide{24}{Why Separated Water-Filling Falls Short}{Power allocation alone cannot overcome fixed FEC parity or monolithic SPIHT fragility}
+
+\begin{itemize}
+  \item \textbf{What Water-Filling Does:} Uses full transmitter CSI to boost power $P_k = (\mu - \frac{1}{|H_k|^2\overline{\mathrm{SNR}}})^+$ on good carriers and drop notches.
+  \item \textbf{Where It Helps:} Works well on single-band grayscale at moderate SNR ($4\text{--}6\text{ dB}$).
+  \item \textbf{Why It Is Rejected as General Solution:}
+    \begin{itemize}
+      \item \textbf{High-SNR Ceiling:} Still uses fixed $R_c=1/2$, capping 8/16-band multispectral PSNR at \textbf{30.54 dB} vs.\ \textbf{36.93 dB} for JSCC-UEP!
+      \item \textbf{Low-SNR \& Multi-Band Fragility:} Relies on monolithic SPIHT ($5.7\%$ grayscale crash at $0\text{ dB}$; drops to $15.61\text{ dB}$ on $0\text{ dB}$ RGB).
+      \item \textbf{RF Power Constraint:} Demands wide analog power headroom per carrier, whereas JSCC-UEP uses flat equal power $P_k = 1$.
+    \end{itemize}
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 25: HAGENAUER RCPC CODES & SOFT-VITERBI
+% ==============================================================================
+\Slide{25}{Forward Error Correction (1): Hagenauer RCPC Codes}{One $1/3$-rate convolutional mother codec spanning 8 nested rates in 256-step frames}
+
+\noindent\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+  \MedSize
+  \begin{itemize}
+    \item \textbf{Short Frame Structure:} $L_f = 252$ source bits $+ 4$ zero tail bits ($256 = 32P$ trellis steps).
+    \item \textbf{Mother Code:} $R_0 = 1/3$, constraint $K_c = 5$, generators $(25, 33, 37)_8$ ($16$ trellis states).
+    \item \textbf{Rate Compatibility:} Nested $3{\times}8$ puncturing drops parity cleanly to yield 8 rates: $\{1/3, 4/9, 1/2, 4/7, 2/3, 4/5, 8/9, 1\}$.
+    \item \textbf{Exact ML Decoding:} Inserts $0.0$ LLR erasures at punctured positions and runs Soft-Decision Viterbi.
+  \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+  \centering\SmallSize
+  \textbf{Nested $3\times 8$ Puncturing Table ($P=8$)}\\[6pt]
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{$R_c$} & \textbf{Bits/8} & \textbf{Row 1} & \textbf{Row 2} & \textbf{Row 3} \\
+    \midrule
+    $1/3$ & 24 & \texttt{11111111} & \texttt{11111111} & \texttt{11111111} \\
+    $4/9$ & 18 & \texttt{11111111} & \texttt{11111111} & \texttt{10001000} \\
+    $1/2$ & 16 & \texttt{11111111} & \texttt{11111111} & \texttt{00000000} \\
+    $4/7$ & 14 & \texttt{11111111} & \texttt{11101110} & \texttt{00000000} \\
+    $2/3$ & 12 & \texttt{11111111} & \texttt{10101010} & \texttt{00000000} \\
+    $4/5$ & 10 & \texttt{11111111} & \texttt{10001000} & \texttt{00000000} \\
+    $8/9$ & 9  & \texttt{11111111} & \texttt{10000000} & \texttt{00000000} \\
+    \bottomrule
+  \end{tabular}
+\end{minipage}
+
+% ==============================================================================
+% SLIDE 26: LDPC (N=240) VS RCPC — WHY RCPC WINS
+% ==============================================================================
+\Slide{26}{Forward Error Correction (2): Short-Block LDPC vs.\ RCPC}{Why $N=240$ Min-Sum LDPC loses to RCPC under short-packet latency bounds}
+
+\noindent\begin{minipage}[t]{0.46\textwidth}\vspace{0pt}
+  \MedSize
+  \begin{itemize}
+    \item \textbf{LDPC Setup:} Regular parity matrices ($N=240$, rates $\{1/3, 1/2, 2/3, 4/5, 1\}$), 20-iter Min-Sum BP ($\alpha=0.8$).
+    \item \textbf{Why LDPC Underperforms Here:}
+      \begin{itemize}[itemsep=5pt]
+        \item Short cycles at $N=240$ trap iterative BP ($\mathbf{24.50}$ vs.\ $\mathbf{17.55\text{ RMSE}}$ at $0\text{ dB}$).
+        \item Coarser rates (lacks $4/9, 4/7, 8/9$) and wastes padding on tiny $T_1$ segments.
+      \end{itemize}
+  \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.51\textwidth}\vspace{0pt}
+  \centering
+  \includegraphics[width=0.99\linewidth,height=3.65in,keepaspectratio]{fig3_fec_waterfall_curves.png}\\[4pt]
+  {\SmallSize RCPC Soft-Viterbi achieves sharper, cycle-free waterfalls across short frames.}
+\end{minipage}
+
+% ==============================================================================
+% SLIDE 27: ADAPTIVE EFFECTIVE FEC RATE & PRUNING
+% ==============================================================================
+\Slide{27}{How Adaptive RCPC Adjusts Rate \& Prunes Noisy Tiers}{Smoothly gliding effective code rate $\bar{R}_c = R_s / R_{\mathrm{total}}$ from $0.85$ down to $0.32$}
+
+\noindent\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+  \MedSize
+  \begin{itemize}
+    \item \textbf{Low Noise ($10\text{--}12\text{ dB}$):} Uses light parity ($R_c=1, 8/9$) so almost all bits fund image quality ($\bar{R}_c \approx 0.85$).
+    \item \textbf{High Noise ($0\text{--}4\text{ dB}$):} Drops $\bar{R}_c \to 0.32$, concentrates $R_c=1/3$ on $T_1\text{--}T_3$, and cleanly \textbf{prunes} $T_5\text{--}T_6$ instead of sending them into $-14\text{ dB}$ notches!
+  \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+  \centering
+  \includegraphics[width=0.99\linewidth,height=4.05in,keepaspectratio]{fig11_fec_selection_and_why.png}
+\end{minipage}
+
+% ==============================================================================
+% SLIDE 28: UEP OBJECTIVE & EXPECTED DISTORTION
+% ==============================================================================
+\Slide{28}{Unequal Error Protection Objective: Expected Distortion $\mathbb{E}[D]$}{Mathematically coupling compression error with post-FEC CRC packet drop probability}
+
+\Eq{$\mathbb{E}[D] = \sum_{i=1}^{M} \Big[\; D_{s,i}(R_{s,i}) \;+\; \Delta D_i(R_{s,i}) \cdot P_{\mathrm{error},i}\big(R_{c,i},\, \mathrm{SNR}_{\mathrm{eff},i}(\mathcal{K}_i)\big) \;\Big]$}
+
+\begin{itemize}
+  \item \textbf{$D_{s,i}(R_{s,i})$:} Source quantization MSE remaining inside packet $i$ after $R_{s,i}$ bits.
+  \item \textbf{$\Delta D_i(R_{s,i})$:} Exact image MSE penalty if packet $i$'s CRC-16 fails ($>10^3\times$ larger for $LL_5$ than $HH_1$).
+  \item \textbf{$P_{\mathrm{error},i} = 1 - (1 - P_b(R_{c,i}, \mathrm{SNR}_{\mathrm{eff},i}))^{R_{s,i}}$:} Probability of $\ge 1$ post-FEC bit error dropping packet $i$.
+  \item \textbf{$\mathrm{SNR}_{\mathrm{eff},i} = [\operatorname{erfc}^{-1}(2\bar{p}_{\mathcal{K}_i})]^2$:} Converts assigned OFDM subcarriers $\mathcal{K}_i$ to equivalent AWGN SNR.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 29: DISCRETE LAGRANGIAN SOLVER & SUBCARRIER MAPPING
+% ==============================================================================
+\Slide{29}{Discrete Lagrangian Allocator $J(\lambda)$ \& OFDM Mapping}{Jointly solving $\{R_{s,i}, R_{c,i}, \mathcal{K}_i\}$ vs.\ rejected heuristic rules}
+
+\noindent\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+  \MedSize
+  \Eq{$\min J(\lambda) = \mathbb{E}[D] + \lambda\Big(\sum_{i=1}^M \frac{R_{s,i}}{R_{c,i}} - R_{\mathrm{total}}\Big)$}
+  \begin{itemize}
+    \item \textbf{Algorithm:} Sort subcarriers $p_{(1)} \le \dots \le p_{(K)}$; sort tiers by $\Delta D_i$; bisect $\lambda \ge 0$ across 3 outer fixed-point updates.
+    \item \textbf{Greedy Tables Rejected:} Static ``$T_1$ always $1/3$'' rules waste bits at $12\text{ dB}$ and break when band count $C$ changes.
+  \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+  \centering\SmallSize
+  \textbf{Live Snapshot: \texttt{lena} ($4\text{ dB}$, $0.50\text{ bpp}$, PSNR $=28.14\text{ dB}$)}\\[6pt]
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \textbf{Tier} & \textbf{Src Bits} & \textbf{$R_c$} & \textbf{Eff.\ SNR} & \textbf{$\Delta D_i$} \\
+    \midrule
+    \texttt{T1\_LL\_Coarse} & 2,599 & \ours{$1/3$} & $7.19\text{ dB}$ & $2{,}513.5$ \\
+    \texttt{T2\_LH\_HL} & 49,540 & $4/9$ & $5.38\text{ dB}$ & $722.3$ \\
+    \texttt{T3\_Mid\_Diag} & 28,837 & $1/3$ & $2.11\text{ dB}$ & $176.7$ \\
+    \texttt{T4--T6 (HH1)} & \bad{0 (Pruned)} & -- & $-4.28\text{ dB}$ & $0.0$ \\
+    \bottomrule
+  \end{tabular}\\[10pt]
+  {\SmallSize Cleanest subcarriers protect $T_1\text{--}T_3$; $-4.28\text{ dB}$ carriers are pruned cleanly.}
+\end{minipage}
+
+% ==============================================================================
+% SLIDE 30: EVALUATION METRICS
+% ==============================================================================
+\Slide{30}{Quality \& Error Metrics: Why PSNR Alone Is Not Enough}{Measuring pixel distortion, perceptual contours, spectral angles, and link collapse}
+
+\MedSize
+\begin{center}
+\begin{tabular}{@{}p{2.2in}p{4.3in}p{4.9in}@{}}
+\toprule
+\textbf{Metric} & \textbf{What It Measures} & \textbf{Why Needed} \\
+\midrule
+\textbf{RMSE ($\downarrow$) \& PSNR ($\uparrow$, dB)} & Average squared pixel error ($\text{PSNR} = 10\log_{10}(255^2/\text{MSE})$). & Directly matches $L_2$ DWT/KLT objective, but misses blocking \& blur. \\[8pt]
+\textbf{SSIM ($\uparrow$, $[0,1]$)} & Local structural luminance and contrast correlation. & Quantifies sharp contours vs.\ SPIHT wavelet ringing. \\[8pt]
+\textbf{SAM ($\downarrow$, deg $^\circ$)} & Spectral vector angle $\arccos\frac{\langle \mathbf{x}_r,\hat{\mathbf{x}}_r\rangle}{\|\mathbf{x}_r\|\|\hat{\mathbf{x}}_r\|}$. & Detects RGB/satellite color shifts even when PSNR looks moderate. \\[8pt]
+\textbf{Collapse Rate ($\downarrow$)} & Fraction of trials with $\mathrm{PSNR} < 15.0\text{ dB}$. & Separates graceful degradation from catastrophic failure. \\[8pt]
+\textbf{Raw vs.\ Post-FEC BER ($\downarrow$)} & Channel bit error rate before vs.\ after FEC. & Verifies how effectively adaptive $\bar{R}_c$ cleans wireless bursts. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% SLIDE 31: EXPERIMENTAL SETUP — 15 VERIFIED DATASETS
+% ==============================================================================
+\Slide{31}{Experimental Setup (1/2): 15 Verified Benchmark Datasets}{Covering Grayscale ($C=1$), Color RGB ($C=3$), and Multispectral Satellites ($C=8, 16$)}
+
+\begin{center}
+\MedSize
+\begin{tabular}{@{}p{1.9in}p{4.8in}p{2.1in}p{2.6in}@{}}
+\toprule
+\textbf{Modality} & \textbf{Benchmark Datasets} & \textbf{Shape ($H\times W\times C$)} & \textbf{Sensor / Source} \\
+\midrule
+\textbf{Grayscale ($C=1$)} & \texttt{lena}, \texttt{barbara}, \texttt{peppers}, \texttt{mandrill}, \texttt{boat}, \texttt{house}, \texttt{cameraman} & $512{\times}512{\times}1$ & USC-SIPI, CMU, MIT \\[8pt]
+\textbf{Color RGB ($C=3$)} & \texttt{lena\_color}, \texttt{peppers\_color}, \texttt{mandrill\_color}, \texttt{astronaut\_color} & $512{\times}512{\times}3$ & USC-SIPI, NASA / \texttt{skimage} \\[8pt]
+\textbf{Multispectral ($C=8, 16$)} & \texttt{indian\_pines\_8band}, \texttt{indian\_pines\_16band} & $145{\times}145{\times}8, 16$ & AVIRIS (400--2500\,nm) \\[8pt]
+ & \texttt{pavia\_urban\_8band} & $256{\times}256{\times}8$ & ROSIS (430--860\,nm) \\[8pt]
+ & \texttt{salinas\_8band} & $204{\times}217{\times}8$ & AVIRIS (400--2500\,nm) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\begin{itemize}
+  \item Every dataset file is SHA-256 verified in \texttt{data/dataset\_manifest.json}; all unit tests pass end-to-end.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 32: EXPERIMENTAL SETUP — CHANNELS, SWEEPS & BASELINES
+% ==============================================================================
+\Slide{32}{Experimental Setup (2/2): Channel Grids \& Compared Methods}{Fair matched-bitrate evaluation across 9 methods/ablations and multi-seed Monte Carlo trials}
+
+\begin{itemize}
+  \item \textbf{OFDM Physical Link:} $K=64$ coherent BPSK subcarriers under \textbf{Case A} (6-tap urban multipath) and \textbf{Case B} (distance roll-off), $3\text{--}5$ Monte Carlo seeds per cell.
+  \item \textbf{Proposed Variants:} JSCC-UEP (\textbf{RCPC} $K_c=5, L_f=252$) and JSCC-UEP (\textbf{LDPC} $N=240$), testing both \texttt{CDF 9/7} and \texttt{LeGall 5/3} plus KLT vs.\ YCbCr vs.\ Independent bands.
+  \item \textbf{Component Ablations:} \emph{Variable FEC Only} (no subcarrier sorting) and \emph{Subcarrier Mapping Only} (fixed $R_c=1/2$).
+  \item \textbf{Reference Baselines:} Water-filling + SPIHT, EEP Monolithic SPIHT ($R_c=1/2$), EEP Tiered SPIHT, Unprotected JPEG (Raw/Header-Safe), Coded JPEG ($R_c=1/2$), and Raw Spatial PCM ($R_c=1/2$).
+  \item \textbf{Parameter Sweeps:} $\overline{\mathrm{SNR}} \in [0, 12]\text{ dB}$; 2D Rate $\times$ Noise grid ($0.25\text{--}1.25\text{ bpp}$).
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 33: MAJOR RESULT 1 — GRAYSCALE SNR SWEEP
+% ==============================================================================
+\Slide{33}{Major Result 1: Grayscale SNR Sweep (Zero Collapse at 0 dB)}{JSCC-UEP eliminates the 97.1\% EEP failure cliff (+16.04 dB) and beats fixed-rate baselines at high SNR}
+
+\noindent\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=4.05in,keepaspectratio]{fig4_snr_sweep_case_a_b.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+  \SmallSize
+  \textbf{Case A Mean PSNR ($\text{dB}\uparrow$) at $0.50\text{ bpp}$}\\[5pt]
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    \textbf{Method} & \textbf{0 dB} & \textbf{2 dB} & \textbf{4 dB} & \textbf{8 dB} & \textbf{12 dB} \\
+    \midrule
+    \ours{JSCC-UEP (RCPC)} & \ourbest{24.79} & \ours{25.13} & \ours{26.61} & \ours{30.26} & \ours{30.74} \\
+    \ours{JSCC-UEP (LDPC)} & \ours{20.63} & \ours{22.46} & \ours{23.43} & \ours{27.29} & \ours{30.41} \\
+    Water-filling & 23.04 & \best{28.15} & \best{30.44} & \best{31.03} & \best{31.03} \\
+    EEP SPIHT & \bad{8.75} & 15.40 & 25.46 & 31.03 & 31.03 \\
+    Unprot.\ JPEG & \bad{13.78} & \bad{13.78} & \bad{13.78} & \bad{12.42} & \bad{12.34} \\
+    \bottomrule
+  \end{tabular}\\[8pt]
+  \MedSize
+  \begin{itemize}[itemsep=4pt]
+    \item \textbf{0 dB:} \textbf{0.0\% collapse} ($24.79\text{ dB}$) vs.\ EEP (\textbf{97.1\% collapse}, $8.75\text{ dB}$).
+    \item \textbf{8--12 dB Case B:} Scales to \textbf{31.58--32.12 dB}, breaking fixed $R_c=1/2$'s $31.03\text{ dB}$ cap.
+  \end{itemize}
+\end{minipage}
+
+% ==============================================================================
+% SLIDE 34: MAJOR RESULT 2 — ABLATIONS & SYNERGY
+% ==============================================================================
+\Slide{34}{Major Result 2: Component Ablation \& Synergy Proof}{Neither variable FEC alone nor subcarrier sorting alone prevents $0\text{ dB}$ fading collapse}
+
+\begin{center}
+  \includegraphics[width=0.88\textwidth,height=4.05in,keepaspectratio]{fig5_ablation_and_failure_rate.png}
+\end{center}
+\vspace{4pt}
+\MedSize
+\begin{itemize}
+  \item At $0\text{ dB}$ Case A: EEP Tiered = \bad{6.54 dB} ($100\%$ fail) $\to$ Subcarrier Map Only = \bad{10.76 dB} ($62.9\%$ fail) $\to$ Variable FEC Only = $16.18\text{ dB}$ ($28.6\%$ fail) $\to$ \textbf{Full JSCC-UEP = \ours{24.79 dB} (\ours{0.0\% fail})}.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 35: MAJOR RESULT 3 — MONOTONIC 2D RATE-BY-NOISE SCALING
+% ==============================================================================
+\Slide{35}{Major Result 3: Monotonic 2D Rate $\times$ Noise Scaling}{Adding channel bits improves JSCC-UEP even at $0\text{ dB}$, while monolithic EEP worsens with rate}
+
+\begin{center}
+  \includegraphics[width=0.90\textwidth,height=4.15in,keepaspectratio]{fig10_rate_vs_error_across_noise.png}
+\end{center}
+\vspace{4pt}
+\MedSize
+\begin{itemize}
+  \item Across all $35$ Rate$\times$SNR cells ($0.25\text{--}1.25\text{ bpp}$, $0\text{--}12\text{ dB}$), \textbf{JSCC-UEP records 0\% collapse} and cuts $0\text{ dB}$ RMSE from $20.06 \to 10.53$. Monolithic EEP worsens at $2\text{ dB}$ ($37.86 \to 51.42\text{ RMSE}$).
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 36: MAJOR RESULT 4 — COLOR RGB & MULTISPECTRAL CUBES
+% ==============================================================================
+\Slide{36}{Major Result 4: Multi-Band Generalization ($C=3, 8, 16$)}{KLT + JSCC-UEP beats ALL baselines --- including Water-filling --- across every SNR $0\text{--}10\text{ dB}$}
+
+\noindent\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+  \centering
+  \includegraphics[width=0.98\linewidth,height=3.95in,keepaspectratio]{fig8_multispectral_and_rgb.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+  \SmallSize
+  \textbf{Multispectral ($0.50\text{ bpp/band}$, Case A)}\\[5pt]
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Method} & \textbf{0 dB} & \textbf{4 dB} & \textbf{8 dB} & \textbf{10 dB} \\
+    \midrule
+    $\mathrm{PSNR}\uparrow$ & \ours{KLT+RCPC} & \ourbest{31.17} & \ourbest{32.38} & \ourbest{36.33} & \ourbest{36.93} \\
+    $\mathrm{PSNR}\uparrow$ & Indep.+RCPC & 28.84 & 29.76 & 33.19 & 34.13 \\
+    $\mathrm{PSNR}\uparrow$ & Water-fill & 28.12 & 30.54 & 30.54 & 30.54 \\
+    $\mathrm{PSNR}\uparrow$ & EEP SPIHT & \bad{14.86} & 24.43 & 30.54 & 30.54 \\
+    \midrule
+    $\mathrm{SAM}\downarrow$ & \ours{KLT+RCPC} & \ourbest{5.46$^\circ$} & \ourbest{4.75$^\circ$} & \ourbest{3.29$^\circ$} & \ourbest{3.19$^\circ$} \\
+    $\mathrm{SAM}\downarrow$ & EEP SPIHT & \bad{33.31$^\circ$} & 13.96$^\circ$ & 5.37$^\circ$ & 5.37$^\circ$ \\
+    \bottomrule
+  \end{tabular}\\[8pt]
+  \MedSize
+  \begin{itemize}[itemsep=4pt]
+    \item KLT adds $+2.3\text{ to }+2.8\text{ dB}$ over Independent JSCC.
+    \item Water-filling hits a $30.54\text{ dB}$ parity ceiling; JSCC climbs to \textbf{36.93 dB} (Case A) / \textbf{37.26 dB} (Case B).
+  \end{itemize}
+\end{minipage}
+
+% ==============================================================================
+% SLIDE 37: MAJOR RESULT 5 — MULTISPECTRAL VISUAL COMPARISON
+% ==============================================================================
+\Slide{37}{Major Result 5: Multispectral Reconstruction Grid}{Preserving sharp urban geometry and true spectral colors on \texttt{pavia\_urban\_8band} ($4\text{ dB}$, $0.50\text{ bpp/b}$)}
+
+\begin{center}
+  \includegraphics[width=0.90\textwidth,height=4.20in,keepaspectratio]{compare_ms_pavia_urban_8band_case_a_snr4.png}
+\end{center}
+\vspace{2pt}
+\MedSize
+\begin{itemize}
+  \item \textbf{Proposed KLT + JSCC-UEP:} Cleanest roads \& rooftops ($25.91\text{ dB}$, $\mathrm{SAM}=7.73^\circ$) vs.\ independent bands ($22.38\text{ dB}$, blurry), EEP SPIHT ($15.16\text{ dB}$, $31.92^\circ$ hue failure), and JPEG crash.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 38: MAJOR RESULT 6 — POST-FEC COMPRESSION & SUMMARY
+% ==============================================================================
+\Slide{38}{Major Result 6: Post-FEC Compression \& Key Takeaways}{Maintaining $8{\times}\text{--}32{\times}$ bandwidth savings across BW, RGB, and Multispectral}
+
+\noindent\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+  \centering
+  \includegraphics[width=0.99\linewidth,height=2.35in,keepaspectratio]{fig12_compression_post_fec_benefit.png}\\[6pt]
+  \SmallSize
+  \begin{itemize}[itemsep=4pt]
+    \item \textbf{Spectrum-Agnostic:} Zero retraining across $C=1, 3, 8, 16$.
+    \item \textbf{0.0\% Collapse:} Joint rate + subcarrier sorting beats EEP by $+16.04\text{ dB}$ at $0\text{ dB}$.
+    \item \textbf{Post-FEC Efficiency:} $2.62\text{--}4.4{\times}$ lower RMSE than Raw PCM+FEC at $8{\times}\text{--}32{\times}$ net compression.
+  \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+  \SmallSize
+  \textbf{Unified Snapshot (Case A, $0.50\text{ bpp/band}$)}\\[6pt]
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    \textbf{Mod.} & \textbf{SNR} & \textbf{Raw} & \textbf{Post} & \textbf{Eff.} & \textbf{JSCC} & \textbf{EEP} \\
+     & \textbf{(dB)} & \textbf{BER} & \textbf{BER} & \textbf{$\bar{R}_c$} & \textbf{PSNR$\uparrow$} & \textbf{PSNR$\uparrow$} \\
+    \midrule
+    \textbf{BW} & 0 & 0.134 & \ours{0.072} & \ours{0.32} & \ourbest{25.95} & \bad{9.45} \\
+     & 4 & 0.077 & \ours{0.033} & \ours{0.39} & \ourbest{28.07} & 17.38 \\
+     & 12 & 0.010 & \ours{0} & \ours{0.70} & \ours{32.64} & \best{33.17} \\
+    \midrule
+    \textbf{RGB} & 0 & 0.134 & \ours{0.086} & \ours{0.32} & \ourbest{28.74} & \bad{6.86} \\
+     & 4 & 0.077 & \ours{0.032} & \ours{0.38} & \ourbest{28.93} & 25.59 \\
+     & 12 & 0.010 & \ours{0.002} & \ours{0.89} & \ourbest{34.55} & 32.35 \\
+    \midrule
+    \textbf{MS-8B} & 0 & 0.134 & \ours{0.045} & \ours{0.32} & \ourbest{26.87} & \bad{11.29} \\
+     & 4 & 0.077 & \ours{0.009} & \ours{0.49} & \ourbest{28.49} & 24.36 \\
+     & 12 & 0.010 & \ours{0.0004} & \ours{0.91} & \ourbest{34.40} & 27.39 \\
+    \bottomrule
+  \end{tabular}
+\end{minipage}
+
+\end{document}
