@@ -1,7 +1,6 @@
 # Analyzing JSCC: Joint Source-and-Channel Coding Techniques for Unequal Channel Error Probabilities
 
 **Author:** Harsh Kapoor (`harsh.kapoor@research.iiit.ac.in`, Roll No. `2023112004`)  
-**Affiliation:** Signal Processing and Communication Research Centre, IIIT Hyderabad
 
 A research-grade, **spectrum-agnostic** simulation and evaluation framework implementing **classical Joint Source-and-Channel Coding (JSCC) with Unequal Error Protection (UEP)** over heterogeneous multicarrier OFDM channels. Works uniformly across **Grayscale ($C=1$)**, **Color RGB ($C=3$)**, and **Multispectral Remote Sensing ($C=8, 16, \dots$)** imagery of arbitrary spatial dimensions without deep learning overhead.
 
@@ -110,7 +109,7 @@ tectonic documentation/Final_Report_2023112004_DIP_JSSC.tex
 
 ## How to Launch the Interactive Website
 
-Start the interactive web workbench to explore verified results (interactive Table IX & figure lightbox gallery), pick any of the 15 tested benchmark images, or upload your own custom BW/RGB/multispectral image:
+Try the deployed **Interactive Live Website** directly at **[https://harsh070105.github.io/Digital_Image_Processing/](https://harsh070105.github.io/Digital_Image_Processing/)**, or run the local workbench to explore verified results (interactive Table IX & figure lightbox gallery), pick any of the 15 tested benchmark images, or upload your own custom BW/RGB/multispectral image:
 
 ```bash
 .venv/bin/python web/server.py --host 127.0.0.1 --port 8765
@@ -186,3 +185,7 @@ cp /path/to/your_image_or_cube.* data/custom/
 ```bash
 .venv/bin/pytest -v tests/
 ```
+
+
+## AI Usage Disclaimer
+The website and the documentation of the project was done using Anti-Gravity (Gemini) along with severla major restructuring and help in visualizations, code optimizations and making the test-benches. AI also helped in conducting the literature review and the background study for this project. These results and documentation was later verified by me independently. 

@@ -1,12 +1,12 @@
 # Comprehensive Research Report: Spectrum-Agnostic JSCC with Unequal Error Protection (UEP)
 
-**Author:** Harsh Kapoor (`harsh.kapoor@research.iiit.ac.in`, Roll No. `2023112004`)  
-**Affiliation:** Signal Processing and Communication Research Centre, IIIT Hyderabad  
+**Author:** Harsh Kapoor ([harsh.kapoor@research.iiit.ac.in](mailto:harsh.kapoor@research.iiit.ac.in), Roll No. `2023112004`)  
+**GitHub Repository:** [https://github.com/HARSH070105/Digital_Image_Processing](https://github.com/HARSH070105/Digital_Image_Processing)   
 **Scope:** Grayscale ($C=1$), Color RGB ($C=3$), and Multispectral Remote Sensing ($C=8, 16$) Image Transmission over Heterogeneous OFDM Channels
 
 ---
 
-## 1. Executive Summary
+## 1. Summary
 This document consolidates the complete theoretical formulation, dataset inventory, algorithmic architecture, experimental results, ablations, and visual artifact analyses for the classical Joint Source-and-Channel Coding (JSCC) framework with Unequal Error Protection (UEP). The transceiver generalizes seamlessly across arbitrary spatial dimensions and spectral band counts ($C=1, 3, 8, 16$) by combining:
 - **Spectral Decorrelation**: Karhunen-Loève Transform (KLT/PCA) or ITU-R BT.601 YCbCr (for $C=3$) or independent per-band coding.
 - **Multi-level 2D-DWT**: `CDF 9/7` (`bior4.4`) and `LeGall 5/3` (`bior2.2`) with edge-padding for arbitrary dimensions.
