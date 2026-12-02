@@ -35,7 +35,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ./Course_Project/web/static
+          path: ./web/static
 
       - name: Deploy website
         id: deployment
