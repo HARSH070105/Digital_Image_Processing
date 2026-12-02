@@ -37,6 +37,9 @@ jobs:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: ./web/static
 
+      - name: Wait for artifact availability
+        run: sleep 5
+
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
