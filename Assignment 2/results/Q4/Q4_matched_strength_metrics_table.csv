@@ -1,4 +1,0 @@
-Filter Configuration,PSNR (dB),SSIM,Effective Spatial Footprint
-Noisy Input Baseline (σ=20.0),22.26,0.1671,None
-Classical Kuwahara (N=7),33.64,0.7555,Sub-window 4x4
-"Bilateral Filter (σs=2.0, σr=40.0)",33.35,0.7268,Gaussian kernel σs=2.0

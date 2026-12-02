@@ -1,4 +1,0 @@
-Filter Family,Optimal D0,Peak PSNR (dB)
-Ideal LPF,150.0,27.47
-Butterworth LPF (n=2),150.0,28.73
-Gaussian LPF,150.0,29.2

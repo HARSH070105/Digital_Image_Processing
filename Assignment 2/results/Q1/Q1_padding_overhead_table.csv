@@ -1,4 +1,0 @@
-Padding Scheme,Grid Size,Complex Double Memory,Memory Factor,Theoretical 2D FFT Flops,Runtime Flops Factor
-Unpadded (N x N = 512 x 512),512 x 512,4.00 MB,1.00x,"4,718,592",1.00x
-Full 2N x 2N Padding (1024 x 1024),1024 x 1024,16.00 MB,4.00x,"20,971,520",4.44x
-Minimal (N+M-1 = 516 x 516 via next_fast_len),516 x 516,4.06 MB,1.02x,"4,798,587",1.02x

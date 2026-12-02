@@ -1,5 +1,0 @@
-Evaluation Metric,Value
-Maximum Absolute Error |F_custom - F_numpy|,3.3805e-06
-Mean Absolute Error |F_custom - F_numpy|,1.2768e-09
-Relative Error (Max Error / Max Spectrum Peak),9.9917e-14
-IDFT Inversion Round-Trip Error |f - IDFT(DFT(f))|,1.1156e-10

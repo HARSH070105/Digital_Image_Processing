@@ -1,4 +1,0 @@
-True u,True v,True Amplitude A,Recovered A,A Abs Error,True Phase phi (rad),Recovered Phase (rad),Phase Abs Error (rad)
-16,32,35.0,35.0,0.00e+00,0.45,0.45,5.77e-15
-48,64,50.0,50.0,0.00e+00,-1.1,-1.1,1.47e-14
-80,20,20.0,20.0,3.55e-15,1.75,1.75,2.22e-16

@@ -1,5 +1,0 @@
-Parameter,Value
-Estimated Blur Angle θ,45.0° (from stripe angle 135°)
-Estimated Blur Length L,22.0 pixels (from stripe spacing Δk = 46.5 px)
-Regularization K,2.0e-03
-Documented Model Failure,"Linear spatially invariant PSF fails at saturated highlights, creating ripple streaks"
