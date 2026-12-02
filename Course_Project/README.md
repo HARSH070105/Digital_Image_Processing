@@ -1,7 +1,6 @@
 # Analyzing JSCC: Joint Source-and-Channel Coding Techniques for Unequal Channel Error Probabilities
 
 **Author:** Harsh Kapoor (`harsh.kapoor@research.iiit.ac.in`, Roll No. `2023112004`)  
-
 A research-grade, **spectrum-agnostic** simulation and evaluation framework implementing **classical Joint Source-and-Channel Coding (JSCC) with Unequal Error Protection (UEP)** over heterogeneous multicarrier OFDM channels. Works uniformly across **Grayscale ($C=1$)**, **Color RGB ($C=3$)**, and **Multispectral Remote Sensing ($C=8, 16, \dots$)** imagery of arbitrary spatial dimensions without deep learning overhead.
 
 ---
